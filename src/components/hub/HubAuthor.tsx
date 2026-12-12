@@ -21,7 +21,8 @@ export default function HubAuthor() {
               src="/images/reset/shina-on-stage.jpg"
               alt="Shina Salako speaking at RESET 2025"
               fill
-              className="object-cover object-center"
+              className="object-cover"
+              style={{ objectPosition: "24% 50%" }}
               sizes="(max-width: 768px) 280px, 420px"
             />
           </div>
