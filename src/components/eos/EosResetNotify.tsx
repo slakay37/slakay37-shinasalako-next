@@ -25,10 +25,19 @@ export default function EosResetNotify() {
   if (status === "success")
     return (
       <div className="rounded-lg p-8 text-center" style={{ background: "#fff", border: "2px solid var(--amber)" }}>
-        <p className="font-serif text-2xl mb-2" style={{ color: "var(--navy)" }}>You&rsquo;re on the list.</p>
-        <p className="text-sm" style={{ color: "var(--ink-soft)" }}>
-          Check your inbox for a confirmation. We&rsquo;ll email you the moment registration opens.
+        <p className="font-serif text-2xl mb-2" style={{ color: "var(--navy)" }}>It&rsquo;s yours.</p>
+        <p className="text-sm mb-5" style={{ color: "var(--ink-soft)" }}>
+          We&rsquo;ve emailed you a copy too.
         </p>
+        <a
+          href="/downloads/be-a-magnet-reset-2025.pdf"
+          target="_blank"
+          rel="noopener"
+          className="inline-block px-6 py-3 rounded-full text-sm font-semibold border-0"
+          style={{ background: "var(--navy)", color: "#fff" }}
+        >
+          Download Be a Magnet (PDF) →
+        </a>
       </div>
     );
 
@@ -61,7 +70,7 @@ export default function EosResetNotify() {
         className="w-full py-3.5 rounded-full text-sm font-semibold border-0"
         style={{ background: "var(--amber)", color: "#fff", opacity: status === "loading" ? 0.7 : 1 }}
       >
-        {status === "loading" ? "Saving..." : "Notify me when registration opens →"}
+        {status === "loading" ? "Sending..." : "Send me the free eBook →"}
       </button>
     </form>
   );

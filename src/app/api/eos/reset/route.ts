@@ -10,7 +10,7 @@ const REPLY_TO = process.env.RESEND_REPLY_TO || "hello@shinasalako.com";
 
 /**
  * POST /api/eos/reset  { name, email, phone? }
- * "Get notified" sign-up for Reset 3.0 (30 January 2027).
+ * Free "Be a Magnet" eBook (lessons from RESET 2025), sent by email.
  * Saves the person to the Founder brand list, plus the Reset 3.0 segment
  * if RESEND_RESET_SEGMENT_ID is set, and lets Shina know.
  */
@@ -36,13 +36,14 @@ export async function POST(req: Request) {
         from: `Shina Salako <${FROM}>`,
         to: [cleanEmail],
         replyTo: REPLY_TO,
-        subject: "You're on the Reset 3.0 list",
+        subject: "Your free eBook: Be a Magnet",
         html: `
           <p>Hi ${firstName},</p>
-          <p>Thank you. You'll be among the first to know when registration for <strong>Reset 3.0</strong> opens.</p>
-          <p><strong>Saturday 30 January 2027, 9am to 3pm.</strong> Venue to be announced.</p>
-          <p>The theme is <em>Put Your Dream to the Test</em>. It's a day for founders and dreamers who are ready to build, and it's also the launch of my book, <em>The Entrepreneur Operating System</em>.</p>
-          <p>While you wait, take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a>. It shows which part of your business needs attention first.</p>
+          <p>Here is your copy of <strong>Be a Magnet: Lessons from RESET Conference 2025</strong>.</p>
+          <p><a href="https://shinasalako.com/downloads/be-a-magnet-reset-2025.pdf">Download the eBook (PDF)</a></p>
+          <p>Four talks and a fireside chat from last year's RESET, with a short "Reflect &amp; Act" section after each chapter. Don't skip those. A conference can inspire you for a day; what you do with it decides the rest of your year.</p>
+          <p>This year we go further. <strong>Reset 3.0: Put Your Dream to the Test</strong> is on Saturday 30 January 2027, 9am to 3pm, and it's the launch of my book, <em>The Entrepreneur Operating System</em>. There are 80 seats.</p>
+          <p><a href="https://shinasalako.com/entrepreneur-os/reset">Reserve your seat (&#8358;50,000)</a></p>
           <p>Shina</p>
         `,
       }),
@@ -50,7 +51,7 @@ export async function POST(req: Request) {
         from: `Shina Salako Website <${FROM}>`,
         to: [process.env.RESEND_TO_EMAIL || "hello@shinasalako.com"],
         replyTo: cleanEmail,
-        subject: `Reset 3.0 interest: ${safeName}`,
+        subject: `Free eBook download: ${safeName}`,
         html: `
           <p><strong>Name:</strong> ${safeName}<br>
              <strong>Email:</strong> ${escapeHtml(cleanEmail)}<br>
