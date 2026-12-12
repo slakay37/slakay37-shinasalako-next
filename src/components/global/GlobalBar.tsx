@@ -9,6 +9,7 @@ const navItems: { label: string; href: string; children: NavLink[] }[] = [
   { label: "The Book", href: "/entrepreneur-os/book", children: [] },
   { label: "Reset 3.0", href: "/entrepreneur-os/reset", children: [] },
   { label: "CLARITY Call", href: "/entrepreneur-os/clarity", children: [] },
+  { label: "Beyond You", href: "/entrepreneur-os/beyond-you", children: [] },
   { label: "Coaching", href: "/entrepreneur-os/coaching", children: [] },
   { label: "About", href: "/entrepreneur-os/about", children: [] },
 ];
