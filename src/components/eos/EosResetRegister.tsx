@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import PaystackButton from "@/components/ui/PaystackButton";
 
@@ -9,6 +9,14 @@ export default function EosResetRegister() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", business: "" });
   const [status, setStatus] = useState<"idle" | "confirming" | "done" | "error">("idle");
   const [reference, setReference] = useState("");
+  const [seatsLeft, setSeatsLeft] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetch("/api/eos/reset-seats")
+      .then((r) => r.json())
+      .then((d) => setSeatsLeft(typeof d.left === "number" ? d.left : null))
+      .catch(() => {});
+  }, []);
 
   const ready = form.name.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) && form.phone.trim().length >= 7;
 
@@ -63,8 +71,26 @@ export default function EosResetRegister() {
     );
   }
 
+  if (seatsLeft === 0) {
+    return (
+      <div className="rounded-lg p-8 text-center" style={{ background: "#fff", border: "2px solid var(--amber)" }}>
+        <p className="font-serif text-2xl mb-3" style={{ color: "var(--navy)" }}>Reset 3.0 is sold out.</p>
+        <p className="text-sm" style={{ color: "var(--ink-soft)" }}>
+          All 80 seats are taken. Email{" "}
+          <a href="mailto:hello@shinasalako.com" style={{ color: "var(--amber)" }}>hello@shinasalako.com</a>{" "}
+          to join the waiting list.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-5">
+      {seatsLeft !== null && (
+        <p className="text-sm font-semibold text-center" style={{ color: "var(--amber)" }}>
+          {seatsLeft} of 80 seats left
+        </p>
+      )}
       {[
         { key: "name", label: "Full name", type: "text", placeholder: "Your name" },
         { key: "email", label: "Email address", type: "email", placeholder: "your@email.com" },
