@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #1a3c6e;
+  --navy-dark: #13294b;
+  --cream: #ebf3fb;
+  --amber: #ff6b00;
+  --teal: #0d7377;
+  --ink: #1a1a1a;
+  --ink-soft: #33404d;
+  --muted: #5b6b7d;
+  --line: #d0d0d0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  color: var(--ink);
+  background: #ffffff;
+  line-height: 1.55;
+  font-size: 18px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(31, 58, 95, 0.25);
+}
+
+a:hover {
+  border-bottom-color: var(--navy);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
