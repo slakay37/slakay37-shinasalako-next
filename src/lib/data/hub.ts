@@ -56,28 +56,28 @@ export const hubDiagnostics: DiagnosticLink[] = [
 
 export const hubServices: ServiceCard[] = [
   {
-    label: "Keynote",
-    title: "Executive keynote & conferences",
+    label: "Coaching",
+    title: "1:1 founder coaching",
     description:
-      "Keynotes for executive audiences, industry conferences, and board offsites — including What twelve years at Guinness Nigeria taught us about building a Fleet Operating System.",
+      "Six sessions over three months. We start with the system that is holding your business back and fix it together, with accountability between sessions.",
+    ctaText: "Apply for coaching →",
+    ctaHref: "/entrepreneur-os/coaching",
+  },
+  {
+    label: "Workshops",
+    title: "Leadership team workshops",
+    description:
+      "Half-day or full-day sessions where your leadership team applies the five operating systems to your business: clear priorities, clear KPIs and accountability that reaches every desk.",
+    ctaText: "Book a workshop →",
+    ctaHref: "/entrepreneur-os/coaching",
+  },
+  {
+    label: "Speaking",
+    title: "Keynotes & conferences",
+    description:
+      "Keynotes for conferences, business communities and leadership retreats on building a business that works beyond the founder.",
     ctaText: "Enquire about speaking →",
-    ctaHref: "/fleet/contact?topic=speaking",
-  },
-  {
-    label: "Training",
-    title: "Practitioner programmes",
-    description:
-      "Six-week cohorts for fleet teams — Cargo-Owner and Transporter programmes, plus in-house cohorts.",
-    ctaText: "See the programmes →",
-    ctaHref: "/fleet/training",
-  },
-  {
-    label: "Consulting",
-    title: "Assessment & embedded service",
-    description:
-      "Start with a free self-diagnostic, then deepen into a written assessment against the seven-layer FOS — or SALCOMMS embedded telematics service inside your operation.",
-    ctaText: "Explore consulting →",
-    ctaHref: "/fleet#services",
+    ctaHref: "/entrepreneur-os/coaching",
   },
 ];
 
