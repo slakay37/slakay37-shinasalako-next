@@ -43,13 +43,12 @@ export default function HubHero() {
 
           <div className="relative mx-auto w-full" style={{ maxWidth: "420px" }}>
             <Image
-              src="/images/shina.jpg"
-              alt="Shina Salako"
-              width={700}
-              height={1052}
+              src="/images/hero-speaking.jpg"
+              alt="Shina Salako speaking to founders"
+              width={933}
+              height={1400}
               priority
-              className="rounded-xl w-full aspect-[4/5] object-cover object-top"
-              style={{ boxShadow: "0 30px 60px -20px rgba(0,0,0,.55)" }}
+              className="rounded-xl w-full aspect-[4/5] object-cover" style={{ objectPosition: "50% 20%", boxShadow: "0 30px 60px -20px rgba(0,0,0,.55)" }}
             />
             <Link
               href="/entrepreneur-os/book"

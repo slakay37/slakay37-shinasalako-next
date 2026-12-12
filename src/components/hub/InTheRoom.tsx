@@ -4,7 +4,7 @@ import Image from "next/image";
 const photos = [
   { src: "/images/speaking/dont-take-my-word.jpg", alt: "Shina Salako facilitating a leadership retreat", w: 1200, h: 900, pos: "50% 30%" },
   { src: "/images/speaking/kpi-pyramid.jpg", alt: "Shina Salako teaching the KPI pyramid", w: 900, h: 1200, pos: "50% 25%" },
-  { src: "/images/speaking/leadership-retreat.jpg", alt: "Shina Salako at a senior management retreat", w: 900, h: 1200, pos: "50% 30%" },
+  { src: "/images/speaking-mic.jpg", alt: "Shina Salako speaking", w: 800, h: 1200, pos: "50% 25%" },
   { src: "/images/speaking/the-session.jpg", alt: "A leadership team in session with Shina Salako", w: 900, h: 1200, pos: "50% 45%" },
 ];
 
