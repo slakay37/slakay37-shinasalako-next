@@ -8,7 +8,7 @@ export const CLARITY_CREDIT = 25000;
 
 export const NEXT_COHORT: { dates: string | null; format: string | null; seats: number | null } = {
   dates: "Thursday 11 to Saturday 13 March 2027",
-  format: "Live online, three full days",
+  format: "Live online, 7pm to 9pm each evening (Lagos time)",
   seats: null, // null = no cap
 };
 
@@ -31,7 +31,7 @@ export const beyondYouDays = [
 ];
 
 export const beyondYouIncludes = [
-  "Three full days on the five systems, each one taught live and then worked on together",
+  "Three live evening sessions on the five systems, each one taught and then worked on together",
   "Your own written processes to take back to the business, not generic notes",
   "The Founder Diagnostic at the start and the end, so you can see what changed",
   "A 30-day follow-up check-in to review progress and fix what's stuck",

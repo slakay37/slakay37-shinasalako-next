@@ -15,7 +15,7 @@ import {
 export const metadata = buildMetadata({
   title: "Beyond You: three days, five systems",
   description:
-    "Beyond You with Shina Salako. Three days working on the five systems of The Entrepreneur Operating System, so you move from the founder who does everything to a structured CEO. Live online, 11 to 13 March 2027. ₦150,000.",
+    "Beyond You with Shina Salako. Three days working on the five systems of The Entrepreneur Operating System, so you move from the founder who does everything to a structured CEO. Live online, 7pm to 9pm, 11 to 13 March 2027. ₦150,000.",
   path: "/entrepreneur-os/beyond-you",
 });
 
@@ -33,7 +33,7 @@ const joinSteps = [
 export default function BeyondYouPage() {
   const details = [
     { label: "Dates", value: NEXT_COHORT.dates ?? "Next cohort to be announced" },
-    { label: "Format", value: NEXT_COHORT.format ?? "Three full days" },
+    { label: "Format", value: NEXT_COHORT.format ?? "Three live sessions" },
     { label: "Investment", value: naira(BEYOND_YOU_PRICE) },
     { label: "Seats", value: NEXT_COHORT.seats ? `${NEXT_COHORT.seats} founders` : "Open" },
   ];

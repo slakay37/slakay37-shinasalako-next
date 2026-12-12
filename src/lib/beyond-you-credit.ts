@@ -9,8 +9,8 @@ import { CLARITY_CREDIT } from "@/lib/data/beyond-you";
 
 export const BEYOND_YOU_PRODUCT_ID = "beyond-you-2027-03";
 export const CLARITY_CREDIT_WINDOW_DAYS = 21;
-/** Payments close when the cohort starts: 9am Lagos time, Thursday 11 March 2027. */
-export const BEYOND_YOU_SALES_CLOSE = new Date("2027-03-11T09:00:00+01:00");
+/** Payments close an hour before the first session: 6pm Lagos time, Thursday 11 March 2027. */
+export const BEYOND_YOU_SALES_CLOSE = new Date("2027-03-11T18:00:00+01:00");
 
 type Row = { paid_at?: string; metadata?: unknown };
 
