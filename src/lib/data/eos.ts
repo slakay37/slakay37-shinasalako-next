@@ -34,7 +34,7 @@ export const eosOperatingSystems = [
 export const eosBookPoints = [
   "322 pages, designed for the working founder",
   "Five named frameworks you can carry into any conversation",
-  "Companion workbook with fill-in answer spaces",
+  "Starts where your business is weakest, using the Founder Diagnostic",
 ];
 
 export const eosWorkshopStats = [

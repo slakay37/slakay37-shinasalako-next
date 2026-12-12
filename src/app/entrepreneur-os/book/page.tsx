@@ -6,7 +6,7 @@ import EosBookClient from "@/components/eos/EosBookClient";
 export const metadata = buildMetadata({
   title: "Buy the Book — The Entrepreneur Operating System",
   description:
-    "The Entrepreneur Operating System — twenty-five chapters across five operating systems, with a companion workbook. By Shina Salako.",
+    "The Entrepreneur Operating System — twenty-five chapters across five operating systems. By Shina Salako.",
   path: "/entrepreneur-os/book",
 });
 
@@ -27,7 +27,7 @@ const chapters = [
 ];
 
 const bookBenefits = [
-  { timing: "1 — Paperback", title: "The book + companion workbook", desc: "The paperback and the 83-page printed workbook arrive together. Delivered in Lagos in 2 to 3 days." },
+  { timing: "1 — Paperback", title: "The printed book", desc: "322 pages to keep on your desk and write in. Delivered in Lagos in 2 to 3 days." },
   { timing: "2 — eBook", title: "Read it today", desc: "The eBook arrives in your inbox straight after payment. Read it on any device." },
   { timing: "3 — Start where you're weakest", title: "Your own reading order", desc: "Take the Founder Diagnostic and start with the Part that covers your weakest system. Then read the rest in order." },
   { timing: "4 — Go deeper", title: "A CLARITY call with Shina", desc: "45 minutes one-to-one to agree the one thing to fix first. ₦25,000, and the fee counts towards Beyond You." },
@@ -60,7 +60,7 @@ export default function EosBookPage() {
                 How to Start, Structure, Grow, and Scale a Business That Works Beyond You.
               </p>
               <p className="text-sm mb-6" style={{ color: "var(--ink-soft)" }}>
-                By <strong style={{ color: "var(--navy)" }}>Shina Salako</strong>. 322 pages. 25 chapters. 5 named frameworks. One companion workbook.
+                By <strong style={{ color: "var(--navy)" }}>Shina Salako</strong>. 322 pages. 25 chapters. 5 named frameworks.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mb-5">
                 <Link
@@ -103,7 +103,7 @@ export default function EosBookPage() {
         <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3 text-center" style={{ color: "var(--teal)" }}>What&rsquo;s inside</p>
           <h2 className="font-serif text-2xl sm:text-3xl mb-3 text-center" style={{ color: "var(--navy)" }}>
-            Five parts. Twenty-five chapters. One companion workbook.
+            Five parts. Twenty-five chapters. One way of seeing your business.
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
             {parts.map((p) => (
@@ -114,11 +114,14 @@ export default function EosBookPage() {
               </div>
             ))}
             <div className="rounded-lg p-6" style={{ background: "var(--navy)" }}>
-              <p className="text-[10px] tracking-widest uppercase font-bold mb-2" style={{ color: "rgba(235,243,251,0.6)" }}>Bonus</p>
-              <h3 className="font-serif text-xl mb-3" style={{ color: "#fff" }}>The Companion Workbook</h3>
-              <p className="text-sm leading-relaxed" style={{ color: "rgba(235,243,251,0.85)" }}>
-                83 pages of fill-in space. Every framework in the book becomes an exercise.
+              <p className="text-[10px] tracking-widest uppercase font-bold mb-2" style={{ color: "rgba(235,243,251,0.6)" }}>Start here</p>
+              <h3 className="font-serif text-xl mb-3" style={{ color: "#fff" }}>Which Part first?</h3>
+              <p className="text-sm leading-relaxed mb-4" style={{ color: "rgba(235,243,251,0.85)" }}>
+                The 12-minute Founder Diagnostic shows which of the five systems is weakest in your business. Start the book there.
               </p>
+              <Link href="/entrepreneur-os/diagnostic" className="text-sm font-semibold" style={{ color: "var(--amber)" }}>
+                Take the diagnostic →
+              </Link>
             </div>
           </div>
         </div>

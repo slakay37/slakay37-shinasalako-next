@@ -35,7 +35,7 @@ export default function EosBookTeaser() {
             </p>
             <p className="text-sm md:text-base leading-relaxed mb-5" style={{ color: "var(--ink-soft)" }}>
               This is the book I wish someone had handed the 2009 version of me.
-              Twenty-five chapters. Five parts. One companion workbook.
+              Twenty-five chapters. Five parts. Five named frameworks.
             </p>
             <ul className="space-y-2 mb-7">
               {eosBookPoints.map((point) => (

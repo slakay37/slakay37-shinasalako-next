@@ -66,7 +66,7 @@ export default function EosBookClient() {
         <div className="bg-white rounded-lg p-7" style={{ border: "1px solid var(--line)" }}>
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Paperback</p>
           <p className="font-serif text-3xl font-bold mb-1" style={{ color: "var(--navy)" }}>₦25,000</p>
-          <p className="text-xs mb-5" style={{ color: "var(--muted)" }}>Physical copy + companion workbook · Lagos 2-3 days</p>
+          <p className="text-xs mb-5" style={{ color: "var(--muted)" }}>Printed copy · Delivered in Lagos in 2 to 3 days</p>
           <PaystackButton
             productId="eos-book-paperback"
             email={form.email} name={form.name}
