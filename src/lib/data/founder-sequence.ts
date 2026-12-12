@@ -60,7 +60,7 @@ export const founderSequence: Record<string, SequenceEmail> = {
 };
 
 export const sequenceFooter = `
-  <p><strong>Want help choosing what to fix first?</strong> Reply to this email with the word <strong>CLARITY</strong>. It's a 45-minute one-to-one call (&#8358;25,000), and the fee counts towards Beyond You if you join within 14 days.</p>
+  <p><strong>Want help choosing what to fix first?</strong> Book a <a href="https://shinasalako.com/entrepreneur-os/clarity">CLARITY call</a>: 45 minutes one-to-one (&#8358;25,000), and the fee counts towards Beyond You if you join within 14 days.</p>
   <p>Or read the full method in <a href="https://shinasalako.com/entrepreneur-os/book">The Entrepreneur Operating System</a>.</p>
   <p>Shina</p>
   <p style="font-size:12px;color:#5b6b7d;">You're getting this because you took the Founder Diagnostic on shinasalako.com. Reply STOP and you won't get the rest of this series.</p>

@@ -315,7 +315,7 @@ export default function EosDiagnosticForm() {
             />
           </div>
 
-          {/* Workshop CTA */}
+          {/* CLARITY CTA */}
           <div
             className="rounded-lg p-6 text-center mb-6"
             style={{ background: "var(--navy)", color: "var(--cream)", borderTop: "4px solid var(--amber)" }}
@@ -324,35 +324,35 @@ export default function EosDiagnosticForm() {
               className="inline-block text-[0.7rem] font-bold uppercase px-3 py-1 rounded-full mb-3"
               style={{ background: "var(--amber)", color: "#fff" }}
             >
-              The room where this gets fixed
+              Your next step
             </span>
             <h3 className="font-serif text-xl mb-3" style={{ color: "var(--cream)" }}>
-              The workshop spends two hours just on{" "}
-              <span style={{ color: "#e89456" }}>{founderCtaLabels[weakest]}</span>.
+              Want help fixing{" "}
+              <span style={{ color: "#e89456" }}>{founderCtaLabels[weakest]}</span>?
             </h3>
             <p className="text-sm mb-5 max-w-md mx-auto" style={{ color: "rgba(235,243,251,0.85)" }}>
-              19 September 2026 · Lagos · 30 founders in the room · written 90-day plan for the OS the
-              diagnostic just named. Twelve of the thirty seats are reserved for pre-order holders at{" "}
-              <strong style={{ color: "var(--cream)" }}>₦155,000</strong> (₦30,000 off the public price of ₦185,000).
+              Book a CLARITY call: 45 minutes one-to-one with Shina to agree the one thing to fix first.{" "}
+              <strong style={{ color: "var(--cream)" }}>₦25,000</strong>, and the fee counts towards Beyond You if you
+              join within 14 days.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
-                href="/entrepreneur-os/workshop"
+                href={`/entrepreneur-os/clarity?focus=${encodeURIComponent(weakest)}`}
                 className="px-6 py-3 rounded text-sm font-semibold border-0"
                 style={{ background: "var(--amber)", color: "#fff" }}
               >
-                See the workshop →
+                Book a CLARITY call →
               </Link>
               <Link
                 href="/entrepreneur-os/book"
                 className="px-6 py-3 rounded text-sm font-semibold"
                 style={{ background: "transparent", color: "#e89456", border: "1.5px solid #e89456" }}
               >
-                Pre-order the book (save ₦30k)
+                Get the book
               </Link>
             </div>
             <p className="text-xs mt-4" style={{ color: "rgba(235,243,251,0.6)" }}>
-              Or take the next step below — get the full written diagnosis emailed to you first.
+              Or take the next step below and get the full written diagnosis emailed to you first.
             </p>
           </div>
 
@@ -436,23 +436,23 @@ export default function EosDiagnosticForm() {
             Your full written diagnosis is on the way. It usually arrives within 60 seconds.
           </p>
           <p className="text-sm mb-8" style={{ color: "var(--muted)" }}>
-            While you wait, the next obvious move is to take a look at the workshop — it&rsquo;s built around
-            exactly the kind of work the diagnostic just flagged.
+            Want help fixing your weakest system? A 45-minute CLARITY call with Shina is the quickest way to agree
+            what to fix first.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
-              href="/entrepreneur-os/workshop"
+              href="/entrepreneur-os/clarity"
               className="px-7 py-3.5 rounded text-sm font-semibold border-0"
               style={{ background: "var(--navy)", color: "#fff" }}
             >
-              See the workshop →
+              Book a CLARITY call →
             </Link>
             <Link
-              href="/entrepreneur-os/book"
+              href="/entrepreneur-os/reset"
               className="px-7 py-3.5 rounded text-sm font-semibold"
               style={{ background: "transparent", color: "var(--navy)", border: "1.5px solid var(--navy)" }}
             >
-              Read more about the book
+              Reset 3.0, 30 January
             </Link>
           </div>
         </div>

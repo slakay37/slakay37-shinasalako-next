@@ -17,20 +17,28 @@ export function escapeHtml(value: string): string {
  * (newsletter, welcome sequence, Reset 3.0 and Beyond You announcements).
  *
  * Uses RESEND_SEGMENT_ID if set, so founder-brand contacts sit in their own segment.
+ * extraSegmentId adds the contact to a second segment too (e.g. Reset 3.0 interest).
  * Never throws: a failure here must not stop the visitor getting their result.
  */
-export async function addToEmailList(email: string, name?: string): Promise<void> {
+export async function addToEmailList(email: string, name?: string, extraSegmentId?: string): Promise<void> {
   try {
     const firstName = (name || "").trim().split(/\s+/)[0] || undefined;
-    const segmentId = process.env.RESEND_SEGMENT_ID;
+    const segmentIds = [process.env.RESEND_SEGMENT_ID, extraSegmentId].filter(Boolean) as string[];
     const { error } = await resend.contacts.create({
       email: email.trim().toLowerCase(),
       firstName,
       unsubscribed: false,
-      ...(segmentId ? { segments: [{ id: segmentId }] } : {}),
+      ...(segmentIds.length ? { segments: segmentIds.map((id) => ({ id })) } : {}),
     });
     // An "already exists" error is fine: the person is already on the list.
-    if (error && !/exist/i.test(error.message || "")) {
+    if (error && /exist/i.test(error.message || "")) {
+      // Already a contact: still make sure they are in every segment asked for.
+      await Promise.allSettled(
+        segmentIds.map((segmentId) =>
+          resend.contacts.segments.add({ email: email.trim().toLowerCase(), segmentId })
+        )
+      );
+    } else if (error) {
       console.error("addToEmailList:", error);
     }
   } catch (err) {

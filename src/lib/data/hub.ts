@@ -7,7 +7,7 @@ export const hubBooks: BookCard[] = [
     title: "The Entrepreneur Operating System",
     who: "For the founder who has become the bottleneck — building a business that works beyond them.",
     description:
-      "Your business runs on five operating systems, and one of them is leaking. This is the playbook for finding the leak and building the 90-day plan to fix it. The book, the workshop, and a twelve-minute founder diagnostic.",
+      "Your business runs on five operating systems, and one of them is leaking. This is the playbook for finding the leak and building the 90-day plan to fix it. The book, a twelve-minute founder diagnostic, and Reset 3.0.",
     href: "/entrepreneur-os",
     accentColor: "#ff6b00",
   },
@@ -67,7 +67,7 @@ export const hubServices: ServiceCard[] = [
     label: "Training",
     title: "Practitioner programmes",
     description:
-      "Six-week cohorts for fleet teams — Cargo-Owner and Transporter programmes, plus in-house cohorts. And the half-day Entrepreneur OS workshop for founders in Lagos.",
+      "Six-week cohorts for fleet teams — Cargo-Owner and Transporter programmes, plus in-house cohorts.",
     ctaText: "See the programmes →",
     ctaHref: "/fleet/training",
   },
