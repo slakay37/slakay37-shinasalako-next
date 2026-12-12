@@ -31,7 +31,7 @@ export async function POST(req: Request) {
       from: `Shina Salako <${FROM}>`,
       to: [email],
       replyTo: REPLY_TO,
-      subject: `Your Founder Diagnostic: the leak is in your ${safeWeakest}`,
+      subject: `Your Founder Diagnostic: the leak is in ${safeWeakest} (${founderSystemTags[weakestOS] ?? ""})`,
       html: `
         <p>Hi ${safeName},</p>
         <h2>Your diagnostic result: ${safeWeakest} (${founderSystemTags[weakestOS] ?? ""})</h2>
