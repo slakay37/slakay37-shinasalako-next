@@ -5,6 +5,7 @@ import { addToEmailList, escapeHtml } from "@/lib/email/list";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { BEYOND_YOU_PRODUCT_ID } from "@/lib/beyond-you-credit";
 import { CLARITY_CREDIT, NEXT_COHORT } from "@/lib/data/beyond-you";
+import { JOINING, joiningEmailHtml, joiningSubject } from "@/lib/data/beyond-you-joining";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
@@ -71,7 +72,7 @@ export async function POST(req: Request) {
           <p>Thank you. Your payment of ${amount}${credit ? " (with your CLARITY call credit)" : ""} is confirmed, and your place on <strong>Beyond You</strong> is reserved.</p>
           <p><strong>${NEXT_COHORT.dates}</strong><br>${NEXT_COHORT.format}. We'll email you the joining link and the timetable before the first day.</p>
           <p><strong>Before then:</strong> take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a> if you haven't yet. We'll use your score on Day 1, and again on Day 3 to see what changed.</p>
-          <p>Block the three days in your diary and tell your team you'll be working on the business, not in it. If you have questions before then, just reply to this email.</p>
+          <p>Block 7pm to 9pm (Lagos time) on all three evenings in your diary, and tell your team you'll be working on the business, not in it. If you have questions before then, just reply to this email.</p>
           <p>Please keep this email. Your payment reference is ${ref}.</p>
           <p>I'm looking forward to working with you,<br>Shina</p>
         `,
@@ -95,6 +96,17 @@ export async function POST(req: Request) {
         `,
       }),
     ]);
+
+    // Once the joining link is set, late payers get the joining email straight away.
+    if (JOINING.link) {
+      await resend.emails.send({
+        from: `Shina Salako <${FROM}>`,
+        to: [email],
+        replyTo: REPLY_TO,
+        subject: joiningSubject,
+        html: joiningEmailHtml().replace(/\{\{name\}\}/g, firstName),
+      }).catch((err) => console.error("Beyond You joining email failed:", err));
+    }
 
     return NextResponse.json({ success: true });
   } catch (error) {
