@@ -2,10 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 
 const photos = [
-  { src: "/images/speaking/dont-take-my-word.jpg", alt: "Shina Salako facilitating a leadership retreat", w: 1200, h: 900, pos: "50% 30%" },
-  { src: "/images/speaking/kpi-pyramid.jpg", alt: "Shina Salako teaching the KPI pyramid", w: 900, h: 1200, pos: "50% 25%" },
-  { src: "/images/speaking-mic.jpg", alt: "Shina Salako speaking", w: 800, h: 1200, pos: "50% 25%" },
-  { src: "/images/speaking/the-session.jpg", alt: "A leadership team in session with Shina Salako", w: 900, h: 1200, pos: "50% 45%" },
+  { src: "/images/speaking/edge-full-room.jpg", alt: "Shina Salako speaking to a full room at The Edge Series", w: 1400, h: 933, pos: "55% 50%" },
+  { src: "/images/speaking/edge-speaking.jpg", alt: "Shina Salako at The Edge Series workforce capacity session", w: 1400, h: 933, pos: "45% 30%" },
+  { src: "/images/speaking/edge-closeup.jpg", alt: "Shina Salako making a point on stage", w: 1400, h: 933, pos: "45% 40%" },
+  { src: "/images/speaking-mic.jpg", alt: "Shina Salako speaking", w: 800, h: 1200, pos: "50% 30%" },
 ];
 
 export default function InTheRoom() {
@@ -18,13 +18,13 @@ export default function InTheRoom() {
               In the room
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-0" style={{ color: "var(--navy)" }}>
-              Working with leadership teams, not just talking to them.
+              In the room with teams who want to work better.
             </h2>
           </div>
           <div>
             <p className="text-sm md:text-base leading-relaxed mb-5" style={{ color: "var(--ink-soft)" }}>
-              Management retreats, team workshops and keynotes, built on the same systems as the book: clear KPIs,
-              cost control and accountability that reaches every desk.
+              Keynotes, workshops and management retreats, built on the same systems as the book: clear priorities,
+              clear KPIs and accountability that reaches every desk.
             </p>
             <Link
               href="/entrepreneur-os/coaching"
@@ -43,7 +43,7 @@ export default function InTheRoom() {
               alt={p.alt}
               width={p.w}
               height={p.h}
-              className="rounded-lg w-full aspect-[4/5] object-cover"
+              className="rounded-lg w-full aspect-[4/3] object-cover"
               style={{ objectPosition: p.pos }}
               sizes="(min-width: 768px) 280px, 50vw"
             />
