@@ -7,9 +7,9 @@ export default function HubFooter() {
       style={{ background: "#13294b", color: "rgba(255,255,255,0.8)" }}
     >
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 md:gap-10 mb-8">
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h4 className="text-[11px] tracking-widest uppercase mb-3" style={{ color: "var(--cream)" }}>
               Shina Salako
             </h4>

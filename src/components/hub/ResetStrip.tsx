@@ -10,7 +10,7 @@ export default function ResetStrip() {
   return (
     <section className="py-12 md:py-16" style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-end mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-end mb-6 md:mb-8">
           <div>
             <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>
               RESET Conference
@@ -43,7 +43,7 @@ export default function ResetStrip() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {photos.map((p) => (
             <Image
               key={p.src}
@@ -51,7 +51,7 @@ export default function ResetStrip() {
               alt={p.alt}
               width={p.w}
               height={p.h}
-              className="rounded-lg w-full aspect-[16/9] object-cover"
+              className="rounded-lg w-full aspect-[4/3] sm:aspect-[16/9] object-cover"
               sizes="(min-width: 768px) 540px, 100vw"
             />
           ))}
