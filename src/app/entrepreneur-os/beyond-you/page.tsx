@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
-import BeyondYouApply from "@/components/eos/BeyondYouApply";
+import BeyondYouRegister from "@/components/eos/BeyondYouRegister";
 import {
   BEYOND_YOU_PRICE,
   CLARITY_CREDIT,
@@ -15,19 +15,19 @@ import {
 export const metadata = buildMetadata({
   title: "Beyond You: three days, five systems",
   description:
-    "Beyond You with Shina Salako. Three days working on the five systems of The Entrepreneur Operating System, so you move from the founder who does everything to a structured CEO. ₦150,000, by application.",
+    "Beyond You with Shina Salako. Three days working on the five systems of The Entrepreneur Operating System, so you move from the founder who does everything to a structured CEO. Live online, 11 to 13 March 2027. ₦150,000.",
   path: "/entrepreneur-os/beyond-you",
 });
 
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 
 const joinSteps = [
-  { label: "1. Apply", desc: "Tell us about your business below. It takes about five minutes and is free." },
   {
-    label: "2. Check the fit",
-    desc: "We reply within two working days. If you haven't had a CLARITY call, we'll arrange one or a short call first.",
+    label: "1. Check it fits",
+    desc: "Read who it's for above. Not sure? Book a CLARITY call first, and the fee counts towards your place.",
   },
-  { label: "3. Reserve your seat", desc: "If it's the right fit, we send payment details and your seat is held." },
+  { label: "2. Reserve your place", desc: "Fill in the form below and pay securely. Your place is confirmed by email straight away." },
+  { label: "3. Get ready", desc: "Take the Founder Diagnostic. We send the joining link and timetable before Day 1." },
 ];
 
 export default function BeyondYouPage() {
@@ -35,7 +35,7 @@ export default function BeyondYouPage() {
     { label: "Dates", value: NEXT_COHORT.dates ?? "Next cohort to be announced" },
     { label: "Format", value: NEXT_COHORT.format ?? "Three full days" },
     { label: "Investment", value: naira(BEYOND_YOU_PRICE) },
-    { label: "Seats", value: NEXT_COHORT.seats ? `${NEXT_COHORT.seats} founders` : "Open, by application" },
+    { label: "Seats", value: NEXT_COHORT.seats ? `${NEXT_COHORT.seats} founders` : "Open" },
   ];
 
   return (
@@ -55,11 +55,11 @@ export default function BeyondYouPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href="#apply"
+                href="#join"
                 className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold border-0"
                 style={{ background: "var(--amber)", color: "#fff" }}
               >
-                Apply for Beyond You →
+                Reserve your place →
               </a>
               <Link
                 href="/entrepreneur-os/clarity"
@@ -171,15 +171,15 @@ export default function BeyondYouPage() {
           </p>
           <p className="text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
             Had a CLARITY call? Your {naira(CLARITY_CREDIT)} counts in full towards Beyond You if you join within 14 days
-            of the call.
+            of the call. Pay with the same email and the credit is applied automatically.
           </p>
         </div>
       </section>
 
-      <section id="apply" className="py-12 md:py-16" style={{ background: "var(--cream)" }}>
+      <section id="join" className="py-12 md:py-16" style={{ background: "var(--cream)" }}>
         <div style={{ maxWidth: "640px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>How to join</p>
-          <h2 className="font-serif text-2xl sm:text-3xl mb-5" style={{ color: "var(--navy)" }}>Apply for Beyond You</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-5" style={{ color: "var(--navy)" }}>Reserve your place</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
             {joinSteps.map((s) => (
               <div key={s.label} className="bg-white rounded-lg p-4" style={{ border: "1px solid var(--line)" }}>
@@ -188,7 +188,7 @@ export default function BeyondYouPage() {
               </div>
             ))}
           </div>
-          <BeyondYouApply />
+          <BeyondYouRegister fullPrice={BEYOND_YOU_PRICE} dates={NEXT_COHORT.dates ?? ""} />
         </div>
       </section>
     </main>

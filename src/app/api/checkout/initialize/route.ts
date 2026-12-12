@@ -3,6 +3,7 @@ import { getProduct } from "@/lib/registry";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { randomUUID } from "crypto";
 import { countResetSeatsSold, RESET_CAPACITY } from "@/lib/reset-seats";
+import { BEYOND_YOU_PRODUCT_ID, BEYOND_YOU_SALES_CLOSE, beyondYouPrice } from "@/lib/beyond-you-credit";
 
 /**
  * POST /api/checkout/initialize
@@ -61,6 +62,18 @@ export async function POST(req: Request) {
       }
     }
 
+    // Beyond You: closed once the cohort starts; CLARITY credit worked out here, never by the client.
+    let amountNaira = product.amountNaira;
+    const serverMeta: Record<string, string> = {};
+    if (product.id === BEYOND_YOU_PRODUCT_ID) {
+      if (Date.now() >= BEYOND_YOU_SALES_CLOSE.getTime()) {
+        return NextResponse.json({ error: "Payments for this cohort have closed." }, { status: 409 });
+      }
+      const price = await beyondYouPrice(email);
+      amountNaira = price.amountNaira;
+      serverMeta.clarityCredit = price.credit ? "yes" : "no";
+    }
+
     // Generate a unique reference
     const reference = `SS-${productId.toUpperCase()}-${randomUUID().split("-")[0].toUpperCase()}-${Date.now()}`;
 
@@ -73,14 +86,16 @@ export async function POST(req: Request) {
       },
       body: JSON.stringify({
         email,
-        amount: product.amountNaira * 100, // convert to kobo
+        amount: amountNaira * 100, // convert to kobo
         reference,
         currency: "NGN",
+        // productId and server-worked fields come last so client metadata can't overwrite them.
         metadata: {
           name,
           product: product.name,
-          productId: product.id,
           ...metadata,
+          productId: product.id,
+          ...serverMeta,
         },
       }),
     });
@@ -99,7 +114,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       accessCode: data.access_code,
       reference: data.reference,
-      amount: product.amountNaira,
+      amount: amountNaira,
       productName: product.name,
     });
 

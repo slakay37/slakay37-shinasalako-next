@@ -82,6 +82,15 @@ export const PRODUCTS: Record<string, Product> = {
     digital: false,
   },
 
+  // Beyond You, March 2027 cohort (live online, 11 to 13 March 2027).
+  // ₦25,000 less when the buyer paid for a CLARITY call recently (see lib/beyond-you-credit.ts).
+  "beyond-you-2027-03": {
+    id: "beyond-you-2027-03",
+    name: "Beyond You (March 2027)",
+    amountNaira: 150000,
+    digital: false,
+  },
+
   // Reset 3.0 ticket (30 January 2027)
   "reset-3-ticket": {
     id: "reset-3-ticket",
