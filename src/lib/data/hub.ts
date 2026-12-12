@@ -83,7 +83,7 @@ export const hubServices: ServiceCard[] = [
 
 export const hubCredentials: CredentialBadge[] = [
   { value: "18+ years", label: "Building & selling businesses" },
-  { value: "12 years", label: "Embedded at Guinness Nigeria" },
-  { value: "Maxwell Leadership", label: "Certified team member" },
-  { value: "PowerFleet", label: "Affiliated consultant" },
+  { value: "Maxwell Leadership", label: "Certified coach & speaker" },
+  { value: "Author", label: "The Entrepreneur Operating System" },
+  { value: "RESET", label: "Conference founder & host" },
 ];
