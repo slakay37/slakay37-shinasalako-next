@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function HubHero() {
   return (
-    <header className="py-14 md:py-20 overflow-hidden" style={{ background: "var(--navy)", color: "#fff" }}>
+    <header className="py-10 md:py-14 overflow-hidden" style={{ background: "var(--navy)", color: "#fff" }}>
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-10 md:gap-14 items-center">
           <div>

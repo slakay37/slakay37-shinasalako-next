@@ -9,7 +9,7 @@ const photos = [
 
 export default function InTheRoom() {
   return (
-    <section className="py-16 md:py-20" style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
+    <section className="py-12 md:py-16" style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-end mb-8">
           <div>

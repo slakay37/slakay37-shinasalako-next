@@ -5,7 +5,7 @@ export default function WorkWith() {
   return (
     <section
       id="work"
-      className="py-16 md:py-24"
+      className="py-12 md:py-16"
       style={{ background: "var(--cream)", borderBottom: "1px solid var(--line)" }}
     >
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
