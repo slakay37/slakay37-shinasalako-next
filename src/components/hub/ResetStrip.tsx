@@ -5,7 +5,6 @@ const photos = [
   { src: "/images/reset/shina-on-stage.jpg", alt: "Shina Salako speaking at RESET 2025", w: 1200, h: 864 },
   { src: "/images/reset/fireside-chat.jpg", alt: "The RESET 2025 fireside chat", w: 1200, h: 672 },
   { src: "/images/reset/the-room.jpg", alt: "The room at RESET 2025", w: 1200, h: 672 },
-  { src: "/images/reset/reset-2025-group.jpg", alt: "Attendees at RESET 2025", w: 1200, h: 672 },
 ];
 
 export default function ResetStrip() {
@@ -45,7 +44,7 @@ export default function ResetStrip() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {photos.map((p) => (
             <Image
               key={p.src}
@@ -54,7 +53,7 @@ export default function ResetStrip() {
               width={p.w}
               height={p.h}
               className="rounded-lg w-full aspect-[4/3] object-cover"
-              sizes="(min-width: 768px) 280px, 50vw"
+              sizes="(min-width: 768px) 360px, 100vw"
             />
           ))}
         </div>
