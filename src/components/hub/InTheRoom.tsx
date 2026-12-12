@@ -11,7 +11,7 @@ export default function InTheRoom() {
   return (
     <section className="py-12 md:py-16" style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-end mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-end mb-6 md:mb-8">
           <div>
             <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>
               In the room
@@ -34,15 +34,15 @@ export default function InTheRoom() {
             </Link>
           </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-          {photos.map((p) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 mb-2 sm:mb-3">
+          {photos.map((p, i) => (
             <Image
               key={p.src}
               src={p.src}
               alt={p.alt}
               width={p.w}
               height={p.h}
-              className="rounded-lg w-full aspect-[4/3] object-cover"
+              className={`rounded-lg w-full aspect-[4/3] object-cover ${i === 2 ? "hidden sm:block" : ""}`}
               style={{ objectPosition: p.pos }}
               sizes="(min-width: 768px) 280px, 50vw"
             />

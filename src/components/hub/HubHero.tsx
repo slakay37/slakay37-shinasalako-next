@@ -5,7 +5,7 @@ export default function HubHero() {
   return (
     <header className="py-10 md:py-14 overflow-hidden" style={{ background: "var(--navy)", color: "#fff" }}>
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-10 md:gap-14 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-8 md:gap-14 items-center">
           <div>
             <p className="text-[11px] tracking-widest uppercase font-bold mb-4" style={{ color: "var(--amber)" }}>
               Founder · Author · Maxwell Leadership coach
@@ -41,7 +41,7 @@ export default function HubHero() {
             </p>
           </div>
 
-          <div className="relative mx-auto w-full" style={{ maxWidth: "420px" }}>
+          <div className="relative mx-auto w-full max-w-[290px] md:max-w-[420px]">
             <Image
               src="/images/hero-speaking.jpg"
               alt="Shina Salako speaking to founders"

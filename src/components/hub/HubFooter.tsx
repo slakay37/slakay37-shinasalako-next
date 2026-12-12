@@ -7,17 +7,14 @@ export default function HubFooter() {
       style={{ background: "#13294b", color: "rgba(255,255,255,0.8)" }}
     >
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 md:gap-10 mb-8">
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h4 className="text-[11px] tracking-widest uppercase mb-3" style={{ color: "var(--cream)" }}>
               Shina Salako
             </h4>
-            <p className="mb-2">Author, operator, and builder · Lagos, Nigeria</p>
-            <p>Three books, their diagnostics and programmes — for founders, fleet leaders, and the season you are building through.</p>
-            <p className="text-xs mt-4 pt-4" style={{ color: "rgba(255,255,255,0.55)", borderTop: "1px solid rgba(255,255,255,0.1)" }}>
-              SALCOMMS KWIK XTRA LIMITED · Affiliated with PowerFleet.
-            </p>
+            <p className="mb-2">Author, founder and Maxwell Leadership coach · Lagos, Nigeria</p>
+            <p>Helping founders build businesses that work beyond them, through the book, the Founder Diagnostic, coaching and the RESET conference.</p>
           </div>
 
           <div>
@@ -42,9 +39,9 @@ export default function HubFooter() {
             <ul className="space-y-1.5">
               {[
                 { href: "/entrepreneur-os/diagnostic", label: "Founder diagnostic" },
-                { href: "/fleet/assessment", label: "Fleet assessment" },
-                { href: "/joseph-protocol#quiz", label: "Find your phase" },
-                { href: "/fleet/training", label: "Programmes" },
+                { href: "/entrepreneur-os/reset#ebook", label: "Free RESET 2025 eBook" },
+                { href: "/entrepreneur-os/clarity", label: "CLARITY call" },
+                { href: "/entrepreneur-os/reset", label: "Reset 3.0" },
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="border-0 hover:text-white transition-colors" style={{ color: "rgba(255,255,255,0.85)" }}>
@@ -56,13 +53,13 @@ export default function HubFooter() {
           </div>
 
           <div>
-            <h4 className="text-[11px] tracking-widest uppercase mb-3" style={{ color: "var(--cream)" }}>Company</h4>
+            <h4 className="text-[11px] tracking-widest uppercase mb-3" style={{ color: "var(--cream)" }}>Connect</h4>
             <ul className="space-y-1.5">
               {[
                 { href: "/entrepreneur-os/about", label: "About" },
-                { href: "/fleet/contact", label: "Contact" },
-                { href: "/fleet/privacy", label: "Privacy" },
-                { href: "/fleet/terms", label: "Terms" },
+                { href: "/entrepreneur-os/coaching", label: "Contact" },
+                { href: "/entrepreneur-os/privacy", label: "Privacy" },
+                { href: "/entrepreneur-os/terms", label: "Terms" },
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="border-0 hover:text-white transition-colors" style={{ color: "rgba(255,255,255,0.85)" }}>
@@ -78,7 +75,7 @@ export default function HubFooter() {
           className="flex flex-wrap justify-between gap-4 pt-5 text-[13px]"
           style={{ borderTop: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.6)" }}
         >
-          <span>© 2026 Shina Salako · SALCOMMS KWIK XTRA LIMITED. All rights reserved.</span>
+          <span>© 2026 Shina Salako. All rights reserved.</span>
           <span>
             shinasalako.com ·{" "}
             <a href="mailto:hello@shinasalako.com" className="border-0 hover:text-white" style={{ color: "rgba(255,255,255,0.6)" }}>

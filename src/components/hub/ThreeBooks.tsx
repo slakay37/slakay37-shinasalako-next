@@ -10,15 +10,15 @@ export default function ThreeBooks() {
     >
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
         {/* Featured: the founder book */}
-        <div className="grid grid-cols-1 md:grid-cols-[0.7fr_1.3fr] gap-10 md:gap-14 items-center mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-[0.7fr_1.3fr] gap-7 md:gap-14 items-center mb-10">
           <Link href="/entrepreneur-os/book" className="flex justify-center border-0">
             <Image
               src="/images/cover-eos.jpg"
               alt="The Entrepreneur Operating System book cover"
               width={600}
               height={900}
-              className="rounded-md w-full h-auto"
-              style={{ maxWidth: "280px", boxShadow: "0 28px 58px -14px rgba(20,33,61,.45)" }}
+              className="rounded-md w-full h-auto max-w-[190px] md:max-w-[280px]"
+              style={{ boxShadow: "0 28px 58px -14px rgba(20,33,61,.45)" }}
             />
           </Link>
           <div>
