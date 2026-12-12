@@ -3,6 +3,7 @@ import GlobalBar from "@/components/global/GlobalBar";
 import HubHero from "@/components/hub/HubHero";
 import ThreeBooks from "@/components/hub/ThreeBooks";
 import ResetStrip from "@/components/hub/ResetStrip";
+import InTheRoom from "@/components/hub/InTheRoom";
 import WorkWith from "@/components/hub/WorkWith";
 import HubAuthor from "@/components/hub/HubAuthor";
 import HubFinalCta from "@/components/hub/HubFinalCta";
@@ -22,6 +23,7 @@ export default function HubPage() {
       <HubHero />
       <ResetStrip />
       <ThreeBooks />
+      <InTheRoom />
       <WorkWith />
       <HubAuthor />
       <HubFinalCta />
