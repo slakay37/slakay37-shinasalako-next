@@ -84,7 +84,7 @@ export default function EosResetPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24" style={{ background: "var(--navy)" }}>
+      <section id="ebook" className="py-16 md:py-24" style={{ background: "var(--navy)" }}>
         <div style={{ maxWidth: "1000px" }} className="mx-auto px-5 md:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <div className="flex justify-center">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { hubBooks } from "@/lib/data/hub";
+import Image from "next/image";
 
 export default function ThreeBooks() {
   return (
@@ -9,48 +9,100 @@ export default function ThreeBooks() {
       style={{ background: "var(--cream)", borderBottom: "1px solid var(--line)" }}
     >
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
-        <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>
-          The books
-        </p>
-        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-8 md:mb-10" style={{ color: "var(--navy)" }}>
-          Pick the operating system you are working on.
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {hubBooks.map((book) => (
-            <div
-              key={book.slug}
-              className="bg-white rounded-xl flex flex-col overflow-hidden"
-              style={{ border: "1px solid var(--line)" }}
-            >
-              <div className="h-2" style={{ background: book.accentColor }} />
-              <div className="px-6 pt-6 pb-0">
-                <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: book.accentColor }}>
-                  {book.label}
-                </p>
-                <h3 className="font-serif text-xl md:text-2xl mb-3 leading-snug" style={{ color: "var(--navy)" }}>
-                  {book.title}
-                </h3>
-                <p className="font-serif italic text-sm md:text-base leading-relaxed mb-4" style={{ color: "var(--ink-soft)" }}>
-                  {book.who}
-                </p>
-              </div>
-              <div className="px-6 flex-1">
-                <p className="text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>
-                  {book.description}
-                </p>
-              </div>
-              <div className="px-6 py-6 mt-2">
-                <Link
-                  href={book.href}
-                  className="block text-center rounded-md text-sm font-bold py-3 px-4 border-0"
-                  style={{ background: "var(--amber)", color: "#fff" }}
-                >
-                  Explore →
-                </Link>
-              </div>
+        {/* Featured: the founder book */}
+        <div className="grid grid-cols-1 md:grid-cols-[0.7fr_1.3fr] gap-10 md:gap-14 items-center mb-16">
+          <Link href="/entrepreneur-os/book" className="flex justify-center border-0">
+            <Image
+              src="/images/cover-eos.jpg"
+              alt="The Entrepreneur Operating System book cover"
+              width={600}
+              height={900}
+              className="rounded-md w-full h-auto"
+              style={{ maxWidth: "280px", boxShadow: "0 28px 58px -14px rgba(20,33,61,.45)" }}
+            />
+          </Link>
+          <div>
+            <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--amber)" }}>
+              The book for founders
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-4" style={{ color: "var(--navy)" }}>
+              The Entrepreneur Operating System
+            </h2>
+            <p className="font-serif italic text-base md:text-lg mb-4" style={{ color: "var(--ink-soft)" }}>
+              How to start, structure, grow and scale a business that works beyond you.
+            </p>
+            <p className="text-sm md:text-base leading-relaxed mb-6" style={{ color: "var(--ink-soft)" }}>
+              Every business runs on five operating systems: Founder, Market, Model, Management and Momentum. When
+              growth stalls, one of them is leaking. The book shows you how to find it and fix it, in 25 chapters
+              written for the working founder.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                href="/entrepreneur-os/book"
+                className="inline-block text-center px-6 py-3 rounded-full text-sm font-semibold border-0"
+                style={{ background: "var(--amber)", color: "#fff" }}
+              >
+                Get the book · ₦25,000
+              </Link>
+              <Link
+                href="/entrepreneur-os/clarity"
+                className="inline-block text-center px-6 py-3 rounded-full text-sm font-semibold"
+                style={{ background: "transparent", color: "var(--navy)", border: "1.5px solid var(--navy)" }}
+              >
+                Book a CLARITY call
+              </Link>
             </div>
-          ))}
+          </div>
+        </div>
+
+        {/* Also by Shina */}
+        <p className="text-[11px] tracking-widest uppercase font-bold mb-5" style={{ color: "var(--teal)" }}>
+          Also by Shina
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <Link
+            href="/fleet"
+            className="bg-white rounded-xl p-5 flex gap-5 items-center border-0"
+            style={{ border: "1px solid var(--line)" }}
+          >
+            <Image
+              src="/images/cover-fleet.jpg"
+              alt="Telematics & Fleet Management book cover"
+              width={600}
+              height={900}
+              className="rounded w-20 h-auto flex-shrink-0"
+            />
+            <div>
+              <p className="text-[10px] tracking-widest uppercase font-bold mb-1" style={{ color: "var(--amber)" }}>
+                For fleet leaders
+              </p>
+              <h3 className="font-serif text-lg mb-1" style={{ color: "var(--navy)" }}>Telematics &amp; Fleet Management</h3>
+              <p className="text-sm mb-0" style={{ color: "var(--ink-soft)" }}>
+                The operating playbook for fleet leaders, with a 10-minute fleet maturity assessment. →
+              </p>
+            </div>
+          </Link>
+          <Link
+            href="/joseph-protocol"
+            className="bg-white rounded-xl p-5 flex gap-5 items-center border-0"
+            style={{ border: "1px solid var(--line)" }}
+          >
+            <div
+              className="rounded w-20 flex-shrink-0 flex items-center justify-center text-center font-serif text-xs font-bold p-2"
+              style={{ aspectRatio: "2 / 3", background: "var(--navy)", color: "var(--cream)" }}
+            >
+              The Joseph Protocol
+            </div>
+            <div>
+              <p className="text-[10px] tracking-widest uppercase font-bold mb-1" style={{ color: "var(--navy)" }}>
+                For the season you are in
+              </p>
+              <h3 className="font-serif text-lg mb-1" style={{ color: "var(--navy)" }}>The Joseph Protocol</h3>
+              <p className="text-sm mb-0" style={{ color: "var(--ink-soft)" }}>
+                For the builder in a long season, with a Find Your Phase quiz. →
+              </p>
+            </div>
+          </Link>
         </div>
       </div>
     </section>

@@ -51,7 +51,7 @@ export default function EosAuthor() {
               style={{ color: "var(--navy)", margin: 0 }}
             >
               &ldquo;I write for the founder I was in 2009, the one who
-              thought hustle was strategy.&rdquo;
+              thought working harder was the strategy.&rdquo;
             </p>
           </div>
         </div>

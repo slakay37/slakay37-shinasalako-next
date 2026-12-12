@@ -18,12 +18,11 @@ export default function HubAuthor() {
             style={{ aspectRatio: "1/1.15" }}
           >
             <Image
-              src="/images/shina.jpg"
-              alt="Shina Salako"
+              src="/images/reset/shina-on-stage.jpg"
+              alt="Shina Salako speaking at RESET 2025"
               fill
-              className="object-cover object-top"
+              className="object-cover object-center"
               sizes="(max-width: 768px) 280px, 420px"
-              priority
             />
           </div>
 

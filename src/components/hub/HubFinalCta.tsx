@@ -8,13 +8,13 @@ export default function HubFinalCta() {
           className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] mb-5 mx-auto text-center"
           style={{ color: "#fff", maxWidth: "620px", lineHeight: "1.15" }}
         >
-          Not sure where to start? Take a diagnostic.
+          Not sure where to start? Take the Founder Diagnostic.
         </h2>
         <p
           className="font-serif italic text-base md:text-xl mb-8 mx-auto text-center"
           style={{ color: "var(--cream)", maxWidth: "560px" }}
         >
-          Twelve minutes can save you twelve months. Find out which system is leaking before you decide what to read.
+          Twelve minutes can save you twelve months. Find out which of your five systems is leaking, and what to fix first.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
           <Link
@@ -22,14 +22,14 @@ export default function HubFinalCta() {
             className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold border-0"
             style={{ background: "var(--cream)", color: "var(--navy)" }}
           >
-            Founder diagnostic
+            Take the Founder Diagnostic →
           </Link>
           <Link
             href="/fleet/assessment"
             className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold"
             style={{ background: "transparent", color: "#fff", border: "1.5px solid rgba(235,243,251,0.6)" }}
           >
-            Fleet assessment
+            Running a fleet? Fleet assessment
           </Link>
         </div>
       </div>
