@@ -1,7 +1,7 @@
 /**
  * Beyond You: the 3-day cohort that puts The Entrepreneur Operating System into practice.
- * Update NEXT_COHORT when the dates are fixed. While dates is null the page says
- * "dates to be announced" and applications still open.
+ * Update NEXT_COHORT (and the product in lib/registry.ts) for each new cohort.
+ * Founders pay on the page; a recent CLARITY call is credited automatically.
  */
 export const BEYOND_YOU_PRICE = 150000;
 export const CLARITY_CREDIT = 25000;
@@ -9,7 +9,7 @@ export const CLARITY_CREDIT = 25000;
 export const NEXT_COHORT: { dates: string | null; format: string | null; seats: number | null } = {
   dates: "Thursday 11 to Saturday 13 March 2027",
   format: "Live online, three full days",
-  seats: null, // null = no cap; entry is by application
+  seats: null, // null = no cap
 };
 
 export const beyondYouDays = [
