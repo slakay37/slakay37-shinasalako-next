@@ -7,9 +7,9 @@ export const BEYOND_YOU_PRICE = 150000;
 export const CLARITY_CREDIT = 25000;
 
 export const NEXT_COHORT: { dates: string | null; format: string | null; seats: number | null } = {
-  dates: null, // e.g. "Thursday 19 to Saturday 21 February 2027"
-  format: null, // e.g. "In person, Lagos" or "Live online"
-  seats: null, // e.g. 20
+  dates: "Thursday 11 to Saturday 13 March 2027",
+  format: "Live online, three full days",
+  seats: null, // null = no cap; entry is by application
 };
 
 export const beyondYouDays = [
@@ -31,7 +31,7 @@ export const beyondYouDays = [
 ];
 
 export const beyondYouIncludes = [
-  "Three full days on the five systems, each one taught and then worked on in the room",
+  "Three full days on the five systems, each one taught live and then worked on together",
   "Your own written processes to take back to the business, not generic notes",
   "The Founder Diagnostic at the start and the end, so you can see what changed",
   "A 30-day follow-up check-in to review progress and fix what's stuck",
@@ -40,7 +40,7 @@ export const beyondYouIncludes = [
 export const beyondYouFor = [
   "You run a business that already has customers and at least a small team",
   "Every call, payment and complaint still comes to you",
-  "You're ready to do the work in the room and put it in place afterwards",
+  "You're ready to do the work live online and put it in place afterwards",
 ];
 
 export const beyondYouNotFor = [

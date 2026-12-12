@@ -35,7 +35,7 @@ export default function BeyondYouPage() {
     { label: "Dates", value: NEXT_COHORT.dates ?? "Next cohort to be announced" },
     { label: "Format", value: NEXT_COHORT.format ?? "Three full days" },
     { label: "Investment", value: naira(BEYOND_YOU_PRICE) },
-    { label: "Seats", value: NEXT_COHORT.seats ? `${NEXT_COHORT.seats} founders` : "Small cohort, by application" },
+    { label: "Seats", value: NEXT_COHORT.seats ? `${NEXT_COHORT.seats} founders` : "Open, by application" },
   ];
 
   return (
@@ -44,7 +44,7 @@ export default function BeyondYouPage() {
         <div style={{ maxWidth: "1080px" }} className="mx-auto px-5 md:px-8 grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-8 md:gap-12 items-center">
           <div>
             <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--amber)" }}>
-              Beyond You · 3-day cohort · by application
+              Beyond You · 11–13 March 2027 · live online
             </p>
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight mb-4" style={{ color: "#fff" }}>
               From the founder who does everything to a structured CEO.
@@ -167,7 +167,7 @@ export default function BeyondYouPage() {
           </h2>
           <p className="text-sm md:text-base leading-relaxed mb-3" style={{ color: "var(--ink-soft)" }}>
             Set it against another year of being the bottleneck: contracts you can&rsquo;t take on, staff who leave,
-            and weeks you can&rsquo;t step away. Results depend on the work you put in, in the room and afterwards.
+            and weeks you can&rsquo;t step away. Results depend on the work you put in, during the three days and afterwards.
           </p>
           <p className="text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
             Had a CLARITY call? Your {naira(CLARITY_CREDIT)} counts in full towards Beyond You if you join within 14 days
