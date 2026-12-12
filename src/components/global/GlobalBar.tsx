@@ -4,53 +4,15 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark, faChevronDown } from "@fortawesome/free-solid-svg-icons";
 
-const navItems = [
-  { label: "Home", href: "/", children: [] },
-  {
-    label: "Entrepreneur OS",
-    href: "/entrepreneur-os",
-    children: [
-      { href: "/entrepreneur-os", label: "Overview" },
-      { href: "/entrepreneur-os/book", label: "The Book" },
-      { href: "/entrepreneur-os/reset", label: "Reset 3.0" },
-      { href: "/entrepreneur-os/clarity", label: "CLARITY Call" },
-      { href: "/entrepreneur-os/coaching", label: "Coaching" },
-      { href: "/entrepreneur-os/diagnostic", label: "Take the Diagnostic" },
-      { href: "/entrepreneur-os/about", label: "About" },
-    ],
-  },
-  {
-    label: "Fleet & Telematics",
-    href: "/fleet",
-    children: [
-      { href: "/fleet", label: "Overview" },
-      { href: "/fleet/book", label: "The Book" },
-      { href: "/fleet/toolkit", label: "The Practitioner's Toolkit" },
-      { href: "/fleet/training", label: "Training Programmes" },
-      { href: "/fleet/assessment", label: "FOS Assessment" },
-      { href: "/fleet/audit", label: "15-Minute Reporting Audit" },
-      { href: "/fleet/firstlook", label: "Get the First Look" },
-      { href: "/fleet/contact", label: "Contact" },
-    ],
-  },
-  {
-    label: "The Joseph Protocol",
-    href: "/joseph-protocol",
-    children: [
-      { href: "/joseph-protocol", label: "Overview" },
-      { href: "/joseph-protocol#quiz", label: "Find Your Phase" },
-    ],
-  },
-  {
-    label: "Resources",
-    href: "/resources",
-    children: [
-      { href: "/resources", label: "All Resources" },
-      { href: "/entrepreneur-os/about", label: "About Shina" },
-      { href: "/fleet/contact", label: "Contact" },
-    ],
-  },
+type NavLink = { href: string; label: string };
+const navItems: { label: string; href: string; children: NavLink[] }[] = [
+  { label: "The Book", href: "/entrepreneur-os/book", children: [] },
+  { label: "Reset 3.0", href: "/entrepreneur-os/reset", children: [] },
+  { label: "CLARITY Call", href: "/entrepreneur-os/clarity", children: [] },
+  { label: "Coaching", href: "/entrepreneur-os/coaching", children: [] },
+  { label: "About", href: "/entrepreneur-os/about", children: [] },
 ];
+const ctaItem = { label: "Free Diagnostic", href: "/entrepreneur-os/diagnostic" };
 
 function NavItem({ item }: { item: typeof navItems[0] }) {
   const [open, setOpen] = useState(false);
@@ -172,6 +134,15 @@ export default function GlobalBar() {
             {navItems.map((item) => (
               <NavItem key={item.href + item.label} item={item} />
             ))}
+            <li>
+              <Link
+                href={ctaItem.href}
+                className="inline-block text-[13px] font-semibold px-4 py-1.5 rounded-full border-0 whitespace-nowrap"
+                style={{ background: "var(--amber)", color: "#fff" }}
+              >
+                {ctaItem.label}
+              </Link>
+            </li>
           </ul>
 
           {/* Mobile hamburger */}
@@ -252,6 +223,14 @@ export default function GlobalBar() {
                 )}
               </div>
             ))}
+            <Link
+              href={ctaItem.href}
+              className="mt-3 block text-center py-3 rounded-full text-sm font-semibold border-0"
+              style={{ background: "var(--amber)", color: "#fff" }}
+              onClick={() => setOpen(false)}
+            >
+              {ctaItem.label}
+            </Link>
           </div>
         )}
       </div>

@@ -2,8 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 
 const photos = [
+  { src: "/images/speaking/executive-retreat.jpg", alt: "Shina Salako facilitating an executive leadership retreat", w: 1600, h: 1200, pos: "40% 35%" },
   { src: "/images/speaking/edge-speaking.jpg", alt: "Shina Salako leading a workforce capacity session", w: 1600, h: 917, pos: "60% 30%" },
-  { src: "/images/speaking/edge-closeup.jpg", alt: "Shina Salako making a point on stage", w: 1600, h: 917, pos: "35% 40%" },
   { src: "/images/speaking-mic.jpg", alt: "Shina Salako speaking", w: 800, h: 1200, pos: "50% 30%" },
 ];
 
@@ -34,7 +34,7 @@ export default function InTheRoom() {
             </Link>
           </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
           {photos.map((p) => (
             <Image
               key={p.src}
@@ -48,7 +48,14 @@ export default function InTheRoom() {
             />
           ))}
         </div>
-
+        <Image
+          src="/images/speaking/team-group.jpg"
+          alt="Shina Salako with participants after a workforce capacity session"
+          width={1800}
+          height={452}
+          className="rounded-lg w-full h-auto"
+          sizes="(min-width: 1140px) 1080px, 100vw"
+        />
       </div>
     </section>
   );
