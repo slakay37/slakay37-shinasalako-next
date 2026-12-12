@@ -4,52 +4,13 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark, faChevronDown } from "@fortawesome/free-solid-svg-icons";
 
-const navItems = [
-  { label: "Home", href: "/", children: [] },
-  {
-    label: "Entrepreneur OS",
-    href: "/entrepreneur-os",
-    children: [
-      { href: "/entrepreneur-os", label: "Overview" },
-      { href: "/entrepreneur-os/book", label: "The Book" },
-      { href: "/entrepreneur-os/reset", label: "Reset 3.0" },
-      { href: "/entrepreneur-os/clarity", label: "CLARITY Call" },
-      { href: "/entrepreneur-os/coaching", label: "Coaching" },
-      { href: "/entrepreneur-os/diagnostic", label: "Take the Diagnostic" },
-      { href: "/entrepreneur-os/about", label: "About" },
-    ],
-  },
-  {
-    label: "Fleet & Telematics",
-    href: "/fleet",
-    children: [
-      { href: "/fleet", label: "Overview" },
-      { href: "/fleet/book", label: "The Book" },
-      { href: "/fleet/toolkit", label: "The Practitioner's Toolkit" },
-      { href: "/fleet/training", label: "Training Programmes" },
-      { href: "/fleet/assessment", label: "FOS Assessment" },
-      { href: "/fleet/audit", label: "15-Minute Reporting Audit" },
-      { href: "/fleet/firstlook", label: "Get the First Look" },
-      { href: "/fleet/contact", label: "Contact" },
-    ],
-  },
-  {
-    label: "The Joseph Protocol",
-    href: "/joseph-protocol",
-    children: [
-      { href: "/joseph-protocol", label: "Overview" },
-      { href: "/joseph-protocol#quiz", label: "Find Your Phase" },
-    ],
-  },
-  {
-    label: "Resources",
-    href: "/resources",
-    children: [
-      { href: "/resources", label: "All Resources" },
-      { href: "/entrepreneur-os/about", label: "About Shina" },
-      { href: "/fleet/contact", label: "Contact" },
-    ],
-  },
+type NavLink = { href: string; label: string };
+const navItems: { label: string; href: string; children: NavLink[] }[] = [
+  { label: "The Book", href: "/entrepreneur-os/book", children: [] },
+  { label: "Reset 3.0", href: "/entrepreneur-os/reset", children: [] },
+  { label: "CLARITY Call", href: "/entrepreneur-os/clarity", children: [] },
+  { label: "Coaching", href: "/entrepreneur-os/coaching", children: [] },
+  { label: "About", href: "/entrepreneur-os/about", children: [] },
 ];
 
 function NavItem({ item }: { item: typeof navItems[0] }) {
