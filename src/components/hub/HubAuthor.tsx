@@ -36,23 +36,21 @@ export default function HubAuthor() {
               Shina Salako
             </h2>
             <p className="font-serif italic text-sm md:text-base mb-6" style={{ color: "var(--ink-soft)" }}>
-              Author & operator · MD/CEO, SALCOMMS KWIK XTRA LIMITED · Maxwell Leadership Team member
+              Author · Founder, SALCOMMS · Maxwell Leadership certified coach
             </p>
 
             <div className="space-y-4 mb-6">
               <p className="text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
-                Shina Salako started his first business in 2009 with ₦30,000
-                gifted by a neighbour, and spent the next eighteen years
-                building and selling across SMS, fleet management, and consulting.
-                In 2014 he pioneered Guinness Nigeria first fleet management
-                programme — and twelve years later, SALCOMMS is still embedded
-                in that operation.
+                In 2009, Shina Salako was a secondary-school chemistry teacher. A speaker at a
+                workshop challenged the room to start something, so he took ₦30,000 and began
+                selling bulk SMS to schools, churches and businesses. That first step grew into
+                SALCOMMS, the company he leads today.
               </p>
               <p className="text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
-                He writes the books he wishes someone had handed him along the way:
-                one for the founder he was in 2009, one for the fleet leaders he
-                has worked beside for fifteen years, and one for the long seasons
-                in between.
+                Along the way he made the mistake many founders make: he became the bottleneck,
+                an employee in his own business. Building the systems that changed that is what
+                The Entrepreneur Operating System is about, and it is the work he now does with
+                founders through coaching, workshops and the RESET conference.
               </p>
             </div>
 
