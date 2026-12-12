@@ -34,7 +34,7 @@ export default function InTheRoom() {
             </Link>
           </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
           {photos.map((p) => (
             <Image
               key={p.src}
@@ -48,7 +48,14 @@ export default function InTheRoom() {
             />
           ))}
         </div>
-
+        <Image
+          src="/images/speaking/team-group.jpg"
+          alt="Shina Salako with participants after a workforce capacity session"
+          width={1800}
+          height={452}
+          className="rounded-lg w-full h-auto"
+          sizes="(min-width: 1140px) 1080px, 100vw"
+        />
       </div>
     </section>
   );
