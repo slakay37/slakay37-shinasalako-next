@@ -4,6 +4,14 @@ import { addToEmailList, escapeHtml } from "@/lib/email/list";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { validateEmail } from "@/lib/validation";
 import { getFreeResource } from "@/lib/data/free-resources";
+import {
+  RESOURCE_SEQUENCE_DAYS,
+  resourceFirstStep,
+  resourceSequenceFooter,
+  resourceSharedEmails,
+} from "@/lib/data/resource-sequence";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
@@ -33,7 +41,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     const safeName = escapeHtml(String(name).trim().slice(0, 100));
     const firstName = escapeHtml(String(name).trim().split(/\s+/)[0] || "there");
 
-    await addToEmailList(cleanEmail, String(name));
+    const listResult = await addToEmailList(cleanEmail, String(name));
 
     await Promise.allSettled([
       resend.emails.send({
@@ -64,6 +72,30 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         `,
       }),
     ]);
+
+    // Follow-up emails: a first step for this resource, then (for people new to
+    // the list) the shared emails towards the diagnostic, CLARITY and Beyond You.
+    const fill = (html: string) =>
+      html
+        .replace(/\{\{name\}\}/g, firstName)
+        .replace(/\{\{resource\}\}/g, resource.name)
+        .replace(/\{\{link\}\}/g, `${SITE}${resource.pdf}`);
+    const followUps = [
+      resourceFirstStep[resource.slug],
+      ...(listResult === "existing" ? [] : resourceSharedEmails),
+    ].filter(Boolean);
+    await Promise.allSettled(
+      followUps.map((item, i) =>
+        resend.emails.send({
+          from: `Shina Salako <${FROM}>`,
+          to: [cleanEmail],
+          replyTo: REPLY_TO,
+          subject: item.subject,
+          html: fill(item.body) + resourceSequenceFooter,
+          scheduledAt: new Date(Date.now() + RESOURCE_SEQUENCE_DAYS[i] * DAY_MS).toISOString(),
+        })
+      )
+    );
 
     return NextResponse.json({ success: true });
   } catch (error) {
