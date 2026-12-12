@@ -8,6 +8,7 @@ const mainLinks = [
   { href: "/entrepreneur-os/book", label: "The Book" },
   { href: "/entrepreneur-os/reset", label: "Reset 3.0" },
   { href: "/entrepreneur-os/clarity", label: "CLARITY Call" },
+  { href: "/entrepreneur-os/beyond-you", label: "Beyond You" },
   { href: "/entrepreneur-os/coaching", label: "Coaching" },
   { href: "/entrepreneur-os/about", label: "About" },
 ];

@@ -1,0 +1,196 @@
+import Image from "next/image";
+import Link from "next/link";
+import { buildMetadata } from "@/lib/metadata";
+import BeyondYouApply from "@/components/eos/BeyondYouApply";
+import {
+  BEYOND_YOU_PRICE,
+  CLARITY_CREDIT,
+  NEXT_COHORT,
+  beyondYouDays,
+  beyondYouFor,
+  beyondYouIncludes,
+  beyondYouNotFor,
+} from "@/lib/data/beyond-you";
+
+export const metadata = buildMetadata({
+  title: "Beyond You: three days, five systems",
+  description:
+    "Beyond You with Shina Salako. Three days working on the five systems of The Entrepreneur Operating System, so you move from the founder who does everything to a structured CEO. ₦150,000, by application.",
+  path: "/entrepreneur-os/beyond-you",
+});
+
+const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
+
+const joinSteps = [
+  { label: "1. Apply", desc: "Tell us about your business below. It takes about five minutes and is free." },
+  {
+    label: "2. Check the fit",
+    desc: "We reply within two working days. If you haven't had a CLARITY call, we'll arrange one or a short call first.",
+  },
+  { label: "3. Reserve your seat", desc: "If it's the right fit, we send payment details and your seat is held." },
+];
+
+export default function BeyondYouPage() {
+  const details = [
+    { label: "Dates", value: NEXT_COHORT.dates ?? "Next cohort to be announced" },
+    { label: "Format", value: NEXT_COHORT.format ?? "Three full days" },
+    { label: "Investment", value: naira(BEYOND_YOU_PRICE) },
+    { label: "Seats", value: NEXT_COHORT.seats ? `${NEXT_COHORT.seats} founders` : "Small cohort, by application" },
+  ];
+
+  return (
+    <main>
+      <section className="py-12 md:py-16" style={{ background: "var(--navy)" }}>
+        <div style={{ maxWidth: "1080px" }} className="mx-auto px-5 md:px-8 grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-8 md:gap-12 items-center">
+          <div>
+            <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--amber)" }}>
+              Beyond You · 3-day cohort · by application
+            </p>
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight mb-4" style={{ color: "#fff" }}>
+              From the founder who does everything to a structured CEO.
+            </h1>
+            <p className="font-serif italic text-base md:text-lg mb-7" style={{ color: "var(--cream)" }}>
+              Three days working on the five systems of <span className="not-italic">The Entrepreneur Operating System</span>,
+              with your own business on the table. You leave with written systems for how it runs.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a
+                href="#apply"
+                className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold border-0"
+                style={{ background: "var(--amber)", color: "#fff" }}
+              >
+                Apply for Beyond You →
+              </a>
+              <Link
+                href="/entrepreneur-os/clarity"
+                className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold"
+                style={{ background: "transparent", color: "#fff", border: "1.5px solid rgba(235,243,251,0.6)" }}
+              >
+                Start with a CLARITY call
+              </Link>
+            </div>
+          </div>
+          <Image
+            src="/images/speaking/executive-retreat.jpg"
+            alt="Shina Salako working with business leaders around a table"
+            width={1600}
+            height={1200}
+            priority
+            className="rounded-xl w-full h-auto max-w-[420px] mx-auto"
+            style={{ boxShadow: "0 30px 60px -20px rgba(0,0,0,.55)" }}
+          />
+        </div>
+        <div style={{ maxWidth: "1080px" }} className="mx-auto px-5 md:px-8 mt-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {details.map((d) => (
+              <div key={d.label} className="rounded-lg p-4" style={{ background: "rgba(235,243,251,0.07)", border: "1px solid rgba(235,243,251,0.18)" }}>
+                <p className="text-[11px] tracking-widest uppercase font-bold mb-1" style={{ color: "var(--amber)" }}>{d.label}</p>
+                <p className="text-sm font-semibold" style={{ color: "#fff" }}>{d.value}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 md:py-16" style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
+        <div style={{ maxWidth: "780px" }} className="mx-auto px-5 md:px-8">
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Why it exists</p>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-4" style={{ color: "var(--navy)" }}>
+            You can&rsquo;t take a day off, because every call, payment and complaint still comes to you.
+          </h2>
+          <p className="text-sm md:text-base leading-relaxed mb-3" style={{ color: "var(--ink-soft)" }}>
+            I know that place. In the early days of SALCOMMS I was the accountant, the marketer and the man driving the
+            engineers to every installation. It worked until the bigger clients came, and I found out that a business
+            built around one person can only grow as far as that person can stretch.
+          </p>
+          <p className="text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
+            Beyond You is where we fix that together. The book shows you the five systems. These three days are where
+            you build them for your own business, one system at a time.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-12 md:py-16" style={{ background: "var(--cream)" }}>
+        <div style={{ maxWidth: "1080px" }} className="mx-auto px-5 md:px-8">
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>The three days</p>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-6" style={{ color: "var(--navy)" }}>Five systems, worked through in order</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+            {beyondYouDays.map((d) => (
+              <div key={d.label} className="bg-white rounded-lg p-6" style={{ border: "1px solid var(--line)" }}>
+                <p className="text-[11px] tracking-widest uppercase font-bold mb-2" style={{ color: "var(--amber)" }}>{d.label}</p>
+                <h3 className="font-serif text-lg mb-2" style={{ color: "var(--navy)" }}>{d.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>{d.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="font-serif text-xl mb-3" style={{ color: "var(--navy)" }}>What you get</h3>
+              <ul className="space-y-2.5">
+                {beyondYouIncludes.map((i) => (
+                  <li key={i} className="flex gap-3 text-sm md:text-base" style={{ color: "var(--ink-soft)" }}>
+                    <span className="mt-2 h-2 w-2 flex-none rounded-full" style={{ background: "var(--amber)" }} />
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-serif text-xl mb-3" style={{ color: "var(--navy)" }}>Who it&rsquo;s for</h3>
+              <ul className="space-y-2.5 mb-5">
+                {beyondYouFor.map((i) => (
+                  <li key={i} className="flex gap-3 text-sm md:text-base" style={{ color: "var(--ink-soft)" }}>
+                    <span className="mt-2 h-2 w-2 flex-none rounded-full" style={{ background: "var(--teal)" }} />
+                    {i}
+                  </li>
+                ))}
+              </ul>
+              <h3 className="font-serif text-xl mb-3" style={{ color: "var(--navy)" }}>Not the right fit if</h3>
+              <ul className="space-y-2.5">
+                {beyondYouNotFor.map((i) => (
+                  <li key={i} className="flex gap-3 text-sm md:text-base" style={{ color: "var(--ink-soft)" }}>
+                    <span className="mt-2 h-2 w-2 flex-none rounded-full" style={{ background: "var(--line)" }} />
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 md:py-16" style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
+        <div style={{ maxWidth: "780px" }} className="mx-auto px-5 md:px-8">
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>The investment</p>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-4" style={{ color: "var(--navy)" }}>
+            {naira(BEYOND_YOU_PRICE)} for three days with your whole business on the table
+          </h2>
+          <p className="text-sm md:text-base leading-relaxed mb-3" style={{ color: "var(--ink-soft)" }}>
+            Set it against another year of being the bottleneck: contracts you can&rsquo;t take on, staff who leave,
+            and weeks you can&rsquo;t step away. Results depend on the work you put in, in the room and afterwards.
+          </p>
+          <p className="text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
+            Had a CLARITY call? Your {naira(CLARITY_CREDIT)} counts in full towards Beyond You if you join within 14 days
+            of the call.
+          </p>
+        </div>
+      </section>
+
+      <section id="apply" className="py-12 md:py-16" style={{ background: "var(--cream)" }}>
+        <div style={{ maxWidth: "640px" }} className="mx-auto px-5 md:px-8">
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>How to join</p>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-5" style={{ color: "var(--navy)" }}>Apply for Beyond You</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+            {joinSteps.map((s) => (
+              <div key={s.label} className="bg-white rounded-lg p-4" style={{ border: "1px solid var(--line)" }}>
+                <p className="text-sm font-bold mb-1" style={{ color: "var(--navy)" }}>{s.label}</p>
+                <p className="text-xs leading-relaxed" style={{ color: "var(--ink-soft)" }}>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+          <BeyondYouApply />
+        </div>
+      </section>
+    </main>
+  );
+}
