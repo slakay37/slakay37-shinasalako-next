@@ -38,6 +38,7 @@ export default function HubFooter() {
             <h4 className="text-[11px] tracking-widest uppercase mb-3" style={{ color: "var(--cream)" }}>Start free</h4>
             <ul className="space-y-1.5">
               {[
+                { href: "/newsletter", label: "The Tuesday Letter" },
                 { href: "/entrepreneur-os/diagnostic", label: "Founder diagnostic" },
                 { href: "/entrepreneur-os/reset#ebook", label: "Free RESET 2025 eBook" },
                 { href: "/entrepreneur-os/clarity", label: "CLARITY call" },

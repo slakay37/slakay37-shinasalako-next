@@ -80,6 +80,7 @@ export default async () => {
     const alerts = mails.filter((m) => (m.to || []).some((a) => a.toLowerCase() === to.toLowerCase()));
     const downloads = alerts.filter((m) => /^Free .+ download: /.test(m.subject || ""));
     const diagnostics = alerts.filter((m) => /^New diagnostic: /.test(m.subject || ""));
+    const subscribers = alerts.filter((m) => /^New newsletter subscriber: /.test(m.subject || "") && !/already on the list/.test(m.subject || ""));
 
     const perKeyword: Record<string, number> = {};
     for (const m of downloads) {
@@ -101,6 +102,7 @@ export default async () => {
         <table style="border-collapse:collapse;width:100%;font-size:14px">
           ${row("Free resource downloads", downloads.length, keywordLine)}
           ${row("Founder Diagnostics taken", diagnostics.length)}
+          ${row("New Tuesday Letter subscribers", subscribers.length)}
           ${row("CLARITY calls booked", clarityWeek.length)}
           ${row("Reset 3.0 seats sold", resetWeek.length, `${resetAll.length} of ${RESET_CAPACITY} sold, ${resetLeft} left`)}
           ${row("Beyond You places sold", beyondWeek.length, `${beyondAll.length} in total for March`)}
