@@ -42,8 +42,9 @@ export default function HubAuthor() {
             <div className="space-y-4 mb-6">
               <p className="text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
                 In 2009, Shina Salako was a secondary-school chemistry teacher. A speaker at a
-                workshop challenged the room to start something, so he took ₦30,000 and began
-                selling bulk SMS to schools, churches and businesses. That first step grew into
+                workshop challenged the room to start something. His neighbour believed in him enough
+                to give him ₦30,000, and with it he began selling bulk SMS to schools, churches and
+                businesses. That first step grew into
                 SALCOMMS, the company he leads today.
               </p>
               <p className="text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
