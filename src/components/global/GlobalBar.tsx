@@ -12,6 +12,7 @@ const navItems: { label: string; href: string; children: NavLink[] }[] = [
   { label: "Coaching", href: "/entrepreneur-os/coaching", children: [] },
   { label: "About", href: "/entrepreneur-os/about", children: [] },
 ];
+const ctaItem = { label: "Free Diagnostic", href: "/entrepreneur-os/diagnostic" };
 
 function NavItem({ item }: { item: typeof navItems[0] }) {
   const [open, setOpen] = useState(false);
@@ -133,6 +134,15 @@ export default function GlobalBar() {
             {navItems.map((item) => (
               <NavItem key={item.href + item.label} item={item} />
             ))}
+            <li>
+              <Link
+                href={ctaItem.href}
+                className="inline-block text-[13px] font-semibold px-4 py-1.5 rounded-full border-0 whitespace-nowrap"
+                style={{ background: "var(--amber)", color: "#fff" }}
+              >
+                {ctaItem.label}
+              </Link>
+            </li>
           </ul>
 
           {/* Mobile hamburger */}
@@ -213,6 +223,14 @@ export default function GlobalBar() {
                 )}
               </div>
             ))}
+            <Link
+              href={ctaItem.href}
+              className="mt-3 block text-center py-3 rounded-full text-sm font-semibold border-0"
+              style={{ background: "var(--amber)", color: "#fff" }}
+              onClick={() => setOpen(false)}
+            >
+              {ctaItem.label}
+            </Link>
           </div>
         )}
       </div>
