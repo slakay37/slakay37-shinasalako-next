@@ -1,5 +1,7 @@
 import { buildMetadata } from "@/lib/metadata";
+import Image from "next/image";
 import EosResetRegister from "@/components/eos/EosResetRegister";
+import EosResetNotify from "@/components/eos/EosResetNotify";
 
 export const metadata = buildMetadata({
   title: "Reset 3.0: Put Your Dream to the Test",
@@ -82,6 +84,39 @@ export default function EosResetPage() {
         </div>
       </section>
 
+      <section className="py-16 md:py-24" style={{ background: "var(--navy)" }}>
+        <div style={{ maxWidth: "1000px" }} className="mx-auto px-5 md:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <div className="flex justify-center">
+              <Image
+                src="/images/be-a-magnet-cover.jpg"
+                alt="Be a Magnet: Lessons from RESET Conference 2025 eBook cover"
+                width={300}
+                height={450}
+                className="rounded-md"
+                style={{ boxShadow: "0 28px 58px -14px rgba(0,0,0,.5)" }}
+              />
+            </div>
+            <div>
+              <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--amber)" }}>
+                Free eBook · RESET 2025
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl mb-4" style={{ color: "#fff" }}>
+                Be a Magnet: become the person opportunities look for
+              </h2>
+              <p className="text-sm leading-relaxed mb-6" style={{ color: "rgba(235,243,251,0.85)" }}>
+                Last year&rsquo;s RESET in one book: four talks and a fireside chat from Coach Shina Salako, Folashade
+                Aderoju, Dr Yemi Ogundipe and Olabanji Abiola, with a 30-day RESET plan at the end. Read it free, and
+                get a feel for the day before you book your seat.
+              </p>
+              <div className="rounded-lg p-6" style={{ background: "#fff" }}>
+                <EosResetNotify />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-16 md:py-24" style={{ background: "var(--cream)" }}>
         <div style={{ maxWidth: "560px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>
@@ -91,7 +126,7 @@ export default function EosResetPage() {
             Reserve your seat
           </h2>
           <p className="font-serif italic text-sm md:text-base mb-8" style={{ color: "var(--ink-soft)" }}>
-            80 seats only. Pay once on this page and your seat is confirmed by email straight away. We&rsquo;ll email every registered guest the venue as soon as it&rsquo;s confirmed.
+            80 seats only. Pay once on this page and your seat is confirmed by email straight away. We&rsquo;ll email every registered guest the venue as soon as it&rsquo;s confirmed. Your confirmation email includes Be a Magnet too.
           </p>
           <EosResetRegister />
         </div>

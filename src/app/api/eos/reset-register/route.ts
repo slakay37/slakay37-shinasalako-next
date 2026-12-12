@@ -67,7 +67,8 @@ export async function POST(req: Request) {
           <p><strong>Saturday 30 January 2027, 9am to 3pm.</strong><br>
              Venue: we'll email it to you as soon as it's confirmed.</p>
           <p>The theme is <em>Put Your Dream to the Test</em>. Come with the dream you are working on. You'll leave knowing what to build first, and the day is also the launch of my book, <em>The Entrepreneur Operating System</em>.</p>
-          <p><strong>Before the day:</strong> take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a> so you know which part of your business needs attention first.</p>
+          <p><strong>Your free gift:</strong> <a href="https://shinasalako.com/downloads/be-a-magnet-reset-2025.pdf">Be a Magnet</a>, the lessons from RESET 2025. Read it before the day.</p>
+          <p><strong>Also before the day:</strong> take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a> so you know which part of your business needs attention first.</p>
           <p>Please keep this email. Your payment reference is ${ref}.</p>
           <p>See you there,<br>Shina</p>
         `,
