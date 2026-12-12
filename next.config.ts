@@ -41,6 +41,13 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // The workshop page is hidden for now (the code is kept in src/app/entrepreneur-os/workshop).
+  // To bring it back, delete this redirect and add the links back to the nav and footer.
+  async redirects() {
+    return [
+      { source: "/entrepreneur-os/workshop", destination: "/entrepreneur-os/reset", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

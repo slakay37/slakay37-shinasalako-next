@@ -13,7 +13,7 @@ export default function EosFooter() {
             <p className="font-serif font-bold text-lg mb-3" style={{ color: "var(--cream)" }}>
               The Entrepreneur <span style={{ color: "var(--amber)" }}>OS</span>
             </p>
-            <p>A book, a workshop, a diagnostic, and a way of seeing your business — by Shina Salako.</p>
+            <p>A book, a diagnostic, CLARITY calls, and a way of seeing your business — by Shina Salako.</p>
           </div>
 
           <div>
@@ -23,7 +23,8 @@ export default function EosFooter() {
             <ul className="space-y-1.5">
               {[
                 { href: "/entrepreneur-os/book", label: "The Book" },
-                { href: "/entrepreneur-os/workshop", label: "The Workshop" },
+                { href: "/entrepreneur-os/reset", label: "Reset 3.0" },
+                { href: "/entrepreneur-os/clarity", label: "CLARITY Call" },
                 { href: "/entrepreneur-os/diagnostic", label: "The Diagnostic" },
                 { href: "/entrepreneur-os/coaching", label: "1:1 Coaching" },
               ].map((l) => (

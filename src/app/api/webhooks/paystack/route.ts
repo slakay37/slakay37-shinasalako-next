@@ -54,6 +54,12 @@ export async function POST(req: Request) {
     }
 
     const data = event.data;
+
+    // CLARITY bookings are verified and confirmed by /api/eos/clarity,
+    // so skip the generic "order dispatched" email for them.
+    if (data?.metadata?.productId === "eos-clarity") {
+      return NextResponse.json({ received: true });
+    }
     const email = data.customer?.email;
     const name = data.metadata?.name || data.customer?.email;
     const product = data.metadata?.product || data.metadata?.custom_fields?.[0]?.value || "";

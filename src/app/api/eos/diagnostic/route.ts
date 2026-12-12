@@ -40,7 +40,7 @@ export async function POST(req: Request) {
         <h3>Your strongest system</h3>
         <p>${safeStrongest}. Keep doing what you're doing here.</p>
         <h3>Your next step</h3>
-        <p>Want help choosing what to fix first? Reply to this email with the word <strong>CLARITY</strong>. It's a 45-minute one-to-one call (&#8358;25,000), and the fee counts towards Beyond You if you join within 14 days.</p>
+        <p><strong>Want help choosing what to fix first?</strong> Book a <a href="https://shinasalako.com/entrepreneur-os/clarity">CLARITY call</a>: 45 minutes one-to-one (&#8358;25,000), and the fee counts towards Beyond You if you join within 14 days.</p>
         <p>Or read the full method: <a href="https://shinasalako.com/entrepreneur-os/book">The Entrepreneur Operating System</a>.</p>
         <p>Over the next five days, you'll receive one short email per operating system, starting with your weakest.</p>
         <p>Shina Salako</p>

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s | Entrepreneur OS — Shina Salako",
   },
   description:
-    "Your business runs on five operating systems. One of them is leaking. Find out which one in 12 minutes. The book, the workshop, and the diagnostic by Shina Salako.",
+    "Your business runs on five operating systems. One of them is leaking. Find out which one in 12 minutes. The book, the diagnostic and Reset 3.0 by Shina Salako.",
 };
 
 export default function EosLayout({

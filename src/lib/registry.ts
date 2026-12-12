@@ -74,7 +74,15 @@ export const PRODUCTS: Record<string, Product> = {
     digital: true,
   },
 
-  // Workshop
+  // CLARITY call (45 minutes, credited towards Beyond You within 14 days)
+  "eos-clarity": {
+    id: "eos-clarity",
+    name: "CLARITY Call",
+    amountNaira: 25000,
+    digital: false,
+  },
+
+  // Workshop (page hidden for now, kept for later use)
   "eos-workshop-full": {
     id: "eos-workshop-full",
     name: "EOS Workshop — Full Payment",

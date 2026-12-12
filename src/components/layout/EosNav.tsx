@@ -6,7 +6,8 @@ import { faBars, faXmark, faArrowLeft } from "@fortawesome/free-solid-svg-icons"
 
 const mainLinks = [
   { href: "/entrepreneur-os/book", label: "The Book" },
-  { href: "/entrepreneur-os/workshop", label: "Workshop" },
+  { href: "/entrepreneur-os/reset", label: "Reset 3.0" },
+  { href: "/entrepreneur-os/clarity", label: "CLARITY Call" },
   { href: "/entrepreneur-os/coaching", label: "Coaching" },
   { href: "/entrepreneur-os/about", label: "About" },
 ];
