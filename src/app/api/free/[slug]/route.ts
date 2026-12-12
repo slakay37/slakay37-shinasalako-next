@@ -40,7 +40,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         from: `Shina Salako <${FROM}>`,
         to: [cleanEmail],
         replyTo: REPLY_TO,
-        subject: `Your free ${resource.name}`,
+        subject: `Your free copy: ${resource.name}`,
         html: `
           <p>Hi ${firstName},</p>
           <p>Here is your copy of <strong>${resource.name}</strong>.</p>

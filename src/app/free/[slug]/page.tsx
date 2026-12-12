@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const r = getFreeResource(slug);
   if (!r) return {};
   return buildMetadata({
-    title: `${r.headline}: free ${r.name}`,
+    title: `${r.headline} | ${r.name} (free)`,
     description: r.subheadline,
     path: `/free/${r.slug}`,
   });
