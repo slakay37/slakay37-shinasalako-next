@@ -12,6 +12,8 @@
   --line: #d0d0d0;
 }
 
+/* Base styles live in the base layer so Tailwind utilities (mx-auto, mb-*, border-0) can override them. */
+@layer base {
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
@@ -50,4 +52,10 @@ a:hover {
 
 *, *::before, *::after {
   box-sizing: border-box;
+}
+}
+
+/* Headings keep the site's sans-serif look (kept outside the layer on purpose, as before). */
+h1, h2, h3, h4 {
+  font-family: var(--font-inter), system-ui, sans-serif;
 }

@@ -1,0 +1,55 @@
+import Link from "next/link";
+import Image from "next/image";
+
+const photos = [
+  { src: "/images/speaking/edge-speaking.jpg", alt: "Shina Salako leading a workforce capacity session", w: 1600, h: 917, pos: "60% 30%" },
+  { src: "/images/speaking/edge-closeup.jpg", alt: "Shina Salako making a point on stage", w: 1600, h: 917, pos: "35% 40%" },
+  { src: "/images/speaking-mic.jpg", alt: "Shina Salako speaking", w: 800, h: 1200, pos: "50% 30%" },
+];
+
+export default function InTheRoom() {
+  return (
+    <section className="py-16 md:py-20" style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
+      <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-end mb-8">
+          <div>
+            <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>
+              In the room
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-0" style={{ color: "var(--navy)" }}>
+              In the room with teams who want to work better.
+            </h2>
+          </div>
+          <div>
+            <p className="text-sm md:text-base leading-relaxed mb-5" style={{ color: "var(--ink-soft)" }}>
+              Keynotes, workshops and management retreats, built on the same systems as the book: clear priorities,
+              clear KPIs and accountability that reaches every desk.
+            </p>
+            <Link
+              href="/entrepreneur-os/coaching"
+              className="inline-block text-center px-6 py-3 rounded-full text-sm font-semibold"
+              style={{ background: "transparent", color: "var(--navy)", border: "1.5px solid var(--navy)" }}
+            >
+              Bring Shina to your team →
+            </Link>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {photos.map((p) => (
+            <Image
+              key={p.src}
+              src={p.src}
+              alt={p.alt}
+              width={p.w}
+              height={p.h}
+              className="rounded-lg w-full aspect-[4/3] object-cover"
+              style={{ objectPosition: p.pos }}
+              sizes="(min-width: 768px) 280px, 50vw"
+            />
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+}
