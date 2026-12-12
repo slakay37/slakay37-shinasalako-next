@@ -26,12 +26,12 @@ const chapters = [
   { part: "Part Five — Momentum OS", name: "The Loop", items: ["Sales Without Sleaze", "Marketing That Speaks To Real Pain", "Customer Experience And Retention", "Building Strategic Relationships", "Scaling Without Losing Control"] },
 ];
 
-const preorderBenefits = [
-  { timing: "1 — Ship date", title: "Signed book + workbook", desc: "Your signed paperback and the 83-page printed companion workbook arrive together in one package." },
-  { timing: "2 — Within 5 days", title: "The prologue, in your inbox", desc: "Twelve pages sent as a PDF so you have something to read while the book is at the printer." },
-  { timing: "3 — Eight weeks", title: "Eight personal emails from Shina", desc: "Not marketing emails. Letters about the work, the framework, and how to read the book when it arrives." },
-  { timing: "4 — Workshop priority", title: "₦30,000 off the workshop seat", desc: "Twelve of the thirty seats reserved exclusively for pre-order holders at ₦155,000 instead of ₦185,000." },
-  { timing: "5 — When it arrives", title: "Arrival rituals + a reading guide", desc: "A Part-by-Part reading order based on your diagnostic result." },
+const bookBenefits = [
+  { timing: "1 — Paperback", title: "The book + companion workbook", desc: "The paperback and the 83-page printed workbook arrive together. Delivered in Lagos in 2 to 3 days." },
+  { timing: "2 — eBook", title: "Read it today", desc: "The eBook arrives in your inbox straight after payment. Read it on any device." },
+  { timing: "3 — Start where you're weakest", title: "Your own reading order", desc: "Take the Founder Diagnostic and start with the Part that covers your weakest system. Then read the rest in order." },
+  { timing: "4 — Go deeper", title: "A CLARITY call with Shina", desc: "45 minutes one-to-one to agree the one thing to fix first. ₦25,000, and the fee counts towards Beyond You." },
+  { timing: "5 — The launch", title: "Reset 3.0, 30 January 2027", desc: "The official launch of the book. One day to put your dream to the test with Shina and guest speakers." },
 ];
 
 export default function EosBookPage() {
@@ -79,7 +79,9 @@ export default function EosBookPage() {
                 </Link>
               </div>
               <p className="text-sm" style={{ color: "var(--muted)" }}>
-                Ships <strong style={{ color: "var(--navy)" }}>10 August 2026</strong>. Pre-order holders receive a ₦30,000 workshop discount and eight personal emails between now and ship day.
+                Paperback delivered in Lagos in 2 to 3 days. eBook delivered to your inbox straight away. Officially launching at{" "}
+                <Link href="/entrepreneur-os/reset" style={{ color: "var(--amber)" }}>Reset 3.0</Link> on{" "}
+                <strong style={{ color: "var(--navy)" }}>30 January 2027</strong>.
               </p>
             </div>
           </div>
@@ -179,14 +181,14 @@ export default function EosBookPage() {
       {/* Why this book */}
       <section className="py-16 md:py-24" style={{ background: "var(--cream)" }}>
         <div style={{ maxWidth: "780px" }} className="mx-auto px-5 md:px-8">
-          <p className="text-[11px] tracking-widests uppercase font-bold mb-3 text-center" style={{ color: "var(--teal)" }}>Why this book</p>
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3 text-center" style={{ color: "var(--teal)" }}>Why this book</p>
           <h2 className="font-serif text-2xl sm:text-3xl mb-8 text-center" style={{ color: "var(--navy)" }}>The book most business books are not.</h2>
           <ul className="space-y-5">
             {[
               { label: "It is not motivational.", body: "If you are looking for inspiration, this is the wrong book. If you are looking for what to do on Monday morning, this is the right one." },
               { label: "It is not theory.", body: "Eighteen years of operating across SMS, fleet management, consulting, and corporate leadership development — distilled into language you can use the same day." },
               { label: "It is not soft.", body: "The book names what most business advice will not: that you, the founder, are usually the system that is leaking." },
-              { label: "It is for the working founder.", body: "Lagos. Nairobi. Accra. New York. Anywhere a founder is doing the work and wondering why hustle alone is not producing the next level." },
+              { label: "It is for the working founder.", body: "Lagos. Nairobi. Accra. New York. Anywhere a founder is doing the work and wondering why hard work alone is not producing the next level." },
             ].map((item) => (
               <li key={item.label} className="text-sm md:text-base leading-relaxed pl-5" style={{ borderLeft: "3px solid var(--amber)", color: "var(--ink-soft)" }}>
                 <strong style={{ color: "var(--navy)" }}>{item.label}</strong> {item.body}
@@ -196,15 +198,15 @@ export default function EosBookPage() {
         </div>
       </section>
 
-      {/* Pre-order benefits */}
+      {/* What you get */}
       <section className="py-16 md:py-24" style={{ background: "#fff", borderTop: "4px solid var(--amber)" }}>
         <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
-          <p className="text-[11px] tracking-widest uppercase font-bold mb-3 text-center" style={{ color: "var(--amber)" }}>What you get when you pre-order</p>
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3 text-center" style={{ color: "var(--amber)" }}>What you get</p>
           <h2 className="font-serif text-2xl sm:text-3xl mb-3 text-center" style={{ color: "var(--navy)" }}>
-            Five things — most of them before the book even arrives.
+            The book is the start. Here is how to get the most from it.
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-            {preorderBenefits.map((b) => (
+            {bookBenefits.map((b) => (
               <div key={b.timing} className="rounded-lg p-6" style={{ background: "var(--cream)", border: "1px solid var(--line)", borderTop: "4px solid var(--amber)" }}>
                 <p className="text-[10px] tracking-widest uppercase font-bold mb-2" style={{ color: "var(--amber)" }}>{b.timing}</p>
                 <h3 className="font-serif text-lg mb-3" style={{ color: "var(--navy)" }}>{b.title}</h3>
@@ -214,7 +216,7 @@ export default function EosBookPage() {
             <div className="rounded-lg p-6" style={{ background: "var(--navy)" }}>
               <h3 className="font-serif text-lg mb-3" style={{ color: "#fff" }}>Take the diagnostic first.</h3>
               <p className="text-sm leading-relaxed mb-5" style={{ color: "rgba(235,243,251,0.85)" }}>
-                Most pre-order holders take the diagnostic first. You arrive at the book already knowing which OS is your weakest.
+                Twelve minutes. You start the book already knowing which operating system is your weakest.
               </p>
               <Link
                 href="/entrepreneur-os/diagnostic"
