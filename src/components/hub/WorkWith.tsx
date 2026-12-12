@@ -5,7 +5,7 @@ export default function WorkWith() {
   return (
     <section
       id="work"
-      className="py-16 md:py-24"
+      className="py-12 md:py-16"
       style={{ background: "var(--cream)", borderBottom: "1px solid var(--line)" }}
     >
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
@@ -13,11 +13,11 @@ export default function WorkWith() {
           Work with Shina
         </p>
         <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-4" style={{ color: "var(--navy)", maxWidth: "780px" }}>
-          Speaking, training, and consulting — for teams ready to build the system.
+          Coaching, workshops and speaking for founders ready to build the system.
         </h2>
         <p className="font-serif italic text-base md:text-xl mb-8 md:mb-10" style={{ color: "var(--ink-soft)", maxWidth: "820px" }}>
-          The books are the foundation. The work that follows sits in three
-          forms, each for a different conversation a serious operation needs to have.
+          The book gives you the framework. These are the ways to put it to work
+          in your business, with me alongside you.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {hubServices.map((svc) => (
@@ -45,6 +45,13 @@ export default function WorkWith() {
             </div>
           ))}
         </div>
+        <p className="text-sm mt-8" style={{ color: "var(--ink-soft)" }}>
+          Not sure which fits?{" "}
+          <Link href="/entrepreneur-os/clarity" className="font-semibold border-0 underline" style={{ color: "var(--navy)" }}>
+            Start with a CLARITY call
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );

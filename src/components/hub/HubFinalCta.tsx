@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function HubFinalCta() {
   return (
-    <section className="py-16 md:py-24 text-center" style={{ background: "var(--navy)" }}>
+    <section className="py-12 md:py-16 text-center" style={{ background: "var(--navy)" }}>
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
         <h2
           className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] mb-5 mx-auto text-center"
@@ -25,11 +25,11 @@ export default function HubFinalCta() {
             Take the Founder Diagnostic →
           </Link>
           <Link
-            href="/fleet/assessment"
+            href="/entrepreneur-os/clarity"
             className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold"
             style={{ background: "transparent", color: "#fff", border: "1.5px solid rgba(235,243,251,0.6)" }}
           >
-            Running a fleet? Fleet assessment
+            Book a CLARITY call
           </Link>
         </div>
       </div>

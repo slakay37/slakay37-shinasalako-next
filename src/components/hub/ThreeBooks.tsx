@@ -5,12 +5,12 @@ export default function ThreeBooks() {
   return (
     <section
       id="books"
-      className="py-16 md:py-24"
+      className="py-12 md:py-16"
       style={{ background: "var(--cream)", borderBottom: "1px solid var(--line)" }}
     >
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
         {/* Featured: the founder book */}
-        <div className="grid grid-cols-1 md:grid-cols-[0.7fr_1.3fr] gap-10 md:gap-14 items-center mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-[0.7fr_1.3fr] gap-10 md:gap-14 items-center mb-10">
           <Link href="/entrepreneur-os/book" className="flex justify-center border-0">
             <Image
               src="/images/cover-eos.jpg"

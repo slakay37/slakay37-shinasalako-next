@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function HubHero() {
   return (
-    <header className="py-14 md:py-20 overflow-hidden" style={{ background: "var(--navy)", color: "#fff" }}>
+    <header className="py-10 md:py-14 overflow-hidden" style={{ background: "var(--navy)", color: "#fff" }}>
       <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-10 md:gap-14 items-center">
           <div>
@@ -16,11 +16,11 @@ export default function HubHero() {
             >
               Build a business that works beyond you.
             </h1>
-            <p className="font-serif italic text-base sm:text-lg md:text-xl mb-8" style={{ color: "var(--cream)", maxWidth: "560px" }}>
+            <p className="font-serif italic text-base sm:text-lg md:text-xl mb-7" style={{ color: "var(--cream)", maxWidth: "560px" }}>
               I started with ₦30,000 in 2009 and became the bottleneck in my own business. Today I help founders find
               the one system holding them back, and fix it.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-4">
               <Link
                 href="/entrepreneur-os/diagnostic"
                 className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold border-0"
@@ -48,7 +48,7 @@ export default function HubHero() {
               width={933}
               height={1400}
               priority
-              className="rounded-xl w-full aspect-[4/5] object-cover" style={{ objectPosition: "50% 20%", boxShadow: "0 30px 60px -20px rgba(0,0,0,.55)" }}
+              className="rounded-xl w-full aspect-[5/6] object-cover" style={{ objectPosition: "50% 22%", boxShadow: "0 30px 60px -20px rgba(0,0,0,.55)" }}
             />
             <Link
               href="/entrepreneur-os/book"
