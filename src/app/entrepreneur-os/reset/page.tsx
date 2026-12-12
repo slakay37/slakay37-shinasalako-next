@@ -1,10 +1,10 @@
 import { buildMetadata } from "@/lib/metadata";
-import EosResetNotify from "@/components/eos/EosResetNotify";
+import EosResetRegister from "@/components/eos/EosResetRegister";
 
 export const metadata = buildMetadata({
   title: "Reset 3.0: Put Your Dream to the Test",
   description:
-    "Reset 3.0 with Shina Salako. Saturday 30 January 2027, 9am to 3pm. A one-day programme for founders and dreamers ready to build, and the launch of The Entrepreneur Operating System.",
+    "Reset 3.0 with Shina Salako. Saturday 30 January 2027, 9am to 3pm. A one-day programme for founders and dreamers ready to build, and the launch of The Entrepreneur Operating System. Tickets ₦50,000.",
   path: "/entrepreneur-os/reset",
 });
 
@@ -12,6 +12,7 @@ const details = [
   { label: "Date", value: "Saturday 30 January 2027" },
   { label: "Time", value: "9am to 3pm" },
   { label: "Venue", value: "To be announced" },
+  { label: "Ticket", value: "₦50,000" },
 ];
 
 const day = [
@@ -35,7 +36,7 @@ export default function EosResetPage() {
       <section className="py-16 md:py-24" style={{ background: "var(--navy)" }}>
         <div style={{ maxWidth: "780px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--amber)" }}>
-            Reset 3.0 · Registration opens soon
+            Reset 3.0 · Registration now open
           </p>
           <h1 className="font-serif text-3xl sm:text-5xl mb-4" style={{ color: "#fff" }}>
             Put your dream to the test.
@@ -43,7 +44,7 @@ export default function EosResetPage() {
           <p className="font-serif italic text-base md:text-lg mb-10" style={{ color: "var(--cream)" }}>
             One day for founders and dreamers who are ready to build. Bring the dream. Leave with the systems to carry it.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {details.map((d) => (
               <div
                 key={d.label}
@@ -84,15 +85,15 @@ export default function EosResetPage() {
       <section className="py-16 md:py-24" style={{ background: "var(--cream)" }}>
         <div style={{ maxWidth: "560px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>
-            Get notified
+            Register
           </p>
           <h2 className="font-serif text-2xl sm:text-3xl mb-4" style={{ color: "var(--navy)" }}>
-            Be first to know when registration opens
+            Reserve your seat
           </h2>
           <p className="font-serif italic text-sm md:text-base mb-8" style={{ color: "var(--ink-soft)" }}>
-            Seats are limited. Leave your details and we&rsquo;ll email you the venue and the registration link as soon as they&rsquo;re ready.
+            80 seats only. Pay once on this page and your seat is confirmed by email straight away. We&rsquo;ll email every registered guest the venue as soon as it&rsquo;s confirmed.
           </p>
-          <EosResetNotify />
+          <EosResetRegister />
         </div>
       </section>
     </main>

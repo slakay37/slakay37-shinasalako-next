@@ -22,7 +22,7 @@ export default function EosResetTeaser() {
                 className="inline-block px-7 py-3.5 rounded-full text-sm font-semibold border-0 text-center"
                 style={{ background: "var(--navy)", color: "#fff" }}
               >
-                Get notified →
+                Register now →
               </Link>
               <Link
                 href="/entrepreneur-os/clarity"
@@ -47,7 +47,7 @@ export default function EosResetTeaser() {
             </div>
             <hr className="border-0 border-t w-4/5 mx-auto" style={{ borderColor: "rgba(255,255,255,0.2)" }} />
             <p className="text-sm" style={{ color: "rgba(235,243,251,0.75)" }}>
-              Venue and registration coming soon.
+              Registration open · ₦50,000 per seat
             </p>
           </div>
         </div>

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getProduct } from "@/lib/registry";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { randomUUID } from "crypto";
+import { countResetSeatsSold, RESET_CAPACITY } from "@/lib/reset-seats";
 
 /**
  * POST /api/checkout/initialize
@@ -46,6 +47,18 @@ export async function POST(req: Request) {
         { error: "Invalid product" },
         { status: 400 }
       );
+    }
+
+    // Reset 3.0 has 80 seats: stop selling once they are gone.
+    if (product.id === "reset-3-ticket") {
+      try {
+        if ((await countResetSeatsSold(true)) >= RESET_CAPACITY) {
+          return NextResponse.json({ error: "Sorry, Reset 3.0 is sold out." }, { status: 409 });
+        }
+      } catch (err) {
+        console.error("Seat check failed:", err);
+        return NextResponse.json({ error: "Could not check seats. Please try again in a minute." }, { status: 503 });
+      }
     }
 
     // Generate a unique reference
