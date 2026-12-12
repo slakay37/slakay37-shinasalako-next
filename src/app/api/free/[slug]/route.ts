@@ -4,6 +4,15 @@ import { addToEmailList, escapeHtml } from "@/lib/email/list";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { validateEmail } from "@/lib/validation";
 import { getFreeResource } from "@/lib/data/free-resources";
+import {
+  RESOURCE_SEQUENCE_DAYS,
+  resourceFirstStep,
+  resourceSequenceFooter,
+  resourceSharedEmails,
+} from "@/lib/data/resource-sequence";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
@@ -33,7 +42,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     const safeName = escapeHtml(String(name).trim().slice(0, 100));
     const firstName = escapeHtml(String(name).trim().split(/\s+/)[0] || "there");
 
-    await addToEmailList(cleanEmail, String(name));
+    const listResult = await addToEmailList(cleanEmail, String(name));
 
     await Promise.allSettled([
       resend.emails.send({
@@ -64,6 +73,34 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         `,
       }),
     ]);
+
+    // Follow-up emails: a first step for this resource, then (for people new to
+    // the list) the shared emails towards the diagnostic, CLARITY and Beyond You.
+    const fill = (html: string) =>
+      html
+        .replace(/\{\{name\}\}/g, firstName)
+        .replace(/\{\{resource\}\}/g, resource.name)
+        .replace(/\{\{link\}\}/g, `${SITE}${resource.pdf}`);
+    const followUps = [
+      resourceFirstStep[resource.slug],
+      ...(listResult === "existing" ? [] : resourceSharedEmails),
+    ].filter(Boolean);
+    // Sent one at a time: Resend allows only a few requests a second.
+    for (const [i, item] of followUps.entries()) {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        await sleep(600 * (attempt + 1));
+        const { error } = await resend.emails.send({
+          from: `Shina Salako <${FROM}>`,
+          to: [cleanEmail],
+          replyTo: REPLY_TO,
+          subject: item.subject,
+          html: fill(item.body) + resourceSequenceFooter,
+          scheduledAt: new Date(Date.now() + RESOURCE_SEQUENCE_DAYS[i] * DAY_MS).toISOString(),
+        });
+        if (!error) break;
+        console.error("Follow-up schedule error:", error);
+      }
+    }
 
     return NextResponse.json({ success: true });
   } catch (error) {
