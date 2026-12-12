@@ -82,6 +82,14 @@ export const PRODUCTS: Record<string, Product> = {
     digital: false,
   },
 
+  // Reset 3.0 ticket (30 January 2027)
+  "reset-3-ticket": {
+    id: "reset-3-ticket",
+    name: "Reset 3.0 Ticket",
+    amountNaira: 50000,
+    digital: false,
+  },
+
   // Workshop (page hidden for now, kept for later use)
   "eos-workshop-full": {
     id: "eos-workshop-full",

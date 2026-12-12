@@ -12,7 +12,7 @@ export default function EosRefundPage() {
           <p className="text-sm mb-8" style={{ color: "var(--muted)" }}>Last updated: June 2026</p>
           <div className="space-y-5 text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>
             {[
-              { title: "Workshop seats", body: "Full refund if cancelled 14+ days before the event. 50% refund if cancelled 7–13 days before. No refund within 7 days of the event. Your seat may be transferred to another person at any time." },
+              { title: "Event seats (Reset 3.0 and workshops)", body: "Full refund if cancelled 14+ days before the event. 50% refund if cancelled 7–13 days before. No refund within 7 days of the event. Your seat may be transferred to another person at any time." },
               { title: "eBook / digital products", body: "Due to the nature of digital delivery, eBooks and PDF downloads are non-refundable once accessed. If you experience a technical issue, contact us within 48 hours." },
               { title: "Physical books", body: "Unopened physical books may be returned within 7 days of delivery for a full refund minus shipping costs." },
               { title: "Coaching programmes", body: "Coaching engagements may be cancelled with a full refund before the first session. After the first session, a pro-rated refund applies for unused sessions." },

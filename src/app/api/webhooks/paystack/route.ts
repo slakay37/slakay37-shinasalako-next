@@ -55,9 +55,9 @@ export async function POST(req: Request) {
 
     const data = event.data;
 
-    // CLARITY bookings are verified and confirmed by /api/eos/clarity,
+    // CLARITY bookings and Reset 3.0 tickets are verified and confirmed by their own routes,
     // so skip the generic "order dispatched" email for them.
-    if (data?.metadata?.productId === "eos-clarity") {
+    if (["eos-clarity", "reset-3-ticket"].includes(data?.metadata?.productId)) {
       return NextResponse.json({ received: true });
     }
     const email = data.customer?.email;
