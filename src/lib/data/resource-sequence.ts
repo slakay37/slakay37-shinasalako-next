@@ -101,7 +101,7 @@ export const resourceSharedEmails: { subject: string; body: string }[] = [
       <p>Hi {{name}},</p>
       <p>You know that feeling when you can't take a day off, because every call, payment and complaint still comes to you? I lived there for years.</p>
       <p>Beyond You is where we fix that together. Three days working through the five systems of <em>The Entrepreneur Operating System</em> with your own business on the table. You leave with written systems for how it runs, and a 30-day follow-up to check what's working.</p>
-      <p>It's a small cohort, by application. Applying is free and doesn't commit you to anything.</p>
+      <p>The next cohort runs live online, Thursday 11 to Saturday 13 March 2027, so you can join from anywhere. Places are by application. Applying is free and doesn't commit you to anything.</p>
       <p><a href="https://shinasalako.com/entrepreneur-os/beyond-you">See Beyond You and apply</a></p>
       <p>Whatever you decide, keep using the {{resource}}. Small, steady changes are how a business starts to work beyond you.</p>
     `,
