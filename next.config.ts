@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/entrepreneur-os/workshop", destination: "/entrepreneur-os/reset", permanent: false },
+      // Short link for the Beyond You workbook, used in the joining email.
+      { source: "/beyond-you/workbook", destination: "/downloads/beyond-you-workbook.pdf", permanent: false },
     ];
   },
   async headers() {
