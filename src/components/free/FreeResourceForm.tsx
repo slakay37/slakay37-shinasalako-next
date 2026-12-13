@@ -49,6 +49,10 @@ export default function FreeResourceForm({
         >
           Download the PDF →
         </a>
+        <p className="text-sm mb-6" style={{ color: "var(--ink-soft)" }}>
+          You&rsquo;re also on the list for the <strong>Tuesday Letter</strong>: one short letter for founders every
+          Tuesday morning. Unsubscribe any time with one click.
+        </p>
         <div className="pt-5" style={{ borderTop: "1px solid var(--line)" }}>
           <p className="text-sm mb-3" style={{ color: "var(--ink-soft)" }}>
             While you wait, find out which of the five systems is holding your business back. 15 questions, about 12 minutes.
@@ -95,7 +99,7 @@ export default function FreeResourceForm({
         {status === "loading" ? "Sending..." : `${button} →`}
       </button>
       <p className="text-xs text-center" style={{ color: "var(--muted)" }}>
-        Free. You&rsquo;ll also get occasional emails from me for founders. Unsubscribe any time.
+        Free. You&rsquo;ll also get the Tuesday Letter, one email a week for founders. Unsubscribe any time.
       </p>
     </form>
   );
