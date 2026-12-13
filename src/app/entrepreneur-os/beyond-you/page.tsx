@@ -13,6 +13,9 @@ import {
   beyondYouIncludes,
   FIRST_EVENING_PROMISE,
   beyondYouNotFor,
+  beyondYouLeader,
+  beyondYouOutcomes,
+  beyondYouFaq,
 } from "@/lib/data/beyond-you";
 
 export const metadata = buildMetadata({
@@ -38,7 +41,9 @@ export default function BeyondYouPage() {
     { label: "Dates", value: NEXT_COHORT.dates ?? "Next cohort to be announced" },
     { label: "Format", value: NEXT_COHORT.format ?? "Three live sessions" },
     { label: "Investment", value: naira(BEYOND_YOU_PRICE) },
-    { label: "Seats", value: NEXT_COHORT.seats ? `${NEXT_COHORT.seats} founders` : "Open" },
+    NEXT_COHORT.seats
+      ? { label: "Seats", value: `${NEXT_COHORT.seats} founders` }
+      : { label: "Time", value: "2 hours, 3 evenings" },
   ];
 
   return (
@@ -108,8 +113,20 @@ export default function BeyondYouPage() {
           </p>
           <p className="text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
             Beyond You is where we fix that together. The book shows you the five systems. These three days are where
-            you build them for your own business, one system at a time.
+            you build them for your own business, one system at a time, alongside other founders carrying the same
+            weight, so you&rsquo;re not working it out on your own.
           </p>
+          <div className="mt-6 pt-5" style={{ borderTop: "1px solid var(--line)" }}>
+            <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Who leads it</p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+              {beyondYouLeader.map((i) => (
+                <li key={i} className="flex gap-3 text-sm" style={{ color: "var(--navy)" }}>
+                  <span className="mt-1.5 h-2 w-2 flex-none rounded-full" style={{ background: "var(--amber)" }} />
+                  {i}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -125,6 +142,22 @@ export default function BeyondYouPage() {
                 <p className="text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>{d.desc}</p>
               </div>
             ))}
+          </div>
+          <div className="bg-white rounded-lg p-6 md:p-8 mb-10" style={{ border: "2px solid var(--teal)" }}>
+            <h3 className="font-serif text-xl mb-4" style={{ color: "var(--navy)" }}>By Saturday night you&rsquo;ll have</h3>
+            <ul className="space-y-2.5 mb-5">
+              {beyondYouOutcomes.map((i) => (
+                <li key={i} className="flex gap-3 text-sm md:text-base" style={{ color: "var(--ink-soft)" }}>
+                  <span className="mt-2 h-2 w-2 flex-none rounded-full" style={{ background: "var(--teal)" }} />
+                  {i}
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+              One of the tools we build, the Decision Map, is in the book. I&rsquo;ve watched it shorten one
+              founder&rsquo;s work week by sixteen hours inside a month. That was one founder; your result depends on
+              the work you put in.
+            </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
@@ -195,6 +228,21 @@ export default function BeyondYouPage() {
                 <p className="text-sm mb-1" style={{ color: "var(--ink-soft)" }}>{b.desc}</p>
                 <p className="text-xs" style={{ color: "var(--muted)" }}>{b.worry}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 md:py-16" style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
+        <div style={{ maxWidth: "780px" }} className="mx-auto px-5 md:px-8">
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Questions</p>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-6" style={{ color: "var(--navy)" }}>Before you reserve your place</h2>
+          <div className="space-y-3">
+            {beyondYouFaq.map((f) => (
+              <details key={f.q} className="rounded-lg p-4 group" style={{ border: "1px solid var(--line)" }}>
+                <summary className="cursor-pointer text-sm md:text-base font-semibold" style={{ color: "var(--navy)" }}>{f.q}</summary>
+                <p className="text-sm leading-relaxed mt-2" style={{ color: "var(--ink-soft)" }}>{f.a}</p>
+              </details>
             ))}
           </div>
         </div>
