@@ -5,6 +5,7 @@ import ThreeBooks from "@/components/hub/ThreeBooks";
 import ResetStrip from "@/components/hub/ResetStrip";
 import InTheRoom from "@/components/hub/InTheRoom";
 import WorkWith from "@/components/hub/WorkWith";
+import HubNewsletter from "@/components/hub/HubNewsletter";
 import HubAuthor from "@/components/hub/HubAuthor";
 import HubFinalCta from "@/components/hub/HubFinalCta";
 import HubFooter from "@/components/hub/HubFooter";
@@ -25,6 +26,7 @@ export default function HubPage() {
       <ThreeBooks />
       <InTheRoom />
       <WorkWith />
+      <HubNewsletter />
       <HubAuthor />
       <HubFinalCta />
       <HubFooter />
