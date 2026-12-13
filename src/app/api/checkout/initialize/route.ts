@@ -71,7 +71,8 @@ export async function POST(req: Request) {
       }
       const price = await beyondYouPrice(email);
       amountNaira = price.amountNaira;
-      serverMeta.clarityCredit = price.credit ? "yes" : "no";
+      serverMeta.creditType = price.creditType ?? "none";
+      serverMeta.clarityCredit = price.creditType === "clarity" ? "yes" : "no";
     }
 
     // Generate a unique reference

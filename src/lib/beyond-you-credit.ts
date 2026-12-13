@@ -1,7 +1,7 @@
 /**
  * Beyond You pricing, worked out on the server from Paystack (no database).
  * A founder whose email paid for a CLARITY call in the last CLARITY_CREDIT_WINDOW_DAYS
- * pays ₦25,000 less, once. The window is a little longer than the "14 days after
+ * pays ₦25,000 less, once; a Reset 3.0 ticket holder pays ₦50,000 less, once. The window is a little longer than the "14 days after
  * the call" promise, because the call usually happens a few days after payment.
  */
 import { getProduct } from "@/lib/registry";
@@ -29,31 +29,55 @@ async function paystack(path: string) {
   });
 }
 
-/** True when this email has an unused CLARITY credit. Any Paystack error counts as no credit. */
-export async function hasClarityCredit(email: string): Promise<boolean> {
+/** Reset 3.0 tickets count towards Beyond You until 14 days after the event (Sat 30 Jan 2027). */
+export const RESET_CREDIT = 50000;
+export const RESET_CREDIT_UNTIL = new Date("2027-02-13T23:59:59+01:00");
+
+export type CreditType = "clarity" | "reset";
+export const CREDIT_AMOUNTS: Record<CreditType, number> = { clarity: CLARITY_CREDIT, reset: RESET_CREDIT };
+
+/**
+ * The best unused credit this email has, if any. Credits don't stack: a founder
+ * with both gets the larger (Reset). Any Paystack error counts as no credit.
+ */
+export async function bestCredit(email: string): Promise<CreditType | null> {
   try {
     const c = await paystack(`/customer/${encodeURIComponent(email.trim().toLowerCase())}`);
-    if (!c.ok) return false;
+    if (!c.ok) return null;
     const customerId = (await c.json())?.data?.id;
-    if (!customerId) return false;
+    if (!customerId) return null;
 
     const t = await paystack(`/transaction?customer=${customerId}&status=success&perPage=100`);
-    if (!t.ok) return false;
+    if (!t.ok) return null;
     const rows: Row[] = (await t.json())?.data || [];
+
+    const used = (type: CreditType) =>
+      rows.some((r) => {
+        const m = meta(r);
+        if (m.productId !== BEYOND_YOU_PRODUCT_ID) return false;
+        return m.creditType === type || (type === "clarity" && m.clarityCredit === "yes");
+      });
+
+    const hasReset =
+      Date.now() <= RESET_CREDIT_UNTIL.getTime() && rows.some((r) => meta(r).productId === "reset-3-ticket");
+    if (hasReset && !used("reset")) return "reset";
 
     const cutoff = Date.now() - CLARITY_CREDIT_WINDOW_DAYS * 24 * 60 * 60 * 1000;
     const recentClarity = rows.some(
       (r) => meta(r).productId === "eos-clarity" && r.paid_at && new Date(r.paid_at).getTime() >= cutoff
     );
-    const creditUsed = rows.some((r) => meta(r).productId === BEYOND_YOU_PRODUCT_ID && meta(r).clarityCredit === "yes");
-    return recentClarity && !creditUsed;
+    if (recentClarity && !used("clarity")) return "clarity";
+    return null;
   } catch {
-    return false;
+    return null;
   }
 }
 
-export async function beyondYouPrice(email: string): Promise<{ amountNaira: number; credit: boolean }> {
+export async function beyondYouPrice(
+  email: string
+): Promise<{ amountNaira: number; credit: boolean; creditType: CreditType | null; creditNaira: number }> {
   const full = getProduct(BEYOND_YOU_PRODUCT_ID)!.amountNaira;
-  const credit = await hasClarityCredit(email);
-  return { amountNaira: credit ? full - CLARITY_CREDIT : full, credit };
+  const creditType = await bestCredit(email);
+  const creditNaira = creditType ? CREDIT_AMOUNTS[creditType] : 0;
+  return { amountNaira: full - creditNaira, credit: !!creditType, creditType, creditNaira };
 }

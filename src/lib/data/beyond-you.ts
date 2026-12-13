@@ -37,6 +37,16 @@ export const beyondYouIncludes = [
   "A 30-day follow-up check-in to review progress and fix what's stuck",
 ];
 
+export const beyondYouBonuses = [
+  { name: "The book, digital edition", desc: "The Entrepreneur Operating System eBook, sent the moment you join.", worry: "So you're not behind if you haven't read it" },
+  { name: "Your diagnostic, read by Shina", desc: "A short written note on your Founder Diagnostic result before Day 1.", worry: "So we start from your business, not a generic one" },
+  { name: "The Founder Toolkit", desc: "All six worksheets and the SOP template in one pack.", worry: "So the work doesn't fade by Monday" },
+  { name: "Replays for 14 days", desc: "Each evening is recorded.", worry: "In case a client call takes an evening from you" },
+];
+
+export const FIRST_EVENING_PROMISE =
+  "Join the first evening on Thursday 11 March and do the work we set. If by 9pm you feel Beyond You isn't for you, email me before midnight and I'll refund your full fee. No argument.";
+
 export const beyondYouFor = [
   "You run a business that already has customers and at least a small team",
   "Every call, payment and complaint still comes to you",

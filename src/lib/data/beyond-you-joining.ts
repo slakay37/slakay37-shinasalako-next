@@ -32,10 +32,21 @@ export function joiningEmailHtml(): string {
 
     <p><strong>Your joining link (the same for all three sessions):</strong><br>
        <a href="${link}">${link}</a>${JOINING.passcode ? `<br>Passcode: ${JOINING.passcode}` : ""}</p>
+    <p>Each evening is recorded, and the replay stays available for 14 days if you miss one.</p>
     <p>Please join from 6.50pm so we start on time. Use a laptop if you can, with your camera on. We'll be working, not just listening.</p>
 
     <p><strong>The timetable</strong></p>
     <ul>${days}</ul>
+
+    <p><strong>Your Founder Toolkit</strong> (we'll use these across the three evenings):</p>
+    <ul>
+      <li><a href="https://shinasalako.com/downloads/four-questions-task-audit.pdf">The Four Questions Task Audit</a> (Management OS)</li>
+      <li><a href="https://shinasalako.com/downloads/weekly-rhythm-kit.pdf">The Weekly Rhythm Kit</a> (Management OS)</li>
+      <li><a href="https://shinasalako.com/downloads/cash-and-margin-check.pdf">The Cash and Margin Check</a> (Model OS)</li>
+      <li><a href="https://shinasalako.com/downloads/ideal-customer-one-pager.pdf">The Ideal Customer One-Pager</a> (Market OS)</li>
+      <li><a href="https://shinasalako.com/downloads/founder-growth-plan.pdf">The Founder Growth Plan</a> (Founder OS)</li>
+      <li><a href="https://shinasalako.com/downloads/repeat-and-referral-check.pdf">The Repeat and Referral Check</a> (Momentum OS)</li>
+    </ul>
 
     <p><strong>Before Thursday, please get these ready:</strong></p>
     <ul>

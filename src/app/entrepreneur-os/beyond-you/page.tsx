@@ -2,13 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import BeyondYouRegister from "@/components/eos/BeyondYouRegister";
+import { RESET_CREDIT } from "@/lib/beyond-you-credit";
 import {
   BEYOND_YOU_PRICE,
   CLARITY_CREDIT,
   NEXT_COHORT,
   beyondYouDays,
   beyondYouFor,
+  beyondYouBonuses,
   beyondYouIncludes,
+  FIRST_EVENING_PROMISE,
   beyondYouNotFor,
 } from "@/lib/data/beyond-you";
 
@@ -169,10 +172,31 @@ export default function BeyondYouPage() {
             Set it against another year of being the bottleneck: contracts you can&rsquo;t take on, staff who leave,
             and weeks you can&rsquo;t step away. Results depend on the work you put in, during the three days and afterwards.
           </p>
-          <p className="text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
-            Had a CLARITY call? Your {naira(CLARITY_CREDIT)} counts in full towards Beyond You if you join within 14 days
-            of the call. Pay with the same email and the credit is applied automatically.
+          <p className="text-sm md:text-base leading-relaxed mb-3" style={{ color: "var(--ink-soft)" }}>
+            <strong style={{ color: "var(--navy)" }}>Already paid for a step?</strong> A Reset 3.0 ticket counts {naira(RESET_CREDIT)} towards
+            Beyond You if you join by 13 February. A CLARITY call counts {naira(CLARITY_CREDIT)} if you join within 14 days of it. Pay
+            with the same email and the larger credit is applied automatically.
           </p>
+          <p className="text-sm md:text-base leading-relaxed mb-8" style={{ color: "var(--ink-soft)" }}>
+            Want this one to one, over three months?{" "}
+            <Link href="/entrepreneur-os/coaching" style={{ color: "var(--amber)" }}>See 1:1 Founder Coaching</Link>.
+          </p>
+
+          <div className="rounded-lg p-6 mb-8" style={{ background: "var(--cream)", border: "2px solid var(--amber)" }}>
+            <p className="text-[11px] tracking-widest uppercase font-bold mb-2" style={{ color: "var(--amber)" }}>My first-evening promise</p>
+            <p className="font-serif text-lg leading-relaxed" style={{ color: "var(--navy)" }}>{FIRST_EVENING_PROMISE}</p>
+          </div>
+
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Included when you join</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {beyondYouBonuses.map((b) => (
+              <div key={b.name} className="rounded-lg p-4" style={{ border: "1px solid var(--line)" }}>
+                <p className="text-sm font-bold mb-1" style={{ color: "var(--navy)" }}>{b.name}</p>
+                <p className="text-sm mb-1" style={{ color: "var(--ink-soft)" }}>{b.desc}</p>
+                <p className="text-xs" style={{ color: "var(--muted)" }}>{b.worry}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

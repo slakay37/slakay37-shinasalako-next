@@ -19,7 +19,7 @@ export default function EosCoachingPage() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
             {[
-              { label: "1:1 Founder Coaching", desc: "Six sessions over three months. We work through your weakest operating system together — with accountability between sessions." },
+              { label: "1:1 Founder Coaching · ₦750,000", desc: "Six one-to-one sessions over three months, with accountability between sessions, plus a place on the next Beyond You cohort. Pay in full, or in two payments of ₦400,000. Apply below and we\u2019ll arrange a short call to check the fit before you pay." },
               { label: "Corporate Workshop", desc: "Half-day or full-day sessions for leadership teams. The five operating systems framework applied to your organisation." },
             ].map((item) => (
               <div key={item.label} className="rounded-lg p-6" style={{ background: "rgba(235,243,251,0.07)", border: "1px solid rgba(235,243,251,0.18)" }}>
