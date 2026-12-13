@@ -50,6 +50,8 @@ const nextConfig: NextConfig = {
       { source: "/entrepreneur-os/voices", destination: "/entrepreneur-os", permanent: false },
       // Short link for the Beyond You workbook, used in the joining email.
       { source: "/beyond-you/workbook", destination: "/downloads/beyond-you-workbook.pdf", permanent: false },
+      // Short link said aloud in the Beyond You sales video.
+      { source: "/beyond-you", destination: "/entrepreneur-os/beyond-you", permanent: false },
     ];
   },
   async headers() {
