@@ -32,10 +32,10 @@ export default function EosCoachingPage() {
       </section>
       <section className="py-16 md:py-24" style={{ background: "var(--cream)" }}>
         <div style={{ maxWidth: "680px" }} className="mx-auto px-5 md:px-8">
-          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Get in touch</p>
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Apply</p>
           <h2 className="font-serif text-2xl sm:text-3xl mb-4" style={{ color: "var(--navy)" }}>Apply for coaching</h2>
           <p className="font-serif italic text-sm md:text-base mb-8" style={{ color: "var(--ink-soft)" }}>
-            Tell us a little about where you are and what you are working on. We will respond within two business days.
+            It takes about three minutes, and it helps me see whether I can actually help you. I read every application myself. There&rsquo;s nothing to pay until we&rsquo;ve had a short call and both agree it&rsquo;s right.
           </p>
           <EosCoachingForm />
         </div>
