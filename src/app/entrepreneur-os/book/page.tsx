@@ -27,7 +27,7 @@ const chapters = [
 ];
 
 const bookBenefits = [
-  { timing: "1 — Paperback", title: "The printed book", desc: "322 pages to keep on your desk and write in. Delivered in Lagos in 2 to 3 days." },
+  { timing: "1 — Paperback", title: "The printed book", desc: "Over 230 pages to keep on your desk and write in. Delivered in Lagos in 2 to 3 days." },
   { timing: "2 — eBook", title: "Read it today", desc: "The eBook arrives in your inbox straight after payment. Read it on any device." },
   { timing: "3 — Start where you're weakest", title: "Your own reading order", desc: "Take the Founder Diagnostic and start with the Part that covers your weakest system. Then read the rest in order." },
   { timing: "4 — Go deeper", title: "A CLARITY call with Shina", desc: "45 minutes one-to-one to agree the one thing to fix first. ₦25,000, and the fee counts towards Beyond You." },
@@ -60,7 +60,7 @@ export default function EosBookPage() {
                 How to Start, Structure, Grow, and Scale a Business That Works Beyond You.
               </p>
               <p className="text-sm mb-6" style={{ color: "var(--ink-soft)" }}>
-                By <strong style={{ color: "var(--navy)" }}>Shina Salako</strong>. 322 pages. 25 chapters. 5 named frameworks.
+                By <strong style={{ color: "var(--navy)" }}>Shina Salako</strong>. Over 230 pages. 25 chapters across five operating systems.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mb-5">
                 <Link
