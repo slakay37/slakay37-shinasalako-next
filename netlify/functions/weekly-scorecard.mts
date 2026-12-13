@@ -54,6 +54,33 @@ async function alertsSince(since: number): Promise<Mail[]> {
   return out;
 }
 
+/** Subscribed contacts in the Founder brand list (RESEND_SEGMENT_ID). Null if it can't be read. */
+async function listSize(): Promise<number | null> {
+  const seg = process.env.RESEND_SEGMENT_ID;
+  if (!seg) return null;
+  let count = 0;
+  let after: string | undefined;
+  try {
+    for (let i = 0; i < 100; i++) {
+      const url = `https://api.resend.com/segments/${seg}/contacts?limit=100${after ? `&after=${after}` : ""}`;
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` } });
+      if (!res.ok) return null;
+      const body = await res.json();
+      const rows: Array<{ id: string; unsubscribed?: boolean }> = body.data || [];
+      count += rows.filter((r) => !r.unsubscribed).length;
+      if (!body.has_more || rows.length === 0) break;
+      after = rows.at(-1)?.id;
+    }
+    return count;
+  } catch {
+    return null;
+  }
+}
+
+/** Q1 2027 targets (from the Q1 targets doc). */
+const Q1 = { reset: 80, beyondYou: 20, list: 1000, diagnostics: 200, clarity: 25, books: 100 };
+const Q1_START = Date.parse("2027-01-01T00:00:00+01:00");
+
 const naira = (kobo: number) => `&#8358;${Math.round(kobo / 100).toLocaleString("en-NG")}`;
 
 export default async () => {
@@ -62,9 +89,10 @@ export default async () => {
   const to = process.env.RESEND_TO_EMAIL || "hello@shinasalako.com";
 
   try {
-    const [txs, mails] = await Promise.all([
+    const [txs, mails, list] = await Promise.all([
       paystackSince("2026-12-01T00:00:00.000Z"),
       alertsSince(weekStart),
+      listSize(),
     ]);
 
     const byProduct = (id: string, sinceMs = 0) =>
@@ -75,7 +103,12 @@ export default async () => {
     const clarityWeek = byProduct("eos-clarity", weekStart);
     const beyondAll = byProduct("beyond-you-2027-03");
     const beyondWeek = byProduct("beyond-you-2027-03", weekStart);
-    const weekRevenue = [...resetWeek, ...clarityWeek, ...beyondWeek].reduce((s, t) => s + Number(t.amount || 0), 0);
+    const isBook = (t: Tx) => ["eos-book-paperback", "eos-book-ebook"].includes(String(meta(t).productId));
+    const booksWeek = txs.filter((t) => isBook(t) && Date.parse(t.paid_at || "") >= weekStart);
+    const quarterStart = Math.max(Q1_START, Date.parse("2026-12-01T00:00:00Z"));
+    const booksQuarter = txs.filter((t) => isBook(t) && Date.parse(t.paid_at || "") >= quarterStart);
+    const clarityQuarter = byProduct("eos-clarity", quarterStart);
+    const weekRevenue = [...resetWeek, ...clarityWeek, ...beyondWeek, ...booksWeek].reduce((s, t) => s + Number(t.amount || 0), 0);
 
     const alerts = mails.filter((m) => (m.to || []).some((a) => a.toLowerCase() === to.toLowerCase()));
     const downloads = alerts.filter((m) => /^Free .+ download: /.test(m.subject || ""));
@@ -100,13 +133,16 @@ export default async () => {
       <div style="font-family:Arial,sans-serif;max-width:620px">
         <p>Here is the founder brand scorecard for the last 7 days.</p>
         <table style="border-collapse:collapse;width:100%;font-size:14px">
-          ${row("Free resource downloads", downloads.length, keywordLine)}
-          ${row("Founder Diagnostics taken", diagnostics.length)}
-          ${row("New Tuesday Letter subscribers", subscribers.length)}
-          ${row("CLARITY calls booked", clarityWeek.length)}
-          ${row("Reset 3.0 seats sold", resetWeek.length, `${resetAll.length} of ${RESET_CAPACITY} sold, ${resetLeft} left`)}
-          ${row("Beyond You places sold", beyondWeek.length, `${beyondAll.length} in total for March`)}
-          ${row("Paid this week", naira(weekRevenue), "CLARITY, Reset and Beyond You")}
+          ${row("Free resource downloads", downloads.length, `weekly target 25 · ${keywordLine}`)}
+          ${row("Founder Diagnostics taken", diagnostics.length, "weekly target 15")}
+          ${row("New Tuesday Letter subscribers", subscribers.length, "weekly target 15")}
+          ${row("CLARITY calls booked this week", clarityWeek.length, "weekly target 2")}
+          ${row("CLARITY calls (since 1 Jan)", clarityQuarter.length, `Q1 target ${Q1.clarity}`)}
+          ${row("Reset 3.0 seats sold", resetWeek.length, `${resetAll.length} of ${Q1.reset} sold, ${resetLeft} left (target: full by 29 Jan)`)}
+          ${row("Beyond You places sold", beyondWeek.length, `${beyondAll.length} of ${Q1.beyondYou} for March (target by 11 Mar)`)}
+          ${row("Books sold", booksWeek.length, `${booksQuarter.length} of ${Q1.books} this quarter`)}
+          ${row("Founder list size", list ?? "n/a", `target ${Q1.list.toLocaleString("en-NG")} by 31 Mar`)}
+          ${row("Paid this week", naira(weekRevenue), "Books, CLARITY, Reset and Beyond You")}
         </table>
         <p style="color:#666;font-size:13px">Sent automatically every Friday from shinasalako.com.</p>
       </div>`;
@@ -117,7 +153,7 @@ export default async () => {
       body: JSON.stringify({
         from: `Shina Salako Website <${process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev"}>`,
         to: [to],
-        subject: `Weekly scorecard: ${downloads.length} downloads, ${diagnostics.length} diagnostics, ${resetAll.length}/${RESET_CAPACITY} Reset seats`,
+        subject: `Weekly scorecard: ${resetAll.length}/${Q1.reset} Reset seats, ${beyondAll.length}/${Q1.beyondYou} Beyond You, list ${list ?? "?"}`,
         html,
       }),
     });
