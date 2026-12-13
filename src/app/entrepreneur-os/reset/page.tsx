@@ -1,3 +1,4 @@
+import { resetVenueText } from "@/lib/data/reset";
 import { buildMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import EosResetRegister from "@/components/eos/EosResetRegister";
@@ -13,7 +14,7 @@ export const metadata = buildMetadata({
 const details = [
   { label: "Date", value: "Saturday 30 January 2027" },
   { label: "Time", value: "9am to 3pm" },
-  { label: "Venue", value: "To be announced" },
+  { label: "Venue", value: resetVenueText() ?? "To be announced" },
   { label: "Ticket", value: "₦50,000" },
 ];
 
