@@ -57,3 +57,45 @@ export const beyondYouNotFor = [
   "You're still at the idea stage. Start with the book and Reset 3.0",
   "You want someone to run the business for you",
 ];
+
+export const beyondYouLeader = [
+  "Author of The Entrepreneur Operating System",
+  "John Maxwell Leadership Team certified coach",
+  "Building SALCOMMS since 2009",
+  "Host of the RESET Conference",
+];
+
+export const beyondYouOutcomes = [
+  "Your Founder Diagnostic score, so you know which of the five systems is holding you back",
+  "The decisions only you should make, written down and separated from the ones your team can take",
+  "A clear picture of the customer you serve best",
+  "Written processes for the work your team keeps bringing back to you",
+  "A written 90-day plan built around your weakest system",
+];
+
+export const beyondYouFaq = [
+  {
+    q: "What if I miss an evening?",
+    a: "Each evening is recorded, and the replay stays open for 14 days. Catch up before the next evening and you won't fall behind.",
+  },
+  {
+    q: "Do I need to have read the book?",
+    a: "No. The eBook is sent the moment you join. Reading it first helps, but each evening teaches what you need.",
+  },
+  {
+    q: "What do I need on the evening?",
+    a: "A laptop is best, a phone works. Find a quiet place from 7pm to 9pm. You'll get a workbook you can type straight into or print.",
+  },
+  {
+    q: "Is it just a lecture?",
+    a: "No. I teach in short blocks, then you build, in the workbook, on your own business. Most of the time is spent doing the work.",
+  },
+  {
+    q: "What happens after the three evenings?",
+    a: "We meet again online on Thursday 15 April, 7pm to 8pm, to review your 90-day plan and fix what's stuck.",
+  },
+  {
+    q: "What if it isn't for me?",
+    a: "Join the first evening and do the work. If by 9pm it isn't for you, email me before midnight and I'll refund your full fee.",
+  },
+];
