@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getProduct } from "@/lib/registry";
 import { addToEmailList, escapeHtml } from "@/lib/email/list";
 import { rateLimit, getIP } from "@/lib/rate-limit";
+import { resetVenueText } from "@/lib/data/reset";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
@@ -65,7 +66,7 @@ export async function POST(req: Request) {
           <p>Hi ${firstName},</p>
           <p>Thank you. Your payment of &#8358;${product.amountNaira.toLocaleString()} is confirmed and your seat at <strong>Reset 3.0</strong> is reserved.</p>
           <p><strong>Saturday 30 January 2027, 9am to 3pm.</strong><br>
-             Venue: we'll email it to you as soon as it's confirmed.</p>
+             Venue: ${resetVenueText() ? escapeHtml(resetVenueText()!) : "we'll email it to you as soon as it's confirmed."}</p>
           <p>The theme is <em>Put Your Dream to the Test</em>. Come with the dream you are working on. You'll leave knowing what to build first, and the day is also the launch of my book, <em>The Entrepreneur Operating System</em>.</p>
           <p><strong>Your free gift:</strong> <a href="https://shinasalako.com/downloads/be-a-magnet-reset-2025.pdf">Be a Magnet</a>, the lessons from RESET 2025. Read it before the day.</p>
           <p><strong>Also before the day:</strong> take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a> so you know which part of your business needs attention first.</p>
