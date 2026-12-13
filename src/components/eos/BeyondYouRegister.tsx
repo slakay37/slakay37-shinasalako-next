@@ -11,14 +11,14 @@ const validEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
 export default function BeyondYouRegister({ fullPrice, dates }: { fullPrice: number; dates: string }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", business: "", team: "", focus: "", bottleneck: "" });
-  const [quote, setQuote] = useState<{ email: string; amountNaira: number; credit: boolean } | null>(null);
+  const [quote, setQuote] = useState<{ email: string; amountNaira: number; credit: boolean; creditType: "clarity" | "reset" | null } | null>(null);
   const [status, setStatus] = useState<"idle" | "confirming" | "done" | "error">("idle");
   const [reference, setReference] = useState("");
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm({ ...form, [k]: e.target.value });
 
-  // Check for a CLARITY credit once a valid email has been typed.
+  // Check for a CLARITY or Reset credit once a valid email has been typed.
   useEffect(() => {
     const email = form.email.trim();
     if (!validEmail(email)) return;
@@ -152,7 +152,7 @@ export default function BeyondYouRegister({ fullPrice, dates }: { fullPrice: num
 
       {price?.credit && (
         <p className="text-sm rounded-lg p-3" style={{ background: "#fff", border: "1px solid var(--teal)", color: "var(--navy)" }}>
-          Your CLARITY call credit is applied. You pay <strong>{naira(price.amountNaira)}</strong> instead of {naira(fullPrice)}.
+          Your {price.creditType === "reset" ? "Reset 3.0 ticket" : "CLARITY call"} credit is applied. You pay <strong>{naira(price.amountNaira)}</strong> instead of {naira(fullPrice)}.
         </p>
       )}
 
@@ -179,7 +179,7 @@ export default function BeyondYouRegister({ fullPrice, dates }: { fullPrice: num
         </p>
       )}
       <p className="text-xs text-center" style={{ color: "var(--muted)" }}>
-        Secure payment by Paystack. Had a CLARITY call? Use the same email and the credit is applied automatically.
+        Secure payment by Paystack. Had a CLARITY call or a Reset 3.0 ticket? Use the same email and the credit is applied automatically.
         See our <Link href="/entrepreneur-os/refund-policy" style={{ color: "var(--amber)" }}>refund policy</Link>.
       </p>
     </div>

@@ -12,7 +12,8 @@ export default function EosRefundPage() {
           <p className="text-sm mb-8" style={{ color: "var(--muted)" }}>Last updated: June 2026</p>
           <div className="space-y-5 text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>
             {[
-              { title: "Event seats (Reset 3.0, Beyond You and workshops)", body: "Full refund if cancelled 14+ days before the event. 50% refund if cancelled 7–13 days before. No refund within 7 days of the event. Your seat may be transferred to another person at any time." },
+              { title: "Beyond You", body: "Join the first evening, do the work, and if you decide it isn\u2019t for you, email hello@shinasalako.com before midnight that night for a full refund. Before the cohort starts: a full refund up to 14 days before, 50% from 7 to 13 days before, and no refund within 7 days (your place can be passed to someone else)." },
+              { title: "Event seats (Reset 3.0 and workshops)", body: "Full refund if cancelled 14+ days before the event. 50% refund if cancelled 7–13 days before. No refund within 7 days of the event. Your seat may be transferred to another person at any time." },
               { title: "eBook / digital products", body: "Due to the nature of digital delivery, eBooks and PDF downloads are non-refundable once accessed. If you experience a technical issue, contact us within 48 hours." },
               { title: "Physical books", body: "Unopened physical books may be returned within 7 days of delivery for a full refund minus shipping costs." },
               { title: "Coaching programmes", body: "Coaching engagements may be cancelled with a full refund before the first session. After the first session, a pro-rated refund applies for unused sessions." },

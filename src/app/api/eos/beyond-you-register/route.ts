@@ -3,8 +3,10 @@ import { NextResponse } from "next/server";
 import { getProduct } from "@/lib/registry";
 import { addToEmailList, escapeHtml } from "@/lib/email/list";
 import { rateLimit, getIP } from "@/lib/rate-limit";
-import { BEYOND_YOU_PRODUCT_ID } from "@/lib/beyond-you-credit";
-import { CLARITY_CREDIT, NEXT_COHORT } from "@/lib/data/beyond-you";
+import { BEYOND_YOU_PRODUCT_ID, CREDIT_AMOUNTS, type CreditType } from "@/lib/beyond-you-credit";
+import { generateDownloadUrl } from "@/lib/r2";
+import { PRODUCT_FILE_MAP } from "@/lib/products";
+import { NEXT_COHORT } from "@/lib/data/beyond-you";
 import { JOINING, joiningEmailHtml, joiningSubject } from "@/lib/data/beyond-you-joining";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -41,7 +43,13 @@ export async function POST(req: Request) {
 
     const m = data?.metadata || {};
     const full = getProduct(BEYOND_YOU_PRODUCT_ID)!.amountNaira;
-    const expected = m.clarityCredit === "yes" ? full - CLARITY_CREDIT : full;
+    const creditType: CreditType | null =
+      m.creditType === "reset" || m.creditType === "clarity"
+        ? m.creditType
+        : m.clarityCredit === "yes"
+          ? "clarity"
+          : null;
+    const expected = full - (creditType ? CREDIT_AMOUNTS[creditType] : 0);
     const paid =
       data?.status === "success" &&
       data?.currency === "NGN" &&
@@ -57,7 +65,16 @@ export async function POST(req: Request) {
     const firstName = escapeHtml(String(m.name || "there").trim().split(/\s+/)[0] || "there");
     const ref = escapeHtml(String(data.reference));
     const amount = `&#8358;${expected.toLocaleString("en-NG")}`;
-    const credit = m.clarityCredit === "yes";
+    const creditLabel = creditType === "reset" ? "Reset 3.0 ticket credit" : creditType === "clarity" ? "CLARITY call credit" : "";
+
+    // Bonus: the book, digital edition (link valid for 48 hours).
+    let ebookUrl = "";
+    try {
+      const key = PRODUCT_FILE_MAP["EOS Book eBook"];
+      if (key) ebookUrl = await generateDownloadUrl(key);
+    } catch (err) {
+      console.error("Beyond You eBook link failed:", err);
+    }
 
     await addToEmailList(email, String(m.name || ""));
 
@@ -69,9 +86,18 @@ export async function POST(req: Request) {
         subject: "Your place on Beyond You is confirmed",
         html: `
           <p>Hi ${firstName},</p>
-          <p>Thank you. Your payment of ${amount}${credit ? " (with your CLARITY call credit)" : ""} is confirmed, and your place on <strong>Beyond You</strong> is reserved.</p>
+          <p>Thank you. Your payment of ${amount}${creditLabel ? ` (with your ${creditLabel})` : ""} is confirmed, and your place on <strong>Beyond You</strong> is reserved.</p>
           <p><strong>${NEXT_COHORT.dates}</strong><br>${NEXT_COHORT.format}. We'll email you the joining link and the timetable before the first day.</p>
           <p><strong>Before then:</strong> take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a> if you haven't yet. We'll use your score on Day 1, and again on Day 3 to see what changed.</p>
+          <p><strong>Your bonuses:</strong></p>
+          <ul>
+            <li><strong>The book, digital edition.</strong> ${ebookUrl ? `<a href="${ebookUrl}">Download <em>The Entrepreneur Operating System</em></a> (this link works for 48 hours, so save the file).` : "We'll email you the eBook separately within a day."}</li>
+            <li><strong>Your diagnostic, read by me.</strong> Take the Founder Diagnostic before Day 1, and I'll send you a short written note on your result.</li>
+            <li><strong>The Founder Toolkit.</strong> All six worksheets and the SOP template, sent with your joining details.</li>
+            <li><strong>Replays for 14 days</strong>, in case an evening gets taken from you.</li>
+            <li><strong>The 30-day check-in</strong>, a live session a month after Day 3.</li>
+          </ul>
+          <p><strong>My first-evening promise:</strong> join on Thursday 11 March and do the work. If by 9pm you feel Beyond You isn't for you, email me before midnight and I'll refund your full fee.</p>
           <p>Block 7pm to 9pm (Lagos time) on all three evenings in your diary, and tell your team you'll be working on the business, not in it. If you have questions before then, just reply to this email.</p>
           <p>Please keep this email. Your payment reference is ${ref}.</p>
           <p>I'm looking forward to working with you,<br>Shina</p>
@@ -91,7 +117,7 @@ export async function POST(req: Request) {
              <strong>Team size:</strong> ${clean(m.team, 40) || "not given"}<br>
              <strong>Weakest system:</strong> ${clean(m.focus, 60) || "not given"}<br>
              <strong>Biggest bottleneck:</strong> ${clean(m.bottleneck, 500) || "not given"}</p>
-          <p><strong>Amount:</strong> ${amount}${credit ? " (CLARITY credit applied)" : ""}<br>
+          <p><strong>Amount:</strong> ${amount}${creditLabel ? ` (${creditLabel} applied)` : ""}<br>
              <strong>Reference:</strong> ${ref}</p>
         `,
       }),
