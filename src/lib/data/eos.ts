@@ -32,8 +32,8 @@ export const eosOperatingSystems = [
 ];
 
 export const eosBookPoints = [
-  "322 pages, designed for the working founder",
-  "Five named frameworks you can carry into any conversation",
+  "Over 230 pages, designed for the working founder",
+  "Practical tools you can use the same week, like the Decision Map and the Delegation Ladder",
   "Starts where your business is weakest, using the Founder Diagnostic",
 ];
 

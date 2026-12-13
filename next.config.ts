@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/entrepreneur-os/workshop", destination: "/entrepreneur-os/reset", permanent: false },
+      // Founder Voices is hidden until there are real founder stories (the page code is kept). To bring it back, delete this redirect and re-add the footer link.
+      { source: "/entrepreneur-os/voices", destination: "/entrepreneur-os", permanent: false },
       // Short link for the Beyond You workbook, used in the joining email.
       { source: "/beyond-you/workbook", destination: "/downloads/beyond-you-workbook.pdf", permanent: false },
     ];
