@@ -145,7 +145,7 @@ export default function BeyondYouPage() {
           </div>
           <div className="bg-white rounded-lg p-6 md:p-8 mb-10" style={{ border: "2px solid var(--teal)" }}>
             <h3 className="font-serif text-xl mb-4" style={{ color: "var(--navy)" }}>By Saturday night you&rsquo;ll have</h3>
-            <ul className="space-y-2.5 mb-5">
+            <ul className="space-y-2.5">
               {beyondYouOutcomes.map((i) => (
                 <li key={i} className="flex gap-3 text-sm md:text-base" style={{ color: "var(--ink-soft)" }}>
                   <span className="mt-2 h-2 w-2 flex-none rounded-full" style={{ background: "var(--teal)" }} />
@@ -153,11 +153,6 @@ export default function BeyondYouPage() {
                 </li>
               ))}
             </ul>
-            <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-              One of the tools we build, the Decision Map, is in the book. I&rsquo;ve watched it shorten one
-              founder&rsquo;s work week by sixteen hours inside a month. That was one founder; your result depends on
-              the work you put in.
-            </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
