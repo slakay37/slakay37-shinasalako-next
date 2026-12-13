@@ -6,6 +6,8 @@ import { rateLimit, getIP } from "@/lib/rate-limit";
 import { resetVenueText } from "@/lib/data/reset";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+// Resend segment "Reset 3.0 ticket holders" (paid tickets only; the 31 Jan thank-you email goes to it).
+const RESET_TICKET_SEGMENT_ID = "cb718006-31e2-4ffb-8b9e-a4f99be51545";
 const FROM = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
 const REPLY_TO = process.env.RESEND_REPLY_TO || "hello@shinasalako.com";
 
@@ -54,7 +56,7 @@ export async function POST(req: Request) {
     const business = escapeHtml(String(m.business || ""));
     const ref = escapeHtml(String(data.reference));
 
-    await addToEmailList(email, String(m.name || ""), process.env.RESEND_RESET_SEGMENT_ID);
+    await addToEmailList(email, String(m.name || ""), RESET_TICKET_SEGMENT_ID);
 
     await Promise.allSettled([
       resend.emails.send({
