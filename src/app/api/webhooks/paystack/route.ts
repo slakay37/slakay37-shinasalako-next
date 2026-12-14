@@ -61,7 +61,7 @@ export async function POST(req: Request) {
 
     // CLARITY bookings, Reset 3.0 tickets and Beyond You places are verified and confirmed by their own routes,
     // so skip the generic "order dispatched" email for them.
-    if (["eos-clarity", "reset-3-ticket", "beyond-you-2027-03"].includes(data?.metadata?.productId)) {
+    if (["eos-clarity", "reset-3-ticket", "beyond-you-2027-03", "beyond-you-team-2027-03"].includes(data?.metadata?.productId)) {
       return NextResponse.json({ received: true });
     }
     const email = data.customer?.email;

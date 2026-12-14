@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 import { getProduct } from "@/lib/registry";
 import { addToEmailList, escapeHtml } from "@/lib/email/list";
 import { rateLimit, getIP } from "@/lib/rate-limit";
-import { BEYOND_YOU_PRODUCT_ID, CREDIT_AMOUNTS, type CreditType } from "@/lib/beyond-you-credit";
+import { BEYOND_YOU_PRODUCT_ID, BEYOND_YOU_TEAM_PRODUCT_ID, CREDIT_AMOUNTS, type CreditType } from "@/lib/beyond-you-credit";
+import { signSiteDownload } from "@/lib/site-download";
 import { generateDownloadUrl } from "@/lib/r2";
 import { PRODUCT_FILE_MAP } from "@/lib/products";
 import { NEXT_COHORT } from "@/lib/data/beyond-you";
@@ -42,9 +43,11 @@ export async function POST(req: Request) {
     const { data } = await verifyRes.json();
 
     const m = data?.metadata || {};
-    const full = getProduct(BEYOND_YOU_PRODUCT_ID)!.amountNaira;
-    const creditType: CreditType | null =
-      m.creditType === "reset" || m.creditType === "clarity"
+    const isTeam = m.productId === BEYOND_YOU_TEAM_PRODUCT_ID;
+    const full = getProduct(isTeam ? BEYOND_YOU_TEAM_PRODUCT_ID : BEYOND_YOU_PRODUCT_ID)!.amountNaira;
+    const creditType: CreditType | null = isTeam
+      ? null
+      : m.creditType === "reset" || m.creditType === "clarity"
         ? m.creditType
         : m.clarityCredit === "yes"
           ? "clarity"
@@ -54,7 +57,7 @@ export async function POST(req: Request) {
       data?.status === "success" &&
       data?.currency === "NGN" &&
       Number(data?.amount) === expected * 100 &&
-      m.productId === BEYOND_YOU_PRODUCT_ID;
+      (m.productId === BEYOND_YOU_PRODUCT_ID || isTeam);
     if (!paid) {
       return NextResponse.json({ error: "Payment not confirmed" }, { status: 402 });
     }
@@ -71,7 +74,7 @@ export async function POST(req: Request) {
     let ebookUrl = "";
     try {
       const key = PRODUCT_FILE_MAP["EOS Book eBook"];
-      if (key) ebookUrl = await generateDownloadUrl(key);
+      if (key) ebookUrl = key.startsWith("site:") ? signSiteDownload(key.slice(5)) : await generateDownloadUrl(key);
     } catch (err) {
       console.error("Beyond You eBook link failed:", err);
     }
@@ -86,7 +89,7 @@ export async function POST(req: Request) {
         subject: "Your place on Beyond You is confirmed",
         html: `
           <p>Hi ${firstName},</p>
-          <p>Thank you. Your payment of ${amount}${creditLabel ? ` (with your ${creditLabel})` : ""} is confirmed, and your place on <strong>Beyond You</strong> is reserved.</p>
+          <p>Thank you. Your payment of ${amount}${creditLabel ? ` (with your ${creditLabel})` : ""} is confirmed, and your place on <strong>Beyond You</strong> is reserved.${isTeam ? ` You're joining as part of the team of the founder who booked with ${clean(m.founderEmail, 120)}, so the two of you can build the systems together.` : ""}</p>
           <p><strong>${NEXT_COHORT.dates}</strong><br>${NEXT_COHORT.format}. We'll email you the joining link and the timetable before the first day.</p>
           <p><strong>Before then:</strong> take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a> if you haven't yet. We'll use your score on Day 1, and again on Day 3 to see what changed.</p>
           <p><strong>Your bonuses:</strong></p>
@@ -107,9 +110,9 @@ export async function POST(req: Request) {
         from: `Shina Salako Website <${FROM}>`,
         to: [process.env.RESEND_TO_EMAIL || "hello@shinasalako.com"],
         replyTo: email,
-        subject: `New Beyond You place: ${name} (paid ${expected.toLocaleString("en-NG")})`,
+        subject: `New Beyond You ${isTeam ? "team place" : "place"}: ${name} (paid ${expected.toLocaleString("en-NG")})`,
         html: `
-          <p><strong>Paid Beyond You place, ${escapeHtml(String(NEXT_COHORT.dates))}.</strong></p>
+          <p><strong>Paid Beyond You ${isTeam ? "team place" : "place"}, ${escapeHtml(String(NEXT_COHORT.dates))}.</strong>${isTeam ? `<br><strong>Joining founder:</strong> ${clean(m.founderEmail, 120)}<br><strong>Role:</strong> ${clean(m.role, 60) || "not given"}` : ""}</p>
           <p><strong>Name:</strong> ${name}<br>
              <strong>Email:</strong> ${escapeHtml(email)}<br>
              <strong>WhatsApp:</strong> ${clean(m.phone, 40)}<br>

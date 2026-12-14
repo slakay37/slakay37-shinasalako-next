@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import BeyondYouRegister from "@/components/eos/BeyondYouRegister";
+import BeyondYouTeamRegister from "@/components/eos/BeyondYouTeamRegister";
+import { getProduct } from "@/lib/registry";
 import { RESET_CREDIT } from "@/lib/beyond-you-credit";
 import {
   BEYOND_YOU_PRICE,
@@ -256,6 +258,17 @@ export default function BeyondYouPage() {
             ))}
           </div>
           <BeyondYouRegister fullPrice={BEYOND_YOU_PRICE} dates={NEXT_COHORT.dates ?? ""} />
+
+          <details id="team" className="mt-10 rounded-lg p-5" style={{ background: "#fff", border: "1px solid var(--line)" }}>
+            <summary className="cursor-pointer font-semibold" style={{ color: "var(--navy)" }}>
+              Bringing your manager or business partner? Team places are ₦{(getProduct("beyond-you-team-2027-03")?.amountNaira ?? 100000).toLocaleString("en-NG")}
+            </summary>
+            <p className="text-sm leading-relaxed mt-3 mb-5" style={{ color: "var(--ink-soft)" }}>
+              Once the founder has booked, up to two people from the same business can join the same three evenings.
+              Building the systems together is how they stick after Saturday.
+            </p>
+            <BeyondYouTeamRegister teamPrice={getProduct("beyond-you-team-2027-03")?.amountNaira ?? 100000} />
+          </details>
         </div>
       </section>
     </main>

@@ -104,6 +104,13 @@ export const PRODUCTS: Record<string, Product> = {
     amountNaira: 150000,
     digital: false,
   },
+  // A manager or business partner joining a founder who has already paid (up to two per founder)
+  "beyond-you-team-2027-03": {
+    id: "beyond-you-team-2027-03",
+    name: "Beyond You team place (March 2027)",
+    amountNaira: 100000,
+    digital: false,
+  },
 
   // Reset 3.0 ticket (30 January 2027)
   "reset-3-ticket": {
