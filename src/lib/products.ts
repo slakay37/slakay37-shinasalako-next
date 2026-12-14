@@ -18,8 +18,8 @@ export const PRODUCT_FILE_MAP: Record<string, string> = {
   "eBook": "joseph/joseph-protocol-book/THE JOSEPH PROTOCOL.pdf",
 
   // Toolkit
-  "The Toolkit.": "toolkit/practitioner-toolkit.zip/SALCOMMS_Practitioners_Toolkit.zip",
-  "The Book and the Toolkit.": "toolkit/practitioner-toolkit.zip/SALCOMMS_Practitioners_Toolkit.zip",
+  "The Toolkit.": "site:/dl/toolkit/d0d3911740fb4ffb/SALCOMMS_Practitioners_Toolkit.zip",
+  "The Book and the Toolkit.": "site:/dl/toolkit/d0d3911740fb4ffb/SALCOMMS_Practitioners_Toolkit.zip",
 };
 
 /**

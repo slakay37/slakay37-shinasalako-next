@@ -55,7 +55,7 @@ export const toolkitCategories: ToolkitCategory[] = [
   {
     name: "Case study",
     items: [
-      { code: "C", title: "Guinness Nigeria — Extended Case Study (PDF)", desc: "The full extended case study — twelve years of embedded telematics service at Guinness Nigeria. The starting condition, the operating model, the moments where the model held, the lessons. Five pages." },
+      { code: "C", title: "Guinness Nigeria — Extended Case Study (PDF)", desc: "The full extended case study — twelve years of embedded telematics service at Guinness Nigeria. The starting condition, the operating model, the moments where the model held, the lessons. Three pages." },
       { code: "M", title: "Engagement Models Reference", desc: "Side-by-side description of the three SALCOMMS engagement models — embedded service, direct service, advisory — and where each one fits." },
     ],
   },
