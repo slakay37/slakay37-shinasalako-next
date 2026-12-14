@@ -46,7 +46,9 @@ export function joiningEmailHtml(): string {
       <li><a href="https://shinasalako.com/downloads/ideal-customer-one-pager.pdf">The Ideal Customer One-Pager</a> (Market OS)</li>
       <li><a href="https://shinasalako.com/downloads/founder-growth-plan.pdf">The Founder Growth Plan</a> (Founder OS)</li>
       <li><a href="https://shinasalako.com/downloads/repeat-and-referral-check.pdf">The Repeat and Referral Check</a> (Momentum OS)</li>
+      <li><a href="https://shinasalako.com/downloads/sop-template.pdf">The SOP Template</a> (Management OS)</li>
     </ul>
+    <p><strong>Your Beyond You workbook:</strong> <a href="https://shinasalako.com/downloads/beyond-you-workbook.pdf">download it here</a>. Type straight into it or print it, and have it open on all three evenings.</p>
 
     <p><strong>Before Thursday, please get these ready:</strong></p>
     <ul>

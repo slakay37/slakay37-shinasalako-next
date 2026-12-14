@@ -19,9 +19,9 @@ export default function EosAuthor() {
               <p>
                 Started his first business in 2009 with ₦30,000 gifted by a
                 neighbour — money originally intended for rent, redirected with
-                the neighbour&apos;s blessing into a business. Built and sold
+                the neighbour&apos;s blessing into a business. Built businesses
                 across SMS, fleet management, and consulting over the next
-                eighteen years. Postgraduate studies at Liverpool (2014) and
+                seventeen years. Postgraduate studies at Liverpool (2014) and
                 Lagos Business School (2019). Joined the Maxwell Leadership
                 team in 2022.
               </p>
