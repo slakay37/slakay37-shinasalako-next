@@ -189,7 +189,7 @@ export default function EosBookPage() {
           <ul className="space-y-5">
             {[
               { label: "It is not motivational.", body: "If you are looking for inspiration, this is the wrong book. If you are looking for what to do on Monday morning, this is the right one." },
-              { label: "It is not theory.", body: "Eighteen years of operating across SMS, fleet management, consulting, and corporate leadership development — distilled into language you can use the same day." },
+              { label: "It is not theory.", body: "Seventeen years of operating across SMS, fleet management, consulting, and corporate leadership development — distilled into language you can use the same day." },
               { label: "It is not soft.", body: "The book names what most business advice will not: that you, the founder, are usually the system that is leaking." },
               { label: "It is for the working founder.", body: "Lagos. Nairobi. Accra. New York. Anywhere a founder is doing the work and wondering why hard work alone is not producing the next level." },
             ].map((item) => (

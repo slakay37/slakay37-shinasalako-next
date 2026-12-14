@@ -14,7 +14,7 @@ export default function EosDiagnosticPromo() {
           The Founder Diagnostic
         </h2>
         <p className="font-serif italic text-base md:text-lg leading-relaxed mb-3" style={{ color: "var(--ink-soft)" }}>
-          Fifteen questions. Five operating systems. One clear answer about
+          Fifteen questions, about twelve minutes. Five operating systems. One clear answer about
           where your business is silently leaking.
         </p>
         <p className="text-sm mb-8" style={{ color: "var(--muted)" }}>

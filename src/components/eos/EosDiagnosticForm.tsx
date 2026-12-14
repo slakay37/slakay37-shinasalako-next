@@ -118,7 +118,7 @@ export default function EosDiagnosticForm() {
             The Founder Diagnostic
           </h1>
           <p className="mb-6" style={{ color: "var(--ink-soft)", fontSize: "1.05rem" }}>
-            Fifteen questions. Five operating systems. One clear answer about where your business is silently leaking.
+            Fifteen questions, about twelve minutes. Five operating systems. One clear answer about where your business is silently leaking.
           </p>
           <div className="flex justify-center gap-8 flex-wrap mb-6">
             {[

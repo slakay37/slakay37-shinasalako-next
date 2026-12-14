@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata = buildMetadata({
   title: "About Shina Salako",
-  description: "Started with 30,000 naira in 2009. Built and sold across SMS, fleet management, and consulting over eighteen years. Maxwell Leadership certified.",
+  description: "Started with 30,000 naira in 2009. Built businesses across SMS, fleet management, and consulting over seventeen years. Maxwell Leadership certified.",
   path: "/entrepreneur-os/about",
 });
 
@@ -25,7 +25,7 @@ export default function EosAboutPage() {
               </p>
               <div className="space-y-4 text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
                 <p>Started his first business in 2009 with ₦30,000 gifted by a neighbour, money originally intended for rent, redirected with the neighbour's blessing into an SMS gateway business.</p>
-                <p>Built and sold across SMS, fleet management, and consulting over the next eighteen years. Postgraduate studies at the University of Liverpool (2014) and Lagos Business School (2019).</p>
+                <p>Built businesses across SMS, fleet management, and consulting over the next seventeen years. Postgraduate studies at the University of Liverpool (2014) and Lagos Business School (2019).</p>
                 <p>In 2014 he pioneered Guinness Nigeria's first fleet management programme through SALCOMMS KWIK XTRA LIMITED. Twelve years later, that engagement is still running — making it one of the longest-running embedded telematics service relationships in Nigeria.</p>
                 <p>He joined the John Maxwell Leadership team in 2022 as a certified coach, speaker, and trainer. He runs regular leadership and entrepreneurship sessions across Lagos.</p>
                 <p>The Entrepreneur Operating System is the book he wishes someone had handed him in 2009, when working harder felt like the strategy and nobody had named the leak.</p>

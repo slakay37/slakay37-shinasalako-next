@@ -27,7 +27,7 @@ export default function EosBookTeaser() {
               The book
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-4" style={{ color: "var(--navy)" }}>
-              Eighteen years of building, distilled.
+              Seventeen years of building, distilled.
             </h2>
             <p className="text-sm md:text-base leading-relaxed mb-4" style={{ color: "var(--ink-soft)" }}>
               Started with ₦30,000 in 2009. SMS gateway, then fleet management,
