@@ -15,7 +15,7 @@ export default function WhatsInside() {
           className="font-serif text-2xl sm:text-3xl md:text-4xl mb-8"
           style={{ color: "var(--navy)", maxWidth: "780px" }}
         >
-          Approximately 270 pages. Three parts. 27 chapters. Nineteen
+          Over 210 pages. Three parts. 27 chapters. Nineteen
           practitioner appendices.
         </h2>
 

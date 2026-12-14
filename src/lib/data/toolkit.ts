@@ -78,7 +78,7 @@ export const toolkitTiers: ToolkitTier[] = [
     key: "toolkit",
     label: "Option 1 · Toolkit only",
     title: "The Toolkit.",
-    desc: "For practitioners who already own the book — or who want the templates without reading the full ~270 pages. The complete 19-appendix set as editable, brand-neutral files.",
+    desc: "For practitioners who already own the book — or who want the templates without reading the full book. The complete 19-appendix set as editable, brand-neutral files.",
     features: [
       "All 19 appendices · editable .xlsx, .docx, .pdf",
       "Brand-neutral templates · drop in your own logo",
@@ -95,9 +95,9 @@ export const toolkitTiers: ToolkitTier[] = [
     label: "Option 2 · Book + Toolkit bundle",
     badge: "Best value",
     title: "The Book and the Toolkit.",
-    desc: "For first-time buyers. The ~270-page book (paperback or eBook) plus the 19-appendix toolkit at a combined price below the sum of the two.",
+    desc: "For first-time buyers. The full book (paperback or eBook) plus the 19-appendix toolkit at a combined price below the sum of the two.",
     features: [
-      "The full ~270-page book · paperback or eBook",
+      "The full book · paperback or eBook",
       "All 19 appendices · editable templates",
       "The extended Guinness Nigeria case study",
       "Single-organisation licence on the toolkit",

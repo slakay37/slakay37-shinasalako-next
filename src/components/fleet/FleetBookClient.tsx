@@ -45,7 +45,7 @@ export default function FleetBookClient() {
               </p>
               <div className="space-y-3 mb-8">
                 {[
-                  "270 pages · Three parts · 27 chapters",
+                  "Over 210 pages · Three parts · 27 chapters",
                   "Nineteen practitioner appendices",
                   "The seven-layer Fleet Operating System",
                   "Extended Guinness Nigeria case study",
