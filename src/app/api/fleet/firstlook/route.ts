@@ -25,8 +25,8 @@ export async function POST(req: Request) {
         <ul>
           <li>Foreword + introduction + the operating credo</li>
           <li>Chapter 1 in full — Fleet Management & Telematics Foundations</li>
-          <li>Opening of the Guinness Nigeria case study (first 1,000 words)</li>
-          <li>The maturity-model framework as a one-page diagnostic</li>
+          <li>Opening of the Guinness Nigeria case study</li>
+          <li>Chapter 20 in full — the telematics maturity model</li>
         </ul>
         <p><strong><a href="https://shinasalako.com/assets/downloads/first-look.pdf">Download the First Look PDF</a></strong></p>
         <p>You are now on the quarterly practitioner note list — one substantive piece per quarter. Unsubscribe anytime.</p>

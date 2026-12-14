@@ -19,7 +19,7 @@ export async function POST(req: Request) {
         <p>Thank you for purchasing <strong>${product}</strong>.</p>
         <p><strong>Payment reference:</strong> ${reference}</p>
         <p><strong>Amount paid:</strong> \u20a6${Number(amount).toLocaleString()}</p>
-        <p>Your download link and cloud folder access will be emailed to this address shortly.</p>
+        <p>Your download link will be emailed to this address shortly.</p>
         <p>\u2014 Shina Salako & the SALCOMMS team</p>
       `,
     });

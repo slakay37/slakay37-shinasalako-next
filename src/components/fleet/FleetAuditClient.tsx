@@ -272,7 +272,7 @@ export default function FleetAuditClient() {
               <p className="text-sm leading-relaxed mb-3" style={{ color: "rgba(235,243,251,0.92)", maxWidth: "520px" }}>
                 If the audit confirms the gap is bigger than fifteen minutes can resolve, the next step is the
                 full First Look — the foreword, the introduction, Chapter 1, the opening of the Guinness Nigeria
-                case study, and the maturity-model framework. Forty pages. Free.
+                case study, and Chapter 20 on the maturity model. 25 pages. Free.
               </p>
               <p className="text-sm leading-relaxed" style={{ color: "rgba(235,243,251,0.92)", maxWidth: "520px" }}>
                 From there, the book itself. From the book, the training programmes. From the training, the
@@ -286,9 +286,9 @@ export default function FleetAuditClient() {
               <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--cream)" }}>
                 Recommended next step
               </p>
-              <h3 className="font-serif text-lg mb-3" style={{ color: "#fff" }}>The First Look — forty pages free</h3>
+              <h3 className="font-serif text-lg mb-3" style={{ color: "#fff" }}>The First Look — 25 pages free</h3>
               <p className="text-sm leading-relaxed mb-5" style={{ color: "rgba(235,243,251,0.85)" }}>
-                Foreword + introduction + Chapter 1 + the opening of the Guinness case study + the maturity-model framework.
+                Foreword + introduction + Chapter 1 + the opening of the Guinness case study + Chapter 20 on the maturity model.
               </p>
               <Link
                 href="/fleet/firstlook"

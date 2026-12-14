@@ -24,8 +24,8 @@ export default function FirstLookPromo() {
               style={{ color: "var(--ink-soft)" }}
             >
               A free PDF — the foreword, the introduction, the full first
-              chapter, the first 1,000 words of the Guinness Nigeria case
-              study, and the maturity-model framework. Roughly 40 pages.
+              chapter, the opening of the Guinness Nigeria case study, and
+              Chapter 20 on the maturity model. 25 pages.
               Enough to know whether the rest of the book is for you.
             </p>
             <p className="text-sm" style={{ color: "var(--muted)" }}>
@@ -43,14 +43,14 @@ export default function FirstLookPromo() {
               Send me the First Look
             </h3>
             <p className="text-sm mb-5" style={{ color: "var(--muted)" }}>
-              Free PDF · 40 pages · delivered to your inbox in under a minute.
+              Free PDF · 25 pages · delivered to your inbox in under a minute.
             </p>
             <ul className="space-y-2 mb-6">
               {[
                 "Foreword + introduction + the operating credo.",
                 "Chapter 1 in full — Fleet Management & Telematics Foundations.",
-                "Opening of the Guinness Nigeria case study (first 1,000 words).",
-                "The maturity-model framework as a one-page diagnostic.",
+                "Opening of the Guinness Nigeria case study.",
+                "Chapter 20 in full — the telematics maturity model.",
               ].map((item) => (
                 <li
                   key={item}

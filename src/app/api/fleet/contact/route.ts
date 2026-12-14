@@ -38,7 +38,7 @@ export async function POST(req: Request) {
       html: `
         <p>Hi ${name},</p>
         <p>Thank you for getting in touch. We have received your enquiry and will respond within one business day.</p>
-        <p>In the meantime, you might find the First Look PDF useful — it is the opening 40 pages of the book, free.</p>
+        <p>In the meantime, you might find the First Look PDF useful — it is a free 25-page sample of the book.</p>
         <p><a href="https://shinasalako.com/fleet/firstlook">Get the First Look</a></p>
         <p>— Shina Salako & the SALCOMMS team</p>
       `,

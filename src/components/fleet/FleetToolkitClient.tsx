@@ -41,7 +41,7 @@ export default function FleetToolkitClient() {
           </p>
           <div className="flex flex-wrap gap-6 text-sm" style={{ color: "var(--cream)" }}>
             <span><strong style={{ color: "#fff" }}>19 templates</strong> · editable formats</span>
-            <span><strong style={{ color: "#fff" }}>Instant download</strong> · zip + cloud folder</span>
+            <span><strong style={{ color: "#fff" }}>Instant download</strong> · one zip file</span>
             <span><strong style={{ color: "#fff" }}>Single-organisation licence</strong></span>
           </div>
         </div>
