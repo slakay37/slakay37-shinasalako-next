@@ -35,13 +35,13 @@ export default function FleetToolkitClient() {
             className="font-serif italic mb-7"
             style={{ color: "var(--cream)", fontSize: "1.2rem", lineHeight: 1.5, maxWidth: "680px" }}
           >
-            The full appendix set from the book — KPI dictionary, transporter scorecard, control-tower
+            The working templates behind the book — KPI dictionary, transporter scorecard, control-tower
             routine, ROI calculator, sample SOPs, the maturity workbook, the six-month practice plan, the
             extended Guinness case study. Editable. Brand-neutral. Ready to use.
           </p>
           <div className="flex flex-wrap gap-6 text-sm" style={{ color: "var(--cream)" }}>
             <span><strong style={{ color: "#fff" }}>19 templates</strong> · editable formats</span>
-            <span><strong style={{ color: "#fff" }}>Instant download</strong> · zip + cloud folder</span>
+            <span><strong style={{ color: "#fff" }}>Instant download</strong> · one zip file</span>
             <span><strong style={{ color: "#fff" }}>Single-organisation licence</strong></span>
           </div>
         </div>

@@ -14,7 +14,7 @@ const resources = [
     items: [
       { title: "Fleet Maturity Assessment", desc: "18 questions across the seven FOS layers. Your maturity stage in 10 minutes.", href: "/fleet/assessment", cta: "Take the assessment" },
       { title: "15-Minute Reporting Audit", desc: "Find the gaps in your fleet reporting practice quickly.", href: "/fleet/audit", cta: "Start the audit" },
-      { title: "The First Look PDF", desc: "40 pages — foreword, Chapter 1, Guinness Nigeria case study opening, maturity framework.", href: "/fleet/firstlook", cta: "Get free PDF" },
+      { title: "The First Look PDF", desc: "25 pages — foreword, Chapter 1, Guinness Nigeria case study opening, the maturity model.", href: "/fleet/firstlook", cta: "Get free PDF" },
       { title: "Practitioner Toolkit", desc: "KPI dictionary, RACI matrix, transporter scorecard, control-tower routine.", href: "/fleet/toolkit", cta: "View toolkit" },
     ],
   },

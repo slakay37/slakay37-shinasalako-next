@@ -75,6 +75,6 @@ export const auditFaqs = [
   },
   {
     q: "Is this the same thing as the First Look?",
-    a: "No. The First Look is the 40-page opening of the book — content from the practitioner playbook. The audit is a self-contained diagnostic tool — a worksheet you fill in. They complement each other; many readers do the audit first and then read the First Look to learn the framework that explains the gaps the audit revealed.",
+    a: "No. The First Look is a free 25-page sample of the book — content from the practitioner playbook. The audit is a self-contained diagnostic tool — a worksheet you fill in. They complement each other; many readers do the audit first and then read the First Look to learn the framework that explains the gaps the audit revealed.",
   },
 ];

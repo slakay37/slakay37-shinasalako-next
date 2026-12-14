@@ -3,7 +3,7 @@ import FleetFirstLookForm from "@/components/fleet/FleetFirstLookForm";
 
 export const metadata = buildMetadata({
   title: "Get the First Look",
-  description: "A free 40-page PDF — the foreword, introduction, full first chapter, and the maturity-model framework.",
+  description: "A free 25-page PDF — the foreword, introduction, full first chapter, and the maturity model chapter.",
   path: "/fleet/firstlook",
 });
 
@@ -15,14 +15,14 @@ export default function FirstLookPage() {
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--cream)" }}>Free PDF</p>
           <h1 className="font-serif text-3xl sm:text-4xl mb-4" style={{ color: "#fff" }}>The First Look</h1>
           <p className="font-serif italic text-base md:text-lg mb-6" style={{ color: "var(--cream)" }}>
-            Read the opening of the book before you buy. Roughly 40 pages — enough to know whether the rest is for you.
+            Read the opening of the book before you buy. 25 pages — enough to know whether the rest is for you.
           </p>
           <ul className="space-y-3 mb-10">
             {[
               "Foreword + introduction + the operating credo.",
               "Chapter 1 in full — Fleet Management & Telematics Foundations.",
-              "Opening of the Guinness Nigeria case study (first 1,000 words).",
-              "The maturity-model framework as a one-page diagnostic.",
+              "Opening of the Guinness Nigeria case study.",
+              "Chapter 20 in full — the telematics maturity model.",
             ].map((item) => (
               <li key={item} className="flex items-start gap-3">
                 <span className="mt-2 w-3 h-0.5 flex-shrink-0" style={{ background: "var(--cream)" }} />
