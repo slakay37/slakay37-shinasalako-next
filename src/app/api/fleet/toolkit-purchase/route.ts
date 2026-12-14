@@ -5,7 +5,10 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(req: Request) {
   try {
-    const { name, email, reference, product, amount } = await req.json();
+    const { name, email, reference, product, amount, phone = "", address = "" } = await req.json();
+    const esc = (v: unknown) =>
+      String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
+    const hasPrint = String(product).includes("Book");
     if (!name || !email || !reference) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
@@ -20,6 +23,7 @@ export async function POST(req: Request) {
         <p><strong>Payment reference:</strong> ${reference}</p>
         <p><strong>Amount paid:</strong> \u20a6${Number(amount).toLocaleString()}</p>
         <p>Your download link will be emailed to this address shortly.</p>
+        ${hasPrint ? `<p>Your printed book will be dispatched within 1-2 business days to: ${esc(address)}</p>` : ""}
         <p>\u2014 Shina Salako & the SALCOMMS team</p>
       `,
     });
@@ -34,6 +38,7 @@ export async function POST(req: Request) {
         <p><strong>Product:</strong> ${product}</p>
         <p><strong>Amount:</strong> \u20a6${Number(amount).toLocaleString()}</p>
         <p><strong>Reference:</strong> ${reference}</p>
+        ${hasPrint ? `<p><strong>Phone:</strong> ${esc(phone)}</p><p><strong>Delivery address:</strong> ${esc(address)}</p>` : ""}
       `,
     });
 

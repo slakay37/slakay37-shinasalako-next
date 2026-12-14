@@ -22,7 +22,14 @@ export const PRODUCTS: Record<string, Product> = {
   "fleet-book-ebook": {
     id: "fleet-book-ebook",
     name: "Fleet Book eBook",
-    amountNaira: 20000,
+    amountNaira: 12500,
+    digital: true,
+  },
+  // Paperback (delivered anywhere in Nigeria) plus the eBook straight away
+  "fleet-book-bundle": {
+    id: "fleet-book-bundle",
+    name: "Fleet Book Bundle",
+    amountNaira: 30000,
     digital: true,
   },
 

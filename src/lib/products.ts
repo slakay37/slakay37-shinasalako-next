@@ -6,6 +6,7 @@ export const PRODUCT_FILE_MAP: Record<string, string> = {
   // Fleet book
   "Fleet Book Paperback": "", // physical — no PDF delivery
   "Fleet Book eBook": "site:/dl/fleet/0ffa84e7240709c2/Telematics-and-Fleet-Management.pdf",
+  "Fleet Book Bundle": "site:/dl/fleet/0ffa84e7240709c2/Telematics-and-Fleet-Management.pdf", // + paperback shipped
 
   // EOS book
   "EOS Book Paperback": "", // physical — no PDF delivery
@@ -37,6 +38,7 @@ const PHYSICAL_PRODUCTS = new Set([
   "Fleet Book Paperback",
   "EOS Book Paperback",
   "EOS Book Bundle",
+  "Fleet Book Bundle",
   "The Book and the Toolkit.",
 ]);
 

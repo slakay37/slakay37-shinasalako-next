@@ -69,7 +69,6 @@ export interface ToolkitTier {
   desc: string;
   features: string[];
   priceNaira: string;
-  priceUsd: string;
   delivery: string;
 }
 
@@ -87,7 +86,6 @@ export const toolkitTiers: ToolkitTier[] = [
       "Free updates for 12 months",
     ],
     priceNaira: "₦95,000",
-    priceUsd: "$225",
     delivery: "Download link emailed on purchase",
   },
   {
@@ -95,9 +93,9 @@ export const toolkitTiers: ToolkitTier[] = [
     label: "Option 2 · Book + Toolkit bundle",
     badge: "Best value",
     title: "The Book and the Toolkit.",
-    desc: "For first-time buyers. The full book (paperback or eBook) plus the 19-template toolkit at a combined price below the sum of the two.",
+    desc: "For first-time buyers. The printed book, delivered anywhere in Nigeria, plus the 19-template toolkit for ₦10,000 less than buying both separately.",
     features: [
-      "The full book · paperback or eBook",
+      "The printed book · delivery included anywhere in Nigeria",
       "All 19 editable templates",
       "The extended Guinness Nigeria case study",
       "Single-organisation licence on the toolkit",
@@ -105,8 +103,7 @@ export const toolkitTiers: ToolkitTier[] = [
       "Priority email support for setup questions",
     ],
     priceNaira: "₦110,000",
-    priceUsd: "$265",
-    delivery: "Book ships within 3–7 working days · toolkit downloads immediately",
+    delivery: "Book delivered anywhere in Nigeria · toolkit downloads immediately",
   },
 ];
 

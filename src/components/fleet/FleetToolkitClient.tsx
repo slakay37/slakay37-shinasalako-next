@@ -1,11 +1,12 @@
 'use client';
 import { useState } from "react";
-import Link from "next/link";
 import PaystackButton from "@/components/ui/PaystackButton";
 import { toolkitCategories, toolkitTiers, toolkitBuyerTypes, toolkitFaqs } from "@/lib/data/toolkit";
 
 export default function FleetToolkitClient() {
-  const [form, setForm] = useState({ name: "", email: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", address: "" });
+  const needsDelivery = !form.phone.trim() || form.address.trim().length < 10;
+  const delivery = { phone: form.phone.trim(), address: form.address.trim() };
   const [successInfo, setSuccessInfo] = useState<{ product: string; email: string } | null>(null);
 
   async function handleSuccess(reference: string, product: string, amount: number) {
@@ -89,6 +90,27 @@ export default function FleetToolkitClient() {
                 </div>
               </div>
 
+              <div className="rounded-lg p-5 max-w-[680px] mx-auto mb-10" style={{ background: "#fff", border: "1px solid var(--line)" }}>
+                <p className="text-sm font-semibold mb-1" style={{ color: "var(--navy)" }}>Buying the bundle?</p>
+                <p className="text-xs mb-4" style={{ color: "var(--muted)" }}>Add your phone number and delivery address for the printed book. Not needed for the Toolkit alone.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <input
+                    type="tel" placeholder="Phone number"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className="w-full px-4 py-3 rounded-lg text-sm outline-none"
+                    style={{ border: "1px solid var(--line)", background: "#fff", color: "var(--ink)" }}
+                  />
+                  <input
+                    type="text" placeholder="Delivery address, city and state"
+                    value={form.address}
+                    onChange={(e) => setForm({ ...form, address: e.target.value })}
+                    className="w-full px-4 py-3 rounded-lg text-sm outline-none sm:col-span-2"
+                    style={{ border: "1px solid var(--line)", background: "#fff", color: "var(--ink)" }}
+                  />
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[920px] mx-auto">
                 {toolkitTiers.map((tier) => (
                   <div
@@ -122,33 +144,20 @@ export default function FleetToolkitClient() {
                       className="rounded p-4 mb-3 flex justify-between items-center"
                       style={{ background: "var(--cream)", border: "1px solid var(--line)" }}
                     >
-                      <span className="text-xs uppercase tracking-wide font-bold" style={{ color: "var(--muted)" }}>Nigeria</span>
+                      <span className="text-xs uppercase tracking-wide font-bold" style={{ color: "var(--muted)" }}>Price</span>
                       <span className="font-serif text-xl font-bold" style={{ color: "var(--navy)" }}>{tier.priceNaira}</span>
                     </div>
                     <PaystackButton
                       productId={tier.key === "bundle" ? "toolkit-bundle" : "toolkit-only"}
                       email={form.email} name={form.name}
-                      label={`Buy ${tier.key === "bundle" ? "the Bundle" : "the Toolkit"} in naira`}
+                      metadata={tier.key === "bundle" ? delivery : {}}
+                      disabled={tier.key === "bundle" && needsDelivery}
+                      label={tier.key === "bundle" && needsDelivery ? "Add delivery address first" : `Buy ${tier.key === "bundle" ? "the Bundle" : "the Toolkit"}`}
                       onSuccess={(ref) => handleSuccess(ref, tier.title, Number(tier.priceNaira.replace(/[^0-9]/g, "")))}
                       className="w-full py-3 rounded text-sm font-semibold border-0 mb-1"
                       style={{ background: "var(--navy)", color: "#fff" }}
                     />
                     <p className="text-xs text-center mb-4" style={{ color: "var(--muted)" }}>{tier.delivery}</p>
-
-                    <div
-                      className="rounded p-4 mb-3 flex justify-between items-center"
-                      style={{ background: "var(--cream)", border: "1px solid var(--line)" }}
-                    >
-                      <span className="text-xs uppercase tracking-wide font-bold" style={{ color: "var(--muted)" }}>International</span>
-                      <span className="font-serif text-xl font-bold" style={{ color: "var(--navy)" }}>{tier.priceUsd}</span>
-                    </div>
-                    <Link
-                      href="/fleet/contact"
-                      className="w-full text-center py-3 rounded text-sm font-semibold block"
-                      style={{ background: "transparent", color: "var(--navy)", border: "1.5px solid var(--navy)" }}
-                    >
-                      Buy in dollars — contact us
-                    </Link>
                   </div>
                 ))}
               </div>
