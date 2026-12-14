@@ -4,9 +4,12 @@ import { createHmac } from "crypto";
 import { Resend } from "resend";
 import { generateDownloadUrl } from "@/lib/r2";
 import { signSiteDownload } from "@/lib/site-download";
-import { PRODUCT_FILE_MAP, requiresDigitalDelivery } from "@/lib/products";
+import { PRODUCT_FILE_MAP, requiresDigitalDelivery, includesPhysical } from "@/lib/products";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+
+const esc = (v: unknown) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
 
 /**
  * Paystack Webhook Handler
@@ -91,7 +94,8 @@ export async function POST(req: Request) {
     }
 
     // 4. Send delivery email
-    const isPhysical = !requiresDigitalDelivery(product) || !fileKey;
+    const isPhysical = includesPhysical(product) || !fileKey;
+    const digitalFailed = requiresDigitalDelivery(product) && !downloadUrl;
 
     await resend.emails.send({
       from: `Shina Salako <${process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev"}>`,
@@ -129,11 +133,11 @@ export async function POST(req: Request) {
           ` : ""}
 
           ${isPhysical ? `
-          <p>Your physical order will be dispatched within 1&ndash;2 business days.
+          <p>Your printed book will be dispatched within 1&ndash;2 business days.
              We will send a tracking update when it ships.</p>
           ` : ""}
 
-          ${!downloadUrl && !isPhysical ? `
+          ${digitalFailed ? `
           <p>Your digital download will be sent to this email shortly.
              If it does not arrive within the hour, please contact us at
              <a href="mailto:enquiries@salcomms.com">enquiries@salcomms.com</a>
@@ -157,7 +161,10 @@ export async function POST(req: Request) {
         <p><strong>Customer:</strong> ${name} (${email})</p>
         <p><strong>Amount:</strong> &#8358;${amountNaira.toLocaleString()}</p>
         <p><strong>Reference:</strong> ${reference}</p>
-        <p><strong>Digital delivery:</strong> ${downloadUrl ? "Sent automatically" : isPhysical ? "Physical — manual dispatch needed" : "FAILED — follow up manually"}</p>
+        <p><strong>Digital delivery:</strong> ${downloadUrl ? "Sent automatically" : digitalFailed ? "FAILED — follow up manually" : "None"}</p>
+        ${isPhysical ? `<p><strong>Printed book:</strong> dispatch needed</p>
+        <p><strong>Phone:</strong> ${esc(data.metadata?.phone) || "not given"}</p>
+        <p><strong>Delivery address:</strong> ${esc(data.metadata?.address) || "not given"}</p>` : ""}
       `,
     });
 
