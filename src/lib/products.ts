@@ -9,7 +9,8 @@ export const PRODUCT_FILE_MAP: Record<string, string> = {
 
   // EOS book
   "EOS Book Paperback": "", // physical — no PDF delivery
-  "EOS Book eBook": "eos/entrepreneur-operating-system-ebook/THE ENTREPRENEUR OPERATING SYSTEM .pdf",
+  // "site:" = stored on shinasalako.com itself (public/dl, guarded by src/proxy.ts), not in R2
+  "EOS Book eBook": "site:/dl/eos/89928256978a1df3/The-Entrepreneur-Operating-System.pdf",
 
   // Joseph Protocol
   "The Joseph Protocol": "joseph/joseph-protocol-book/THE JOSEPH PROTOCOL.pdf",

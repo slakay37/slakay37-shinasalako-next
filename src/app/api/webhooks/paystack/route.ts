@@ -3,6 +3,7 @@ import { rateLimit, getIP } from "@/lib/rate-limit";
 import { createHmac } from "crypto";
 import { Resend } from "resend";
 import { generateDownloadUrl } from "@/lib/r2";
+import { signSiteDownload } from "@/lib/site-download";
 import { PRODUCT_FILE_MAP, requiresDigitalDelivery } from "@/lib/products";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -80,7 +81,9 @@ export async function POST(req: Request) {
 
     if (requiresDigitalDelivery(product) && fileKey) {
       try {
-        downloadUrl = await generateDownloadUrl(fileKey);
+        downloadUrl = fileKey.startsWith("site:")
+          ? signSiteDownload(fileKey.slice(5))
+          : await generateDownloadUrl(fileKey);
       } catch (err) {
         console.error("Webhook: failed to generate download URL", err);
         // Still send email but without download link — team will follow up manually
