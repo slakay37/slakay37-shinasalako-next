@@ -1,5 +1,5 @@
 /**
- * Beyond You: the 3-day cohort that puts The Entrepreneur Operating System into practice.
+ * Beyond You: the three-evening cohort that puts The Entrepreneur Operating System into practice.
  * Update NEXT_COHORT (and the product in lib/registry.ts) for each new cohort.
  * Founders pay on the page; a recent CLARITY call is credited automatically.
  */
@@ -14,17 +14,17 @@ export const NEXT_COHORT: { dates: string | null; format: string | null; seats: 
 
 export const beyondYouDays = [
   {
-    label: "Day 1",
+    label: "Evening 1",
     title: "Founder OS and Market OS",
     desc: "Your role in the business, what only you should be doing, and a clear picture of the customer you serve best.",
   },
   {
-    label: "Day 2",
+    label: "Evening 2",
     title: "Model OS and Management OS",
     desc: "How the business makes money and keeps cash flowing, and the processes and rhythm that let your team run the work.",
   },
   {
-    label: "Day 3",
+    label: "Evening 3",
     title: "Momentum OS and your 90-day plan",
     desc: "How customers come back and refer others, then a written 90-day plan built around your weakest system.",
   },
@@ -39,7 +39,7 @@ export const beyondYouIncludes = [
 
 export const beyondYouBonuses = [
   { name: "The book, digital edition", desc: "The Entrepreneur Operating System eBook, sent the moment you join.", worry: "So you're not behind if you haven't read it" },
-  { name: "Your diagnostic, read by Shina", desc: "A short written note on your Founder Diagnostic result before Day 1.", worry: "So we start from your business, not a generic one" },
+  { name: "Your diagnostic, read by Shina", desc: "A short written note on your Founder Diagnostic result before the first evening.", worry: "So we start from your business, not a generic one" },
   { name: "The Founder Toolkit", desc: "All six worksheets and the SOP template in one pack.", worry: "So the work doesn't fade by Monday" },
   { name: "Replays for 14 days", desc: "Each evening is recorded.", worry: "In case a client call takes an evening from you" },
 ];

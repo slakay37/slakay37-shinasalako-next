@@ -21,9 +21,9 @@ import {
 } from "@/lib/data/beyond-you";
 
 export const metadata = buildMetadata({
-  title: "Beyond You: three days, five systems",
+  title: "Beyond You: three evenings, five systems",
   description:
-    "Beyond You with Shina Salako. Three days working on the five systems of The Entrepreneur Operating System, so you move from the founder who does everything to a structured CEO. Live online, 7pm to 9pm, 11 to 13 March 2027. ₦150,000.",
+    "Beyond You with Shina Salako. Three live evenings working on the five systems of The Entrepreneur Operating System, so you move from the founder who does everything to a structured CEO. Live online, 7pm to 9pm, 11 to 13 March 2027. ₦150,000.",
   path: "/entrepreneur-os/beyond-you",
 });
 
@@ -35,7 +35,7 @@ const joinSteps = [
     desc: "Read who it's for above. Not sure? Book a CLARITY call first, and the fee counts towards your place.",
   },
   { label: "2. Reserve your place", desc: "Fill in the form below and pay securely. Your place is confirmed by email straight away." },
-  { label: "3. Get ready", desc: "Take the Founder Diagnostic. We send the joining link and timetable before Day 1." },
+  { label: "3. Get ready", desc: "Take the Founder Diagnostic. We send the joining link and timetable before the first evening." },
 ];
 
 export default function BeyondYouPage() {
@@ -60,7 +60,7 @@ export default function BeyondYouPage() {
               From the founder who does everything to a structured CEO.
             </h1>
             <p className="font-serif italic text-base md:text-lg mb-7" style={{ color: "var(--cream)" }}>
-              Three days working on the five systems of <span className="not-italic">The Entrepreneur Operating System</span>,
+              Three live evenings working on the five systems of <span className="not-italic">The Entrepreneur Operating System</span>,
               with your own business on the table. You leave with written systems for how it runs.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -114,7 +114,7 @@ export default function BeyondYouPage() {
             built around one person can only grow as far as that person can stretch.
           </p>
           <p className="text-sm md:text-base leading-relaxed" style={{ color: "var(--ink-soft)" }}>
-            Beyond You is where we fix that together. The book shows you the five systems. These three days are where
+            Beyond You is where we fix that together. The book shows you the five systems. These three evenings are where
             you build them for your own business, one system at a time, alongside other founders carrying the same
             weight, so you&rsquo;re not working it out on your own.
           </p>
@@ -134,7 +134,7 @@ export default function BeyondYouPage() {
 
       <section className="py-12 md:py-16" style={{ background: "var(--cream)" }}>
         <div style={{ maxWidth: "1080px" }} className="mx-auto px-5 md:px-8">
-          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>The three days</p>
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>The three evenings</p>
           <h2 className="font-serif text-2xl sm:text-3xl mb-6" style={{ color: "var(--navy)" }}>Five systems, worked through in order</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
             {beyondYouDays.map((d) => (
@@ -196,11 +196,11 @@ export default function BeyondYouPage() {
         <div style={{ maxWidth: "780px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>The investment</p>
           <h2 className="font-serif text-2xl sm:text-3xl mb-4" style={{ color: "var(--navy)" }}>
-            {naira(BEYOND_YOU_PRICE)} for three days with your whole business on the table
+            {naira(BEYOND_YOU_PRICE)} for three evenings with your whole business on the table
           </h2>
           <p className="text-sm md:text-base leading-relaxed mb-3" style={{ color: "var(--ink-soft)" }}>
             Set it against another year of being the bottleneck: contracts you can&rsquo;t take on, staff who leave,
-            and weeks you can&rsquo;t step away. Results depend on the work you put in, during the three days and afterwards.
+            and weeks you can&rsquo;t step away. Results depend on the work you put in, during the three evenings and afterwards.
           </p>
           <p className="text-sm md:text-base leading-relaxed mb-3" style={{ color: "var(--ink-soft)" }}>
             <strong style={{ color: "var(--navy)" }}>Already paid for a step?</strong> A Reset 3.0 ticket counts {naira(RESET_CREDIT)} towards
