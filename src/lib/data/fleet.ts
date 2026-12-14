@@ -92,6 +92,6 @@ export const fleetInsideParts = [
   },
   {
     num: "APPENDICES",
-    text: "A practitioner toolkit — KPI dictionary, RACI matrix, transporter scorecard, control-tower routine, sample SOPs, incident protocols, the extended Guinness Nigeria case study, and a six-month practice plan.",
+    text: "Eighteen practical references — glossary, KPI dictionary, control-tower routine, escalation matrix, RACI, transporter scorecard, implementation checklist, a first-90-days plan, sample SOPs, and the extended Guinness Nigeria case study.",
   },
 ];
