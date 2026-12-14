@@ -30,7 +30,7 @@ export default function FleetToolkitClient() {
             className="font-serif mb-5"
             style={{ color: "#fff", fontSize: "clamp(1.9rem, 4.5vw, 2.9rem)", lineHeight: 1.1, maxWidth: "780px" }}
           >
-            Nineteen working templates from the playbook. In your operation tomorrow.
+            Eighteen working templates and the case study, from the playbook. In your operation tomorrow.
           </h1>
           <p
             className="font-serif italic mb-7"
@@ -41,7 +41,7 @@ export default function FleetToolkitClient() {
             extended Guinness case study. Editable. Brand-neutral. Ready to use.
           </p>
           <div className="flex flex-wrap gap-6 text-sm" style={{ color: "var(--cream)" }}>
-            <span><strong style={{ color: "#fff" }}>19 templates</strong> · editable formats</span>
+            <span><strong style={{ color: "#fff" }}>18 templates + case study</strong> · editable formats</span>
             <span><strong style={{ color: "#fff" }}>Instant download</strong> · one zip file</span>
             <span><strong style={{ color: "#fff" }}>Single-organisation licence</strong></span>
           </div>
@@ -171,7 +171,7 @@ export default function FleetToolkitClient() {
         <div style={{ maxWidth: "1080px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>What&rsquo;s in the Toolkit</p>
           <h2 className="font-serif text-2xl sm:text-3xl mb-5" style={{ color: "var(--navy)", maxWidth: "780px" }}>
-            Nineteen templates, grouped by where they live in the operating discipline.
+            Eighteen templates and the case study, grouped by where they live in the operating discipline.
           </h2>
           <p className="font-serif italic text-lg mb-10" style={{ color: "var(--ink-soft)", maxWidth: "780px" }}>
             Every template is editable, brand-neutral, and built from real operating use across cargo-owner and
