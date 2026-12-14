@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { founderDiagnoses, founderSystemTags } from "@/lib/data/founder-diagnostic";
 import { founderSequence, sequenceFooter, sequenceOrder } from "@/lib/data/founder-sequence";
 import { addToEmailList, escapeHtml } from "@/lib/email/list";
+import { beyondYouFollowup, followupSendAt } from "@/lib/data/beyond-you-followup";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { validateEmail } from "@/lib/validation";
 
@@ -67,7 +68,23 @@ export async function POST(req: Request) {
       })
     );
 
-    // 4. Notify Shina (as before).
+    // 4. During the Beyond You launch, one follow-up about their weakest system after the series.
+    const followup = beyondYouFollowup[String(weakestOS)];
+    const followupAt = followupSendAt();
+    if (followup && followupAt) {
+      await resend.emails
+        .send({
+          from: `Shina Salako <${FROM}>`,
+          to: [email],
+          replyTo: REPLY_TO,
+          subject: followup.subject,
+          html: followup.body.replace(/\{\{name\}\}/g, safeName) + sequenceFooter,
+          scheduledAt: followupAt.toISOString(),
+        })
+        .catch((err) => console.error("Beyond You follow-up failed:", err));
+    }
+
+    // 5. Notify Shina (as before).
     await resend.emails.send({
       from: `Shina Salako Website <${FROM}>`,
       to: [process.env.RESEND_TO_EMAIL || "enquiries@salcomms.com"],
