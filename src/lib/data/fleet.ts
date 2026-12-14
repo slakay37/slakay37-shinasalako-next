@@ -46,15 +46,15 @@ export const fosLayers = [
 
 export const fleetQuotes = [
   {
-    text: "Lack of effort is rarely the problem in fleet operations. Lack of evidence almost always is.",
-    source: "Part I — Foundations",
+    text: "The reason these questions are hard to answer in many operations is not lack of effort. It is lack of evidence.",
+    source: "Chapter 1 — Fleet Management & Telematics Foundations",
   },
   {
-    text: "We do not solve the problem. We make it visible enough that the parties who own it can solve it together.",
-    source: "The operating credo",
+    text: "We did not solve the problem. We made it visible enough that both parties could solve it together. That is mostly what we do.",
+    source: "Chapter 11 — Fuel Management & Loss Control",
   },
   {
-    text: "A modern fleet is not a department. It is an operating system — built bottom-up, in seven layers, over years.",
+    text: "A modern fleet is not a collection of vehicles. It is not a department. It is not a software platform. It is an operating system.",
     source: "Chapter 27 — The Capstone",
   },
 ];
