@@ -1,0 +1,29 @@
+<script>
+const nav=document.getElementById('nav'),bar=document.getElementById('progress');
+function onScroll(){nav.classList.toggle('solid',scrollY>innerHeight*.82);const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el){
+  const node=[...el.childNodes].find(n=>n.nodeType===3&&/\d/.test(n.nodeValue));
+  if(!node)return;
+  const m=node.nodeValue.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/s);
+  if(!m)return;
+  const target=parseFloat(m[2].replace(/,/g,'')),hasComma=m[2].includes(','),dec=(m[2].split('.')[1]||'').length;
+  const t0=performance.now(),dur=1400;
+  function f(t){
+    const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    let v=(target*e).toFixed(dec);
+    if(hasComma)v=Number(v).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    node.nodeValue=m[1]+v+m[3];
+    if(p<1)requestAnimationFrame(f);else node.nodeValue=m[1]+m[2]+m[3];
+  }
+  requestAnimationFrame(f);
+}
+const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io2.unobserve(e.target);if(!rm)countUp(e.target)}})},{threshold:.6});
+document.querySelectorAll('.cnt, .offer .amt b').forEach(el=>io2.observe(el));
+</script>
+</body>
+</html>

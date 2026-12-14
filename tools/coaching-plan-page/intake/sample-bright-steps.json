@@ -1,0 +1,361 @@
+{
+ "sample": true,
+ "year": "2027",
+ "email_subject": "Coaching: let's start",
+ "prospect": {
+  "name": "Funmi Adeyemi",
+  "first_name": "Funmi",
+  "last_name": "Adeyemi",
+  "title": "Founder",
+  "company": "Bright Steps School"
+ },
+ "hero": {
+  "l1": "You built a school parents trust.",
+  "l2": "It still runs through your phone.",
+  "turn": "A school that runs without me.",
+  "sub": "Three months, six sessions, built around the 90-day plan you wrote at Beyond You. By June, the fees, the staff questions and the parents' calls have owners, and you lead them.",
+  "end_state": "A term the school runs without you on every call"
+ },
+ "situation": {
+  "quote": "Every fee question, every staff issue and every parent complaint still comes to me.",
+  "reframe": "That's why the school is trusted, and why it can't grow past you.",
+  "built_head": "Eight years, 240 pupils, 22 staff.",
+  "built": "You started with one classroom and twelve children. Parents bring their friends. Results are strong, and the waiting list is real.",
+  "depends": "But you told me you approve every purchase, chase every late fee yourself, and haven't taken a full week off in three years.",
+  "next_head": "You already named the next move.",
+  "next": "At Beyond You your weakest system came out as Management OS, and your plan picks the fee follow-up as the first thing to hand over.",
+  "three_moves": "This coaching runs that plan with you: hand over the fees, write the processes your team keeps bringing back, and start a weekly review that tells you how the school is doing without walking every corridor.",
+  "stats": [
+   [
+    "240",
+    "pupils this term",
+    true
+   ],
+   [
+    "22",
+    "staff",
+    true
+   ],
+   [
+    "38",
+    "decisions on your map",
+    true
+   ],
+   [
+    "0",
+    "weeks off in three years",
+    false
+   ]
+  ]
+ },
+ "diagnosis": {
+  "weakest": "Management OS",
+  "headline": "Everything runs through one office.",
+  "lede": "You described the school as a house where every door opens into your office. That's the picture below. After three months the doors open into rooms with owners, and you lead the house.",
+  "today": [
+   "Late fees",
+   "Purchases",
+   "Staff issues",
+   "Parent calls",
+   "Timetable",
+   "Admissions",
+   "Repairs"
+  ],
+  "roles": [
+   "Bursar",
+   "Head teacher",
+   "Admin officer",
+   "Admissions",
+   "Facilities",
+   "Class leads",
+   "Parent desk"
+  ],
+  "today_caption": "Seven kinds of work, one person",
+  "after_caption": "Owners for each, with limits and checks",
+  "notes": [
+   [
+    "What today costs",
+    "Every decision waits for you, so small problems wait too. Your best staff stop taking initiative because you always decide."
+   ],
+   [
+    "Your role after",
+    "You set direction, watch the weekly numbers and develop your head teacher. The work has owners."
+   ],
+   [
+    "Why it holds",
+    "Each handover is written down, with a limit and a check. Nobody is trusted blindly, and nothing depends on your memory."
+   ]
+  ]
+ },
+ "plan": {
+  "headline": "Three moves, one a month.",
+  "lede": "These are the moves you wrote on page 10 of your workbook. We run them in order, with a check at every session.",
+  "moves": [
+   {
+    "pill": "Month 1",
+    "title": "Hand over the fee follow-up",
+    "text": "The bursar owns reminders and payment plans up to a limit you set. You see one fees report every Friday.",
+    "metric": "Fees collected by week 4"
+   },
+   {
+    "pill": "Month 2",
+    "title": "Write the five processes that come back to you",
+    "text": "Admissions, purchases, staff leave, parent complaints and repairs, each on the SOP template. Your admin officer runs them.",
+    "metric": "Questions that reach you"
+   },
+   {
+    "pill": "Month 3",
+    "title": "Make the head teacher the first stop",
+    "text": "Staff issues and parent calls go to the head teacher first, with clear points where they come to you.",
+    "metric": "Days you're off-site"
+   },
+   {
+    "pill": "Every week",
+    "title": "The Friday CEO review",
+    "text": "Thirty minutes with one page of numbers: fees, enrolment, staff, parents and cash.",
+    "metric": "Reviews held on time"
+   }
+  ]
+ },
+ "week": {
+  "headline": "Your hours come back to the work only you can do.",
+  "lede": "Today most of your week goes on approvals and chasing. By month three most of it goes on leading the school and growing it.",
+  "today": "Approvals and chasing",
+  "after": "Leading and building",
+  "segments": [
+   {
+    "name": "Approvals",
+    "now": 30,
+    "after": 8
+   },
+   {
+    "name": "Chasing fees",
+    "now": 22,
+    "after": 4
+   },
+   {
+    "name": "Staff and parent issues",
+    "now": 26,
+    "after": 10
+   },
+   {
+    "name": "Leading and growth",
+    "now": 14,
+    "after": 46
+   },
+   {
+    "name": "Time back",
+    "now": 8,
+    "after": 32
+   }
+  ],
+  "note": "These splits are a starting estimate from our call. We'll measure your real week in the first session and adjust."
+ },
+ "rhythm": {
+  "headline": "A normal week, once it runs.",
+  "lede": "You said you want to be able to leave the school for a week in term time. This is what a week looks like when you can.",
+  "who": [
+   "Bursar",
+   "Head teacher",
+   "Admin officer",
+   "Head teacher",
+   "You"
+  ],
+  "team": [
+   "Fees reminders sent",
+   "Staff check-in",
+   "Purchases within limits",
+   "Parent desk report",
+   "Weekly numbers ready"
+  ],
+  "minutes": [
+   [
+    0,
+    ""
+   ],
+   [
+    20,
+    "head teacher"
+   ],
+   [
+    0,
+    ""
+   ],
+   [
+    0,
+    ""
+   ],
+   [
+    30,
+    "CEO review"
+   ]
+  ]
+ },
+ "scoreboard": {
+  "lede": "When the work has owners, you need a way to see it without walking every corridor. This page is how.",
+  "cards": [
+   {
+    "area": "Fees",
+    "metrics": [
+     "Billed this term",
+     "Collected this week",
+     "On payment plans"
+    ],
+    "star": "Overdue more than 30 days"
+   },
+   {
+    "area": "Pupils",
+    "metrics": [
+     "Enrolled",
+     "Enquiries",
+     "Visits booked"
+    ],
+    "star": "Enquiry to enrolment"
+   },
+   {
+    "area": "Staff",
+    "metrics": [
+     "Absences",
+     "Open issues",
+     "Training done"
+    ],
+    "star": "Issues closed without you"
+   },
+   {
+    "area": "Cash",
+    "metrics": [
+     "In",
+     "Out",
+     "Owed to suppliers"
+    ],
+    "star": "Weeks of cash on hand"
+   }
+  ],
+  "meta": "Decisions made without you",
+  "meta_why": "If it rises, the system is working. If it stalls, we look at which handover needs a clearer limit or a better check."
+ },
+ "roadmap": {
+  "lede": "The first handover happens before the second session. Each month ends with one system working and checked.",
+  "phases": [
+   {
+    "name": "Start",
+    "when": "Weeks 1 to 2",
+    "title": "Measure and hand over",
+    "outcomes": [
+     "Your real week measured",
+     "Fee follow-up handed to the bursar",
+     "Friday review set up",
+     "Diagnostic baseline"
+    ]
+   },
+   {
+    "name": "Write",
+    "when": "Weeks 3 to 6",
+    "title": "Processes on paper",
+    "outcomes": [
+     "Five processes written",
+     "Admin officer running them",
+     "Decision Map to 30 rows",
+     "Diagnostic at six weeks"
+    ]
+   },
+   {
+    "name": "Step back",
+    "when": "Weeks 7 to 10",
+    "title": "The head teacher leads",
+    "outcomes": [
+     "Staff and parent issues go to the head teacher",
+     "Clear points to escalate",
+     "Two days off-site a week",
+     "Checks working"
+    ]
+   },
+   {
+    "name": "Hold",
+    "when": "Weeks 11 to 12",
+    "title": "Your next 90 days",
+    "outcomes": [
+     "A week away in term time",
+     "Final diagnostic",
+     "Next plan written",
+     "The review runs without me"
+    ]
+   }
+  ]
+ },
+ "what": {
+  "lede": "You asked for someone to keep you on track. This is how that works, honestly.",
+  "tried": "You've read the books and been to the seminars. You came home with notes, and by Monday the phone was ringing again."
+ },
+ "economics": {
+  "headline": "What staying the bottleneck costs.",
+  "at_stake": "₦62 million in fees a year",
+  "depends": "runs through one person's phone.",
+  "staying_put": "You told me about ₦4 million is overdue right now, and that you turned down a second site because you can't be in two places. Both of those trace back to the same thing.",
+  "alternatives": [
+   {
+    "name": "Hire a general manager",
+    "price": "₦450,000",
+    "per": "a month, your estimate, ongoing",
+    "why": "A good manager with nothing written down still ends up asking you everything."
+   },
+   {
+    "name": "Lagos Business School OMP",
+    "price": "₦8,800,000",
+    "per": "one programme, for larger businesses",
+    "why": "Excellent, and built for owners with ₦200 million or more in turnover."
+   },
+   {
+    "name": "Run the plan alone",
+    "price": "₦0",
+    "per": "your plan and your check-in partners",
+    "why": "It works. It's slower, and nobody holds you to it."
+   },
+   {
+    "name": "Change nothing",
+    "price": "₦4,000,000",
+    "per": "overdue today, and growing",
+    "why": "The second site waits, and so does your week off."
+   }
+  ],
+  "pays_back": "collecting the overdue fees",
+  "unit": "Each pupil pays about ₦258,000 a year, so the coaching costs less than three pupils' fees.",
+  "payback_math": "If the bursar brings in a fifth of what's overdue, that's ₦800,000. Every pupil the second site enrols after that is growth you couldn't take on before.",
+  "fineprint": "Figures come from what Funmi shared on our call. They are estimates for this plan, not a promise of results."
+ },
+ "proof": {
+  "headline": "Your own work, and mine.",
+  "cards": [
+   {
+    "initials": "FA",
+    "result": "2.4 to 3.1",
+    "name": "Your Management OS score",
+    "context": "First evening to last, at Beyond You"
+   },
+   {
+    "initials": "FA",
+    "result": "38",
+    "name": "Decisions on your map",
+    "context": "Written in one evening, ten with an owner"
+   },
+   {
+    "initials": "SS",
+    "result": "0",
+    "name": "My part, one late morning",
+    "context": "The team lead and supervisor handled everything"
+   },
+   {
+    "initials": "SS",
+    "result": "12 years",
+    "name": "Our longest client",
+    "context": "Kept by systems, not by me being on every call"
+   }
+  ],
+  "fine": "These are your own Beyond You results and my own experience at SALCOMMS. What changes in your school depends on the work you put in."
+ },
+ "close": {
+  "line": "Eight years built it.",
+  "turn": "One term will prove it.",
+  "where": "By June the fees have an owner, the processes are written, and you can leave for a week in term time. The school is still yours. It just doesn't need you on every call."
+ }
+}
