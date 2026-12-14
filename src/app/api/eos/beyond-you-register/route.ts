@@ -91,14 +91,14 @@ export async function POST(req: Request) {
           <p>Hi ${firstName},</p>
           <p>Thank you. Your payment of ${amount}${creditLabel ? ` (with your ${creditLabel})` : ""} is confirmed, and your place on <strong>Beyond You</strong> is reserved.${isTeam ? ` You're joining as part of the team of the founder who booked with ${clean(m.founderEmail, 120)}, so the two of you can build the systems together.` : ""}</p>
           <p><strong>${NEXT_COHORT.dates}</strong><br>${NEXT_COHORT.format}. We'll email you the joining link and the timetable before the first day.</p>
-          <p><strong>Before then:</strong> take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a> if you haven't yet. We'll use your score on Day 1, and again on Day 3 to see what changed.</p>
+          <p><strong>Before then:</strong> take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a> if you haven't yet. We'll use your score on the first evening, and again on the last to see what changed.</p>
           <p><strong>Your bonuses:</strong></p>
           <ul>
             <li><strong>The book, digital edition.</strong> ${ebookUrl ? `<a href="${ebookUrl}">Download <em>The Entrepreneur Operating System</em></a> (this link works for 48 hours, so save the file).` : "We'll email you the eBook separately within a day."}</li>
-            <li><strong>Your diagnostic, read by me.</strong> Take the Founder Diagnostic before Day 1, and I'll send you a short written note on your result.</li>
+            <li><strong>Your diagnostic, read by me.</strong> Take the Founder Diagnostic before the first evening, and I'll send you a short written note on your result.</li>
             <li><strong>The Founder Toolkit.</strong> All six worksheets and the SOP template, sent with your joining details.</li>
             <li><strong>Replays for 14 days</strong>, in case an evening gets taken from you.</li>
-            <li><strong>The 30-day check-in</strong>, a live session a month after Day 3.</li>
+            <li><strong>The 30-day check-in</strong>, a live session a month after the last evening.</li>
           </ul>
           <p><strong>My first-evening promise:</strong> join on Thursday 11 March and do the work. If by 9pm you feel Beyond You isn't for you, email me before midnight and I'll refund your full fee.</p>
           <p>Block 7pm to 9pm (Lagos time) on all three evenings in your diary, and tell your team you'll be working on the business, not in it. If you have questions before then, just reply to this email.</p>
