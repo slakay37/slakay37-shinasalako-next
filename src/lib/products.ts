@@ -5,7 +5,7 @@
 export const PRODUCT_FILE_MAP: Record<string, string> = {
   // Fleet book
   "Fleet Book Paperback": "", // physical — no PDF delivery
-  "Fleet Book eBook": "fleet/telematics-fleet-management-ebook/Telematics & Fleet Management -Operating Playbook for fleet Leaders.pdf",
+  "Fleet Book eBook": "site:/dl/fleet/0ffa84e7240709c2/Telematics-and-Fleet-Management.pdf",
 
   // EOS book
   "EOS Book Paperback": "", // physical — no PDF delivery
