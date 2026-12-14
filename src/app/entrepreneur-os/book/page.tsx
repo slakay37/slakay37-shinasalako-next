@@ -27,7 +27,7 @@ const chapters = [
 ];
 
 const bookBenefits = [
-  { timing: "1 — Paperback", title: "The printed book", desc: "Over 230 pages to keep on your desk and write in. Delivered in Lagos in 2 to 3 days." },
+  { timing: "1 — Paperback", title: "The printed book", desc: "Over 230 pages to keep on your desk and write in. Delivery included anywhere in Nigeria." },
   { timing: "2 — eBook", title: "Read it today", desc: "The eBook arrives in your inbox straight after payment. Read it on any device." },
   { timing: "3 — Start where you're weakest", title: "Your own reading order", desc: "Take the Founder Diagnostic and start with the Part that covers your weakest system. Then read the rest in order." },
   { timing: "4 — Go deeper", title: "A CLARITY call with Shina", desc: "45 minutes one-to-one to agree the one thing to fix first. ₦25,000, and the fee counts towards Beyond You." },
@@ -79,7 +79,7 @@ export default function EosBookPage() {
                 </Link>
               </div>
               <p className="text-sm" style={{ color: "var(--muted)" }}>
-                Paperback delivered in Lagos in 2 to 3 days. eBook delivered to your inbox straight away. Officially launching at{" "}
+                Paperback delivered anywhere in Nigeria, Lagos in 2 to 3 days. eBook delivered to your inbox straight away. Officially launching at{" "}
                 <Link href="/entrepreneur-os/reset" style={{ color: "var(--amber)" }}>Reset 3.0</Link> on{" "}
                 <strong style={{ color: "var(--navy)" }}>30 January 2027</strong>.
               </p>

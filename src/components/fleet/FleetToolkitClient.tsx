@@ -1,11 +1,12 @@
 'use client';
 import { useState } from "react";
-import Link from "next/link";
 import PaystackButton from "@/components/ui/PaystackButton";
 import { toolkitCategories, toolkitTiers, toolkitBuyerTypes, toolkitFaqs } from "@/lib/data/toolkit";
 
 export default function FleetToolkitClient() {
-  const [form, setForm] = useState({ name: "", email: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", address: "" });
+  const needsDelivery = !form.phone.trim() || form.address.trim().length < 10;
+  const delivery = { phone: form.phone.trim(), address: form.address.trim() };
   const [successInfo, setSuccessInfo] = useState<{ product: string; email: string } | null>(null);
 
   async function handleSuccess(reference: string, product: string, amount: number) {
@@ -29,7 +30,7 @@ export default function FleetToolkitClient() {
             className="font-serif mb-5"
             style={{ color: "#fff", fontSize: "clamp(1.9rem, 4.5vw, 2.9rem)", lineHeight: 1.1, maxWidth: "780px" }}
           >
-            Nineteen working templates from the playbook. In your operation tomorrow.
+            Eighteen working templates and the case study, from the playbook. In your operation tomorrow.
           </h1>
           <p
             className="font-serif italic mb-7"
@@ -40,7 +41,7 @@ export default function FleetToolkitClient() {
             extended Guinness case study. Editable. Brand-neutral. Ready to use.
           </p>
           <div className="flex flex-wrap gap-6 text-sm" style={{ color: "var(--cream)" }}>
-            <span><strong style={{ color: "#fff" }}>19 templates</strong> · editable formats</span>
+            <span><strong style={{ color: "#fff" }}>18 templates + case study</strong> · editable formats</span>
             <span><strong style={{ color: "#fff" }}>Instant download</strong> · one zip file</span>
             <span><strong style={{ color: "#fff" }}>Single-organisation licence</strong></span>
           </div>
@@ -89,6 +90,27 @@ export default function FleetToolkitClient() {
                 </div>
               </div>
 
+              <div className="rounded-lg p-5 max-w-[680px] mx-auto mb-10" style={{ background: "#fff", border: "1px solid var(--line)" }}>
+                <p className="text-sm font-semibold mb-1" style={{ color: "var(--navy)" }}>Buying the bundle?</p>
+                <p className="text-xs mb-4" style={{ color: "var(--muted)" }}>Add your phone number and delivery address for the printed book. Not needed for the Toolkit alone.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <input
+                    type="tel" placeholder="Phone number"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className="w-full px-4 py-3 rounded-lg text-sm outline-none"
+                    style={{ border: "1px solid var(--line)", background: "#fff", color: "var(--ink)" }}
+                  />
+                  <input
+                    type="text" placeholder="Delivery address, city and state"
+                    value={form.address}
+                    onChange={(e) => setForm({ ...form, address: e.target.value })}
+                    className="w-full px-4 py-3 rounded-lg text-sm outline-none sm:col-span-2"
+                    style={{ border: "1px solid var(--line)", background: "#fff", color: "var(--ink)" }}
+                  />
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[920px] mx-auto">
                 {toolkitTiers.map((tier) => (
                   <div
@@ -122,33 +144,20 @@ export default function FleetToolkitClient() {
                       className="rounded p-4 mb-3 flex justify-between items-center"
                       style={{ background: "var(--cream)", border: "1px solid var(--line)" }}
                     >
-                      <span className="text-xs uppercase tracking-wide font-bold" style={{ color: "var(--muted)" }}>Nigeria</span>
+                      <span className="text-xs uppercase tracking-wide font-bold" style={{ color: "var(--muted)" }}>Price</span>
                       <span className="font-serif text-xl font-bold" style={{ color: "var(--navy)" }}>{tier.priceNaira}</span>
                     </div>
                     <PaystackButton
                       productId={tier.key === "bundle" ? "toolkit-bundle" : "toolkit-only"}
                       email={form.email} name={form.name}
-                      label={`Buy ${tier.key === "bundle" ? "the Bundle" : "the Toolkit"} in naira`}
+                      metadata={tier.key === "bundle" ? delivery : {}}
+                      disabled={tier.key === "bundle" && needsDelivery}
+                      label={tier.key === "bundle" && needsDelivery ? "Add delivery address first" : `Buy ${tier.key === "bundle" ? "the Bundle" : "the Toolkit"}`}
                       onSuccess={(ref) => handleSuccess(ref, tier.title, Number(tier.priceNaira.replace(/[^0-9]/g, "")))}
                       className="w-full py-3 rounded text-sm font-semibold border-0 mb-1"
                       style={{ background: "var(--navy)", color: "#fff" }}
                     />
                     <p className="text-xs text-center mb-4" style={{ color: "var(--muted)" }}>{tier.delivery}</p>
-
-                    <div
-                      className="rounded p-4 mb-3 flex justify-between items-center"
-                      style={{ background: "var(--cream)", border: "1px solid var(--line)" }}
-                    >
-                      <span className="text-xs uppercase tracking-wide font-bold" style={{ color: "var(--muted)" }}>International</span>
-                      <span className="font-serif text-xl font-bold" style={{ color: "var(--navy)" }}>{tier.priceUsd}</span>
-                    </div>
-                    <Link
-                      href="/fleet/contact"
-                      className="w-full text-center py-3 rounded text-sm font-semibold block"
-                      style={{ background: "transparent", color: "var(--navy)", border: "1.5px solid var(--navy)" }}
-                    >
-                      Buy in dollars — contact us
-                    </Link>
                   </div>
                 ))}
               </div>
@@ -162,7 +171,7 @@ export default function FleetToolkitClient() {
         <div style={{ maxWidth: "1080px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>What&rsquo;s in the Toolkit</p>
           <h2 className="font-serif text-2xl sm:text-3xl mb-5" style={{ color: "var(--navy)", maxWidth: "780px" }}>
-            Nineteen templates, grouped by where they live in the operating discipline.
+            Eighteen templates and the case study, grouped by where they live in the operating discipline.
           </h2>
           <p className="font-serif italic text-lg mb-10" style={{ color: "var(--ink-soft)", maxWidth: "780px" }}>
             Every template is editable, brand-neutral, and built from real operating use across cargo-owner and
