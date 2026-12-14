@@ -8,6 +8,9 @@ import { getProduct } from "@/lib/registry";
 import { CLARITY_CREDIT } from "@/lib/data/beyond-you";
 
 export const BEYOND_YOU_PRODUCT_ID = "beyond-you-2027-03";
+/** A manager or business partner joining a founder who has paid: ₦100,000, up to TEAM_MAX per founder. */
+export const BEYOND_YOU_TEAM_PRODUCT_ID = "beyond-you-team-2027-03";
+export const TEAM_MAX = 2;
 export const CLARITY_CREDIT_WINDOW_DAYS = 21;
 /** Payments close an hour before the first session: 6pm Lagos time, Thursday 11 March 2027. */
 export const BEYOND_YOU_SALES_CLOSE = new Date("2027-03-11T18:00:00+01:00");
@@ -80,4 +83,28 @@ export async function beyondYouPrice(
   const creditType = await bestCredit(email);
   const creditNaira = creditType ? CREDIT_AMOUNTS[creditType] : 0;
   return { amountNaira: full - creditNaira, credit: !!creditType, creditType, creditNaira };
+}
+
+/**
+ * For a team place: has this founder email paid for Beyond You, and how many
+ * team places already name it? Reads Paystack (no database). Throws on a Paystack error.
+ */
+export async function founderTeamStatus(founderEmail: string): Promise<{ founderPaid: boolean; teamCount: number }> {
+  const want = founderEmail.trim().toLowerCase();
+  let founderPaid = false;
+  let teamCount = 0;
+  for (let page = 1; page <= 50; page++) {
+    const res = await paystack(`/transaction?status=success&perPage=100&page=${page}&from=2026-12-01T00:00:00.000Z`);
+    if (!res.ok) throw new Error(`Paystack list failed: ${res.status}`);
+    const body = await res.json();
+    const rows: Array<Row & { customer?: { email?: string } }> = body.data || [];
+    for (const r of rows) {
+      const m = meta(r);
+      if (m.productId === BEYOND_YOU_PRODUCT_ID && String(r.customer?.email || "").toLowerCase() === want) founderPaid = true;
+      if (m.productId === BEYOND_YOU_TEAM_PRODUCT_ID && String(m.founderEmail || "").toLowerCase() === want) teamCount++;
+    }
+    const pageCount = body.meta?.pageCount ?? 1;
+    if (page >= pageCount || rows.length === 0) break;
+  }
+  return { founderPaid, teamCount };
 }

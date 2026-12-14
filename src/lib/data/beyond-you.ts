@@ -95,6 +95,10 @@ export const beyondYouFaq = [
     a: "We meet again online on Thursday 15 April, 7pm to 8pm, to review your 90-day plan and fix what's stuck.",
   },
   {
+    q: "Can my manager or business partner join?",
+    a: "Yes. Once your place is booked, up to two people from your business can join you at ₦100,000 each. Building the systems together is how they stick. They book further down this page with your email.",
+  },
+  {
     q: "What if it isn't for me?",
     a: "Join the first evening and do the work. If by 9pm it isn't for you, email me before midnight and I'll refund your full fee.",
   },

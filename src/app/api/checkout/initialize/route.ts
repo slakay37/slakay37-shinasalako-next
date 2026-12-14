@@ -3,7 +3,7 @@ import { getProduct } from "@/lib/registry";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { randomUUID } from "crypto";
 import { countResetSeatsSold, RESET_CAPACITY } from "@/lib/reset-seats";
-import { BEYOND_YOU_PRODUCT_ID, BEYOND_YOU_SALES_CLOSE, beyondYouPrice } from "@/lib/beyond-you-credit";
+import { BEYOND_YOU_PRODUCT_ID, BEYOND_YOU_TEAM_PRODUCT_ID, BEYOND_YOU_SALES_CLOSE, TEAM_MAX, beyondYouPrice, founderTeamStatus } from "@/lib/beyond-you-credit";
 
 /**
  * POST /api/checkout/initialize
@@ -73,6 +73,32 @@ export async function POST(req: Request) {
       amountNaira = price.amountNaira;
       serverMeta.creditType = price.creditType ?? "none";
       serverMeta.clarityCredit = price.creditType === "clarity" ? "yes" : "no";
+    }
+    // Team place: the founder must have paid, and each founder can bring up to TEAM_MAX people.
+    if (product.id === BEYOND_YOU_TEAM_PRODUCT_ID) {
+      if (Date.now() >= BEYOND_YOU_SALES_CLOSE.getTime()) {
+        return NextResponse.json({ error: "Payments for this cohort have closed." }, { status: 409 });
+      }
+      const founderEmail = String((metadata as Record<string, unknown>).founderEmail || "").trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(founderEmail)) {
+        return NextResponse.json({ error: "Please enter the email the founder used to book." }, { status: 400 });
+      }
+      if (founderEmail === String(email).trim().toLowerCase()) {
+        return NextResponse.json({ error: "Use your own email, not the founder's." }, { status: 400 });
+      }
+      try {
+        const { founderPaid, teamCount } = await founderTeamStatus(founderEmail);
+        if (!founderPaid) {
+          return NextResponse.json({ error: "We couldn't find a paid Beyond You place for that founder email. The founder books first." }, { status: 409 });
+        }
+        if (teamCount >= TEAM_MAX) {
+          return NextResponse.json({ error: `That founder already has ${TEAM_MAX} team places, the most we allow.` }, { status: 409 });
+        }
+      } catch (err) {
+        console.error("Team check failed:", err);
+        return NextResponse.json({ error: "Could not check the founder's place. Please try again in a minute." }, { status: 503 });
+      }
+      serverMeta.founderEmail = founderEmail;
     }
 
     // Generate a unique reference
