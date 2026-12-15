@@ -102,6 +102,44 @@ export default function BeyondYouPage() {
         </div>
       </section>
 
+      <section id="watch" className="py-12 md:py-16" style={{ background: "var(--cream)" }}>
+        <div style={{ maxWidth: "960px" }} className="mx-auto px-5 md:px-8">
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3 text-center" style={{ color: "var(--teal)" }}>Watch first</p>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-6 text-center" style={{ color: "var(--navy)" }}>
+            Eight minutes on the five systems, and what we&rsquo;ll build together.
+          </h2>
+          <video
+            className="hidden md:block w-full rounded-xl"
+            style={{ boxShadow: "0 30px 60px -25px rgba(14,30,56,.45)", background: "var(--navy)" }}
+            controls
+            playsInline
+            preload="none"
+            poster="/videos/beyond-you-16x9.jpg"
+          >
+            <source src="/videos/beyond-you-16x9.mp4" type="video/mp4" />
+          </video>
+          <video
+            className="md:hidden block w-full max-w-[360px] mx-auto rounded-xl"
+            style={{ boxShadow: "0 30px 60px -25px rgba(14,30,56,.45)", background: "var(--navy)" }}
+            controls
+            playsInline
+            preload="none"
+            poster="/videos/beyond-you-9x16.jpg"
+          >
+            <source src="/videos/beyond-you-9x16.mp4" type="video/mp4" />
+          </video>
+          <div className="text-center mt-6">
+            <a
+              href="#join"
+              className="inline-block px-7 py-3.5 rounded-full text-sm font-semibold"
+              style={{ background: "var(--amber)", color: "#fff" }}
+            >
+              Reserve your place →
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section className="py-12 md:py-16" style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
         <div style={{ maxWidth: "780px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Why it exists</p>
