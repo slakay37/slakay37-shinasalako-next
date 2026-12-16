@@ -1,5 +1,6 @@
 'use client';
 import { useState } from "react";
+import { trackCheckout, trackPurchase } from "@/lib/track";
 
 // PaystackPop v2 is instantiated as a class: new PaystackPop()
 
@@ -51,7 +52,8 @@ export default function PaystackButton({
         return;
       }
 
-      const { accessCode, reference } = await res.json();
+      const { accessCode, reference, amount } = await res.json();
+      trackCheckout(productId, typeof amount === "number" ? amount : undefined);
 
       // Step 2: Load Paystack SDK and open popup with server-issued access_code
       // Use Paystack popup with access_code via v2 inline SDK
@@ -60,6 +62,7 @@ export default function PaystackButton({
         paystack.resumeTransaction(accessCode, {
           onSuccess: (transaction: { reference: string }) => {
             setLoading(false);
+            trackPurchase(productId, transaction.reference || reference, typeof amount === "number" ? amount : undefined);
             onSuccess(transaction.reference || reference);
           },
           onCancel: () => {

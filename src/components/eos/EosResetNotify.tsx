@@ -1,5 +1,6 @@
 'use client';
 import { useState } from "react";
+import { trackLead } from "@/lib/track";
 
 const inputStyle = { border: "1px solid var(--line)", background: "#fff", color: "var(--ink)" };
 
@@ -16,6 +17,7 @@ export default function EosResetNotify() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+      if (res.ok) trackLead("reset_waitlist", "Lead");
       setStatus(res.ok ? "success" : "error");
     } catch {
       setStatus("error");

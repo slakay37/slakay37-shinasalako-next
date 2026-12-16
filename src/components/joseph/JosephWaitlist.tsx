@@ -1,5 +1,6 @@
 'use client';
 import { useState } from "react";
+import { trackLead } from "@/lib/track";
 
 export default function JosephWaitlist() {
   const [email, setEmail] = useState("");
@@ -14,6 +15,7 @@ export default function JosephWaitlist() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
+      if (res.ok) trackLead("joseph_waitlist", "Lead");
       setStatus(res.ok ? "success" : "error");
     } catch { setStatus("error"); }
   }

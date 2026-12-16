@@ -1,5 +1,6 @@
 'use client';
 import { useState } from "react";
+import { trackLead } from "@/lib/track";
 import Link from "next/link";
 import {
   founderQuestions,
@@ -70,6 +71,7 @@ export default function EosDiagnosticForm() {
         }),
       });
       if (res.ok) {
+        trackLead("founder_diagnostic");
         setScreen("submitted");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
