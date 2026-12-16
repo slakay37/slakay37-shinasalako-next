@@ -1,5 +1,6 @@
 'use client';
 import { useState } from "react";
+import { trackLead } from "@/lib/track";
 
 const questions = [
   { id: 1, layer: "L1 — Data & Visibility", text: "All active vehicles have functioning GPS devices with real-time connectivity." },
@@ -56,6 +57,7 @@ export default function FleetAssessmentForm() {
         body: JSON.stringify({ name, email, answers, score: totalScore, stage: maturityStage }),
       });
       if (res.ok) {
+        trackLead("fleet_assessment");
         setStatus("success");
         setStep("result");
       } else {

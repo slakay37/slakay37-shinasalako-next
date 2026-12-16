@@ -1,5 +1,6 @@
 'use client';
 import { useState } from "react";
+import { trackLead } from "@/lib/track";
 import Link from "next/link";
 
 const inputStyle = { border: "1px solid var(--line)", background: "#fff", color: "var(--ink)" };
@@ -27,6 +28,7 @@ export default function FreeResourceForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+      if (res.ok) trackLead("free_resource", "Lead");
       setStatus(res.ok ? "success" : "error");
     } catch {
       setStatus("error");

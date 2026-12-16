@@ -1,5 +1,6 @@
 'use client';
 import { useState } from "react";
+import { trackLead } from "@/lib/track";
 import Link from "next/link";
 import { coachingQuestions, weakestSystemOptions } from "@/lib/data/coaching-application";
 
@@ -85,6 +86,7 @@ export default function EosCoachingForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      if (res.ok) trackLead("coaching_application", "SubmitApplication");
       setStatus(res.ok ? "success" : "error");
     } catch { setStatus("error"); }
   }

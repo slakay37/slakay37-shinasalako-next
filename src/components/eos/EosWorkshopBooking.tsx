@@ -1,5 +1,6 @@
 'use client';
 import { useState } from "react";
+import { trackCheckout, trackPurchase } from "@/lib/track";
 import { validateFields, FieldErrors } from "@/lib/validation";
 
 // PaystackPop v2 is instantiated as a class: new PaystackPop()
@@ -51,13 +52,15 @@ export default function EosWorkshopBooking() {
         return;
       }
 
-      const { accessCode, reference } = await res.json();
+      const { accessCode, reference, amount } = await res.json();
+      trackCheckout(productId, typeof amount === "number" ? amount : undefined);
 
       function initPaystack() {
         const paystack = new (window as any).PaystackPop();
         paystack.resumeTransaction(accessCode, {
           onSuccess: (transaction: { reference: string }) => {
             const response = transaction;
+            trackPurchase(productId, transaction.reference || reference, typeof amount === "number" ? amount : undefined);
             fetch("/api/eos/workshop", {
               method: "POST",
               headers: { "Content-Type": "application/json" },

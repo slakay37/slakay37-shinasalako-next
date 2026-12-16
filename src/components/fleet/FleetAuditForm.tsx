@@ -1,5 +1,6 @@
 'use client';
 import { useState } from "react";
+import { trackLead } from "@/lib/track";
 import { validateFields, FieldErrors } from "@/lib/validation";
 
 export default function FleetAuditForm() {
@@ -29,6 +30,7 @@ export default function FleetAuditForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+      if (res.ok) trackLead("fleet_audit", "Lead");
       setStatus(res.ok ? "success" : "error");
     } catch { setStatus("error"); }
   }
