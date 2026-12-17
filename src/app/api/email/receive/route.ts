@@ -5,7 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 /**
  * Resend Inbound Email Webhook
- * Receives emails sent to hello@shinasalako.com
+ * Receives emails sent to any @shinasalako.com address
  * and forwards them to slakay37@gmail.com
  */
 export async function POST(req: Request) {
@@ -23,13 +23,11 @@ export async function POST(req: Request) {
     const subject = data?.subject;
     const receivedFor = data?.received_for?.[0] || to;
 
-    // Only forward emails sent to hello@shinasalako.com
-    const targetAddresses = ["hello@shinasalako.com"];
-    const isForUs = targetAddresses.some(
-      (addr) =>
-        to?.toLowerCase().includes(addr) ||
-        receivedFor?.toLowerCase().includes(addr)
-    );
+    // Forward every email sent to any @shinasalako.com address
+    const ourDomain = "@shinasalako.com";
+    const isForUs =
+      to?.toLowerCase().includes(ourDomain) ||
+      receivedFor?.toLowerCase().includes(ourDomain);
 
     if (!isForUs) {
       return NextResponse.json({ received: true });
