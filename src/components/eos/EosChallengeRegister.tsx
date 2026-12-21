@@ -116,7 +116,7 @@ export default function EosChallengeRegister() {
         style={{ background: "var(--amber)", color: "#fff" }}
       />
       <p className="text-xs text-center" style={{ color: "var(--muted)" }}>
-        ₦5,000. One email a day for 14 days. Your ₦5,000 then counts towards a CLARITY call with me, booked by 28 February 2027.
+        ₦5,000. One email a day for 14 days, about 15 minutes each.
       </p>
       <p className="text-xs text-center" style={{ color: "var(--muted)" }}>
         Secure payment by Paystack. See our{" "}

@@ -98,8 +98,7 @@ export default function EosChallengePage() {
             Join the challenge for ₦5,000
           </h2>
           <p className="font-serif italic text-sm md:text-base mb-8" style={{ color: "var(--ink-soft)" }}>
-            Starts Monday 25 January. Join after that and you start the next morning. Your ₦5,000 then counts towards a
-            CLARITY call with me, so the call costs ₦20,000 instead of ₦25,000 when booked by 28 February 2027.
+            Starts Monday 25 January. Join after that and you start the next morning.
           </p>
           <EosChallengeRegister />
         </div>

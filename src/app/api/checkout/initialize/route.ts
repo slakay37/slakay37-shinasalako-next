@@ -3,7 +3,7 @@ import { getProduct } from "@/lib/registry";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { randomUUID } from "crypto";
 import { countResetSeatsSold, RESET_CAPACITY } from "@/lib/reset-seats";
-import { CHALLENGE_PRODUCT_ID, CHALLENGE_SALES_CLOSE, CHALLENGE_CLARITY_CREDIT, hasChallengeCredit } from "@/lib/challenge";
+import { CHALLENGE_PRODUCT_ID, CHALLENGE_SALES_CLOSE } from "@/lib/challenge";
 import { BEYOND_YOU_PRODUCT_ID, BEYOND_YOU_TEAM_PRODUCT_ID, BEYOND_YOU_SALES_CLOSE, TEAM_MAX, beyondYouPrice, founderTeamStatus } from "@/lib/beyond-you-credit";
 
 /**
@@ -105,11 +105,6 @@ export async function POST(req: Request) {
     // Founder Systems Challenge: closed after the last joining day.
     if (product.id === CHALLENGE_PRODUCT_ID && Date.now() >= CHALLENGE_SALES_CLOSE.getTime()) {
       return NextResponse.json({ error: "Joining for this challenge has closed." }, { status: 409 });
-    }
-    // CLARITY call: challenge members' ₦5,000 fee comes off, once.
-    if (product.id === "eos-clarity" && (await hasChallengeCredit(email))) {
-      amountNaira = product.amountNaira - CHALLENGE_CLARITY_CREDIT;
-      serverMeta.challengeCredit = "yes";
     }
 
     // Generate a unique reference

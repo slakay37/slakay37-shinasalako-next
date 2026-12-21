@@ -71,7 +71,6 @@ export async function POST(req: Request) {
             <li>Print or save your <a href="${TRACKER_URL}">challenge tracker</a> and tick each day as you finish it.</li>
             <li>Block 15 minutes every morning for the next two weeks. Same time each day works best.</li>
           </ul>
-          <p><strong>Your bonus:</strong> your &#8358;5,000 counts towards a 45-minute <a href="https://shinasalako.com/entrepreneur-os/clarity">CLARITY call</a> with me. Book it with this same email address by 28 February 2027 and it costs &#8358;20,000 instead of &#8358;25,000. The discount is applied automatically at checkout.</p>
           <p>Please keep this email. Your payment reference is ${ref}.</p>
           <p>See you on Day 1,<br>Shina</p>
         `,

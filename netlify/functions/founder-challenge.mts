@@ -107,7 +107,7 @@ const DAYS: Email[] = [
     subject: "Day 14: your score now, and what to fix first",
     body: `<p>You made it to Day 14. Well done.</p>
 <p><strong>Today's task:</strong> retake the ${link(DIAGNOSTIC, "Founder Diagnostic")} and compare it with your Day 1 score. Then write one page: the system to fix first, what you handed over this fortnight, and what you will do next.</p>
-<p><strong>Your bonus:</strong> your &#8358;5,000 still counts towards a ${link(CLARITY, "CLARITY call")} with me until 28 February. Book with the same email and it costs &#8358;20,000. We will go through your one-page plan together.</p>
+<p>If you would like to go through your plan with me one to one, you can book a ${link(CLARITY, "CLARITY call")}.</p>
 <p><strong>If you want to go further:</strong> ${link(BEYOND, "Beyond You")} is three live evenings, 11 to 13 March, where we build the full systems so the business can grow beyond you. Registration opens on 15 February and you will hear first.</p>
 <p>Reply DONE and tell me one thing that changed in the last 14 days. I read every reply.</p>`,
   },

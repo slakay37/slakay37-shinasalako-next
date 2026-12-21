@@ -113,7 +113,6 @@ export const PRODUCTS: Record<string, Product> = {
   },
 
   // 14-Day Founder Systems Challenge (25 January to 7 February 2027).
-  // The fee counts towards a CLARITY call booked by 28 February 2027 (see lib/challenge.ts).
   "founder-challenge-2027-01": {
     id: "founder-challenge-2027-01",
     name: "14-Day Founder Systems Challenge",

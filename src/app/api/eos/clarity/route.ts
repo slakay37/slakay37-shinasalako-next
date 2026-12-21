@@ -1,7 +1,6 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { getProduct } from "@/lib/registry";
-import { CHALLENGE_CLARITY_CREDIT } from "@/lib/challenge";
 import { addToEmailList, escapeHtml } from "@/lib/email/list";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 
@@ -41,9 +40,7 @@ export async function POST(req: Request) {
     const paid =
       data?.status === "success" &&
       data?.currency === "NGN" &&
-      (Number(data?.amount) === product.amountNaira * 100 ||
-        (data?.metadata?.challengeCredit === "yes" &&
-          Number(data?.amount) === (product.amountNaira - CHALLENGE_CLARITY_CREDIT) * 100)) &&
+      Number(data?.amount) === product.amountNaira * 100 &&
       data?.metadata?.productId === "eos-clarity";
     if (!paid) {
       return NextResponse.json({ error: "Payment not confirmed" }, { status: 402 });
@@ -69,7 +66,7 @@ export async function POST(req: Request) {
         subject: "Your CLARITY call is booked",
         html: `
           <p>Hi ${firstName},</p>
-          <p>Thank you. Your payment of &#8358;${(Number(data.amount) / 100).toLocaleString()} is confirmed and your 45-minute CLARITY call is booked.</p>
+          <p>Thank you. Your payment of &#8358;${product.amountNaira.toLocaleString()} is confirmed and your 45-minute CLARITY call is booked.</p>
           <p><strong>What happens next:</strong> within one working day we will confirm your call time by WhatsApp and email, using the times you gave us.</p>
           <p><strong>Your preferred times:</strong> ${times || "not given"}<br>
              <strong>What you want to work on:</strong> ${focus}</p>
@@ -94,7 +91,7 @@ export async function POST(req: Request) {
              <strong>Preferred times:</strong> ${times}<br>
              <strong>Focus:</strong> ${focus}<br>
              <strong>Notes:</strong> ${note}</p>
-          <p><strong>Amount:</strong> &#8358;${(Number(data.amount) / 100).toLocaleString()}<br>
+          <p><strong>Amount:</strong> &#8358;${product.amountNaira.toLocaleString()}<br>
              <strong>Reference:</strong> ${ref}</p>
         `,
       }),
