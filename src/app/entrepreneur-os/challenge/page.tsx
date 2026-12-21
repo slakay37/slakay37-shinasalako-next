@@ -5,12 +5,12 @@ import EosChallengeRegister from "@/components/eos/EosChallengeRegister";
 export const metadata = buildMetadata({
   title: "14-Day Founder Systems Challenge",
   description:
-    "14 days to find what is holding your business back, and fix the first part of it. One task a day, three live Zoom calls and a members' WhatsApp group, from Monday 25 January 2027. ₦5,000.",
+    "14 days to find what is holding your business back, and fix the first part of it. One task a day, three live Zoom calls and a members' WhatsApp group, from Monday 11 January 2027. ₦5,000.",
   path: "/entrepreneur-os/challenge",
 });
 
 const details = [
-  { label: "Starts", value: "Mon 25 January" },
+  { label: "Starts", value: "Mon 11 January" },
   { label: "Each day", value: "About 15 minutes" },
   { label: "Length", value: "14 days" },
   { label: "Fee", value: "₦5,000" },
@@ -19,7 +19,7 @@ const details = [
 const included = [
   { label: "14 morning emails", desc: "One task a day, about 15 minutes, with a real example from my own business." },
   { label: "The challenge workbook", desc: "A page for every day and your one-page plan at the end." },
-  { label: "Three live calls on Zoom", desc: "Kick-off on Sunday 24 January, a Q&A on Monday 1 February and a wrap-up on Sunday 7 February, all at 7pm Lagos time." },
+  { label: "Three live calls on Zoom", desc: "Kick-off on Sunday 10 January, a Q&A on Monday 18 January and a wrap-up on Sunday 24 January, all at 7pm Lagos time." },
   { label: "A members' WhatsApp group", desc: "Post DONE each day, see others moving, and get a voice note from me on the harder days." },
 ];
 
@@ -46,7 +46,7 @@ export default function EosChallengePage() {
           </h1>
           <p className="font-serif italic text-base md:text-lg mb-10" style={{ color: "var(--cream)" }}>
             A challenge for founders who are still the person everything waits for. One task a day, about 15 minutes,
-            with three live calls and a members&rsquo; group to keep you going. Starts Monday 25 January.
+            with three live calls and a members&rsquo; group to keep you going. Starts Monday 11 January.
           </p>
           <div className="grid grid-cols-2 gap-4">
             {details.map((d) => (
@@ -146,7 +146,7 @@ export default function EosChallengePage() {
             Join the challenge for ₦5,000
           </h2>
           <p className="font-serif italic text-sm md:text-base mb-8" style={{ color: "var(--ink-soft)" }}>
-            Starts Monday 25 January. Join after that and you start the next morning.
+            Starts Monday 11 January. Join after that and you start the next morning.
           </p>
           <EosChallengeRegister />
         </div>

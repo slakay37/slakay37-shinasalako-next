@@ -1,13 +1,13 @@
 /**
  * 14-Day Founder Systems Challenge, worked out from Paystack (no database).
  *
- * - Day 1 is Monday 25 January 2027. Anyone who pays after that starts the next morning.
+ * - Day 1 is Monday 11 January 2027. Anyone who pays after that starts the next morning.
  * - The daily emails are sent by netlify/functions/founder-challenge.mts.
  */
 export const CHALLENGE_PRODUCT_ID = "founder-challenge-2027-01";
-export const CHALLENGE_START = new Date("2027-01-25T06:00:00+01:00");
-/** Payments close at 6pm Lagos time on Saturday 6 February 2027. */
-export const CHALLENGE_SALES_CLOSE = new Date("2027-02-06T18:00:00+01:00");
+export const CHALLENGE_START = new Date("2027-01-11T06:00:00+01:00");
+/** Payments close at 6pm Lagos time on Saturday 23 January 2027. */
+export const CHALLENGE_SALES_CLOSE = new Date("2027-01-23T18:00:00+01:00");
 export const TRACKER_URL = "https://shinasalako.com/downloads/founder-challenge-tracker.pdf";
 export const WORKBOOK_URL = "https://shinasalako.com/downloads/founder-challenge-workbook.pdf";
 /**
@@ -18,9 +18,9 @@ export const WHATSAPP_GROUP_URL = "";
 export const ZOOM_URL = "";
 /** Live calls on Zoom, 7pm Lagos time. */
 export const CHALLENGE_CALLS = [
-  { name: "Kick-off", when: "Sunday 24 January, 7pm to 7:45pm" },
-  { name: "Midpoint Q&A", when: "Monday 1 February, 7pm to 7:30pm" },
-  { name: "Wrap-up", when: "Sunday 7 February, 7pm to 7:45pm" },
+  { name: "Kick-off", when: "Sunday 10 January, 7pm to 7:45pm" },
+  { name: "Midpoint Q&A", when: "Monday 18 January, 7pm to 7:30pm" },
+  { name: "Wrap-up", when: "Sunday 24 January, 7pm to 7:45pm" },
 ];
 
 /** The morning this person's Day 1 email arrives. */
