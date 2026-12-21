@@ -9,6 +9,19 @@ export const CHALLENGE_START = new Date("2027-01-25T06:00:00+01:00");
 /** Payments close at 6pm Lagos time on Saturday 6 February 2027. */
 export const CHALLENGE_SALES_CLOSE = new Date("2027-02-06T18:00:00+01:00");
 export const TRACKER_URL = "https://shinasalako.com/downloads/founder-challenge-tracker.pdf";
+export const WORKBOOK_URL = "https://shinasalako.com/downloads/founder-challenge-workbook.pdf";
+/**
+ * Members-only links. Fill these in before launch (keep in step with netlify/functions/founder-challenge.mts).
+ * While empty, emails say the link is coming by email before the kick-off call.
+ */
+export const WHATSAPP_GROUP_URL = "";
+export const ZOOM_URL = "";
+/** Live calls on Zoom, 7pm Lagos time. */
+export const CHALLENGE_CALLS = [
+  { name: "Kick-off", when: "Sunday 24 January, 7pm to 7:45pm" },
+  { name: "Midpoint Q&A", when: "Monday 1 February, 7pm to 7:30pm" },
+  { name: "Wrap-up", when: "Sunday 7 February, 7pm to 7:45pm" },
+];
 
 /** The morning this person's Day 1 email arrives. */
 export function challengeDayOne(paidAt: Date): Date {

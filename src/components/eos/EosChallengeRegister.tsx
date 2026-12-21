@@ -116,7 +116,7 @@ export default function EosChallengeRegister() {
         style={{ background: "var(--amber)", color: "#fff" }}
       />
       <p className="text-xs text-center" style={{ color: "var(--muted)" }}>
-        ₦5,000. One email a day for 14 days, about 15 minutes each.
+        ₦5,000. 14 daily emails, the workbook, three live Zoom calls and the members&rsquo; WhatsApp group.
       </p>
       <p className="text-xs text-center" style={{ color: "var(--muted)" }}>
         Secure payment by Paystack. See our{" "}

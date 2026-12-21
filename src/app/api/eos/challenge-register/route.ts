@@ -3,7 +3,16 @@ import { NextResponse } from "next/server";
 import { getProduct } from "@/lib/registry";
 import { addToEmailList, escapeHtml } from "@/lib/email/list";
 import { rateLimit, getIP } from "@/lib/rate-limit";
-import { CHALLENGE_PRODUCT_ID, TRACKER_URL, challengeDayOne, formatLagosDay } from "@/lib/challenge";
+import {
+  CHALLENGE_CALLS,
+  CHALLENGE_PRODUCT_ID,
+  TRACKER_URL,
+  WHATSAPP_GROUP_URL,
+  WORKBOOK_URL,
+  ZOOM_URL,
+  challengeDayOne,
+  formatLagosDay,
+} from "@/lib/challenge";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
@@ -68,9 +77,15 @@ export async function POST(req: Request) {
           <p><strong>Your Day 1 email arrives on ${dayOne} at 6am.</strong> Each morning for 14 days you'll get one task, about 15 minutes, and the worksheet that goes with it.</p>
           <p><strong>Before Day 1:</strong></p>
           <ul>
-            <li>Print or save your <a href="${TRACKER_URL}">challenge tracker</a> and tick each day as you finish it.</li>
+            <li>Download your <a href="${WORKBOOK_URL}">challenge workbook</a>. Each day has its own page, and it ends with your one-page plan. The <a href="${TRACKER_URL}">one-page tracker</a> is there too if you like ticking boxes.</li>
+            <li>${WHATSAPP_GROUP_URL ? `Join the <a href="${WHATSAPP_GROUP_URL}">members' WhatsApp group</a>. Post DONE there each day you finish.` : "Look out for the link to the members' WhatsApp group, which I'll email you before the kick-off call. You'll post DONE there each day you finish."}</li>
             <li>Block 15 minutes every morning for the next two weeks. Same time each day works best.</li>
           </ul>
+          <p><strong>Live calls on Zoom</strong> (7pm Lagos time):</p>
+          <ul>
+            ${CHALLENGE_CALLS.map((c) => `<li>${c.name}: ${c.when}</li>`).join("")}
+          </ul>
+          <p>${ZOOM_URL ? `Join all three with this link: <a href="${ZOOM_URL}">${ZOOM_URL}</a>. Bring your workbook.` : "I'll email the Zoom link on the morning of each call. Bring your workbook."}</p>
           <p>Please keep this email. Your payment reference is ${ref}.</p>
           <p>See you on Day 1,<br>Shina</p>
         `,
