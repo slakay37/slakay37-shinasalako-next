@@ -1,11 +1,11 @@
 /**
  * 14-Day Founder Systems Challenge: sends each member the day's email at 6am Lagos time.
  * Members are read from Paystack (metadata.productId "founder-challenge-2027-01"), so no database.
- * Day 1 is Monday 25 January 2027. Anyone who pays after that starts the next morning
+ * Day 1 is Monday 11 January 2027. Anyone who pays after that starts the next morning
  * (keep in step with src/lib/challenge.ts). Standalone on purpose: no imports from the Next.js app.
  */
 const PRODUCT_ID = "founder-challenge-2027-01";
-const START = Date.parse("2027-01-25T06:00:00+01:00");
+const START = Date.parse("2027-01-11T06:00:00+01:00");
 const DAY = 24 * 60 * 60 * 1000;
 const SITE = "https://shinasalako.com";
 const DL = `${SITE}/downloads`;
@@ -126,7 +126,7 @@ const DAYS: Email[] = [
     body: `<p>You made it to Day 14. Well done.</p>
 <p><strong>Today's task:</strong> retake the ${link(DIAGNOSTIC, "Founder Diagnostic")} and compare it with your Day 1 score. Then write one page: the system to fix first, what you handed over this fortnight, and what you will do next.</p>
 <p>If you would like to go through your plan with me one to one, you can book a ${link(CLARITY, "CLARITY call")}.</p>
-<p><strong>If you want to go further:</strong> ${link(BEYOND, "Beyond You")} is three live evenings, 11 to 13 March, where we build the full systems so the business can grow beyond you. Registration opens on 15 February and you will hear first.</p>
+{{RESET}}<p><strong>If you want to go further:</strong> ${link(BEYOND, "Beyond You")} is three live evenings, 11 to 13 March, where we build the full systems so the business can grow beyond you. Registration opens on 15 February and you will hear first.</p>
 <p>{{WRAP}}eply to this email and tell me one thing that changed in the last 14 days. I read every reply.</p>`,
     example: "Over time I handed admin and invoicing, and then a major client account, to supervisors. Now I step in only when something is escalated. It happened one handover at a time, like the one you did this week.",
     ownReply: true,
@@ -153,9 +153,9 @@ function dayOne(paidAt: number): number {
 
 /** Live-call reminders, sent at 6am on the day to every member who has joined by then. */
 const CALLS = [
-  { date: "2027-01-24", name: "Kick-off", time: "7pm to 7:45pm", what: "We will walk through how the 14 days work and get you ready for Day 1 tomorrow." },
-  { date: "2027-02-01", name: "Midpoint Q&A", time: "7pm to 7:30pm", what: "Bring any task you got stuck on. We will work through questions together." },
-  { date: "2027-02-07", name: "Wrap-up", time: "7pm to 7:45pm", what: "Bring your one-page plan. We will go through what to fix first and what comes next." },
+  { date: "2027-01-10", name: "Kick-off", time: "7pm to 7:45pm", what: "We will walk through how the 14 days work and get you ready for Day 1 tomorrow." },
+  { date: "2027-01-18", name: "Midpoint Q&A", time: "7pm to 7:30pm", what: "Bring any task you got stuck on. We will work through questions together." },
+  { date: "2027-01-24", name: "Wrap-up", time: "7pm to 7:45pm", what: "Bring your one-page plan. We will go through what to fix first and what comes next." },
 ];
 const lagosDate = (ms: number) => new Date(ms + 60 * 60 * 1000).toISOString().slice(0, 10);
 
@@ -220,7 +220,7 @@ export default async () => {
       const e = DAYS[day - 1];
       const first = esc(m.name.trim().split(/\s+/)[0] || "there");
       const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;max-width:600px">
-<p>Hi ${first},</p>${e.body.replace("{{WRAP}}", call?.name === "Wrap-up" ? "Bring your one-page plan to the wrap-up call tonight at 7pm. Then r" : "R")}${e.example ? `<p><strong>My example:</strong> ${e.example}</p>` : ""}<p>Your workbook page for today: ${link(WORKBOOK, `Day ${day}`)}.</p>${e.ownReply ? "" : done}<p>Shina</p>
+<p>Hi ${first},</p>${e.body.replace("{{RESET}}", lagosDate(now) < "2027-01-30" ? `<p><strong>If you are in Lagos:</strong> come to ${link(`${SITE}/entrepreneur-os/reset`, "Reset 3.0")} on Saturday 30 January, 9am to 3pm. We put your dream to the test and launch The Entrepreneur Operating System. Tickets are &#8358;50,000.</p>` : "").replace("{{WRAP}}", call?.name === "Wrap-up" ? "Bring your one-page plan to the wrap-up call tonight at 7pm. Then r" : "R")}${e.example ? `<p><strong>My example:</strong> ${e.example}</p>` : ""}<p>Your workbook page for today: ${link(WORKBOOK, `Day ${day}`)}.</p>${e.ownReply ? "" : done}<p>Shina</p>
 <p style="color:#888;font-size:12px">You're getting this because you joined the 14-Day Founder Systems Challenge on shinasalako.com. Day ${day} of 14.</p></div>`;
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",

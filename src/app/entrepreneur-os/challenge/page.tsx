@@ -1,15 +1,16 @@
+import Image from "next/image";
 import { buildMetadata } from "@/lib/metadata";
 import EosChallengeRegister from "@/components/eos/EosChallengeRegister";
 
 export const metadata = buildMetadata({
   title: "14-Day Founder Systems Challenge",
   description:
-    "14 days to find what is holding your business back, and fix the first part of it. One task a day, three live Zoom calls and a members' WhatsApp group, from Monday 25 January 2027. ₦5,000.",
+    "14 days to find what is holding your business back, and fix the first part of it. One task a day, three live Zoom calls and a members' WhatsApp group, from Monday 11 January 2027. ₦5,000.",
   path: "/entrepreneur-os/challenge",
 });
 
 const details = [
-  { label: "Starts", value: "Mon 25 January" },
+  { label: "Starts", value: "Mon 11 January" },
   { label: "Each day", value: "About 15 minutes" },
   { label: "Length", value: "14 days" },
   { label: "Fee", value: "₦5,000" },
@@ -18,7 +19,7 @@ const details = [
 const included = [
   { label: "14 morning emails", desc: "One task a day, about 15 minutes, with a real example from my own business." },
   { label: "The challenge workbook", desc: "A page for every day and your one-page plan at the end." },
-  { label: "Three live calls on Zoom", desc: "Kick-off on Sunday 24 January, a Q&A on Monday 1 February and a wrap-up on Sunday 7 February, all at 7pm Lagos time." },
+  { label: "Three live calls on Zoom", desc: "Kick-off on Sunday 10 January, a Q&A on Monday 18 January and a wrap-up on Sunday 24 January, all at 7pm Lagos time." },
   { label: "A members' WhatsApp group", desc: "Post DONE each day, see others moving, and get a voice note from me on the harder days." },
 ];
 
@@ -35,7 +36,8 @@ export default function EosChallengePage() {
   return (
     <main>
       <section className="py-16 md:py-24" style={{ background: "var(--navy)" }}>
-        <div style={{ maxWidth: "780px" }} className="mx-auto px-5 md:px-8">
+        <div style={{ maxWidth: "1100px" }} className="mx-auto px-5 md:px-8 grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-10 items-center">
+          <div>
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--amber)" }}>
             14-Day Founder Systems Challenge
           </p>
@@ -44,9 +46,9 @@ export default function EosChallengePage() {
           </h1>
           <p className="font-serif italic text-base md:text-lg mb-10" style={{ color: "var(--cream)" }}>
             A challenge for founders who are still the person everything waits for. One task a day, about 15 minutes,
-            with three live calls and a members&rsquo; group to keep you going. Starts Monday 25 January.
+            with three live calls and a members&rsquo; group to keep you going. Starts Monday 11 January.
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             {details.map((d) => (
               <div
                 key={d.label}
@@ -59,6 +61,18 @@ export default function EosChallengePage() {
                 <p className="font-serif text-lg" style={{ color: "var(--cream)" }}>{d.value}</p>
               </div>
             ))}
+          </div>
+          </div>
+          <div className="flex justify-center">
+            <Image
+              src="/images/hero-speaking.jpg"
+              alt="Shina Salako speaking to a room of founders"
+              width={933}
+              height={1400}
+              priority
+              className="rounded-lg w-full max-w-[360px] h-auto"
+              style={{ boxShadow: "0 28px 58px -14px rgba(0,0,0,.5)" }}
+            />
           </div>
         </div>
       </section>
@@ -90,7 +104,22 @@ export default function EosChallengePage() {
               </div>
             ))}
           </div>
-          <div className="rounded-lg p-6 mb-6" style={{ background: "var(--cream)" }}>
+          <Image
+            src="/images/challenge/workbook-preview.jpg"
+            alt="The challenge workbook: the cover and the Day 3 page"
+            width={1400}
+            height={962}
+            className="rounded-lg w-full h-auto mb-10"
+          />
+          <div className="rounded-lg p-6 mb-6 grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-5 items-center" style={{ background: "var(--cream)" }}>
+            <Image
+              src="/images/shina-smiling.jpg"
+              alt="Shina Salako"
+              width={1400}
+              height={933}
+              className="rounded-lg w-full h-auto object-cover"
+            />
+            <div>
             <p className="text-[11px] tracking-widest uppercase font-bold mb-2" style={{ color: "var(--amber)" }}>
               Why I built this
             </p>
@@ -99,6 +128,7 @@ export default function EosChallengePage() {
               without my yes. What changed things was not working harder. It was building the systems, one at a time.
               This challenge gives you the first steps I wish someone had shown me.
             </p>
+            </div>
           </div>
           <p className="text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>
             <strong style={{ color: "var(--navy)" }}>Who it is for:</strong> founders who already have customers and a
@@ -116,7 +146,7 @@ export default function EosChallengePage() {
             Join the challenge for ₦5,000
           </h2>
           <p className="font-serif italic text-sm md:text-base mb-8" style={{ color: "var(--ink-soft)" }}>
-            Starts Monday 25 January. Join after that and you start the next morning.
+            Starts Monday 11 January. Join after that and you start the next morning.
           </p>
           <EosChallengeRegister />
         </div>

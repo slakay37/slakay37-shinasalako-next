@@ -4,8 +4,8 @@ import Link from "next/link";
 import PaystackButton from "@/components/ui/PaystackButton";
 
 const inputStyle = { border: "1px solid var(--line)", background: "#fff", color: "var(--ink)" };
-// Joining closes at 6pm Lagos on Saturday 6 February 2027 (matches CHALLENGE_SALES_CLOSE).
-const CLOSES = Date.parse("2027-02-06T18:00:00+01:00");
+// Joining closes at 6pm Lagos on Saturday 23 January 2027 (matches CHALLENGE_SALES_CLOSE).
+const CLOSES = Date.parse("2027-01-23T18:00:00+01:00");
 
 export default function EosChallengeRegister() {
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
