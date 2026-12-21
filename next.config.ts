@@ -52,6 +52,8 @@ const nextConfig: NextConfig = {
       { source: "/beyond-you/workbook", destination: "/downloads/beyond-you-workbook.pdf", permanent: false },
       // Short link said aloud in the Beyond You sales video.
       { source: "/beyond-you", destination: "/entrepreneur-os/beyond-you", permanent: false },
+      // Short link for the 14-Day Founder Systems Challenge (posts and the CHALLENGE keyword reply).
+      { source: "/challenge", destination: "/entrepreneur-os/challenge", permanent: false },
     ];
   },
   async headers() {

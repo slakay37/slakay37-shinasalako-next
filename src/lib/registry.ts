@@ -112,6 +112,14 @@ export const PRODUCTS: Record<string, Product> = {
     digital: false,
   },
 
+  // 14-Day Founder Systems Challenge (25 January to 7 February 2027).
+  "founder-challenge-2027-01": {
+    id: "founder-challenge-2027-01",
+    name: "14-Day Founder Systems Challenge",
+    amountNaira: 5000,
+    digital: false,
+  },
+
   // Reset 3.0 ticket (30 January 2027)
   "reset-3-ticket": {
     id: "reset-3-ticket",
