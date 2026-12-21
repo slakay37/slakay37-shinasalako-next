@@ -51,7 +51,7 @@ const DAYS: Email[] = [
     body: `<p>Systems only make sense when you know what they are for.</p>
 <p><strong>Today's task:</strong> write three sentences about your business three years from now. What does it do, who does it serve, and what is your role in it?</p>
 <p>If you want more room, use the ${link(`${DL}/founder-growth-plan.pdf`, "Founder Growth Plan")}.</p>`,
-    example: "For SALCOMMS, part of my picture is a company with a sales lead, proper governance, and a founder who no longer configures vehicles himself. For my founder work, it sits inside a bigger picture: 10,000 founders across Africa running their businesses on these five systems.",
+    example: "My three-year picture sits inside a bigger one: 10,000 founders across Africa running their businesses on these five systems. Every three-year step should move me closer to that.",
   },
   {
     subject: "Day 5: your best customer, in one sentence",
