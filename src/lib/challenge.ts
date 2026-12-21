@@ -14,7 +14,7 @@ export const WORKBOOK_URL = "https://shinasalako.com/downloads/founder-challenge
  * Members-only links. Fill these in before launch (keep in step with netlify/functions/founder-challenge.mts).
  * While empty, emails say the link is coming by email before the kick-off call.
  */
-export const WHATSAPP_GROUP_URL = "";
+export const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/HFqXv44UdiV7V52IWL7lnk";
 export const ZOOM_URL = "";
 /** Live calls on Zoom, 7pm Lagos time. */
 export const CHALLENGE_CALLS = [

@@ -18,7 +18,7 @@ type Email = { subject: string; body: string; example?: string; ownReply?: boole
 const link = (href: string, text: string) => `<a href="${href}">${text}</a>`;
 const WORKBOOK = `${DL}/founder-challenge-workbook.pdf`;
 // Members-only links: fill in before launch (keep in step with src/lib/challenge.ts).
-const WHATSAPP_GROUP_URL = "";
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/HFqXv44UdiV7V52IWL7lnk";
 const ZOOM_URL = "";
 const done = WHATSAPP_GROUP_URL
   ? `<p>Post DONE in the ${link(WHATSAPP_GROUP_URL, "members' WhatsApp group")} when you finish, or reply to this email.</p>`
