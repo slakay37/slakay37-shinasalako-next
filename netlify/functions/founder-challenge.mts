@@ -51,6 +51,7 @@ const DAYS: Email[] = [
     body: `<p>Systems only make sense when you know what they are for.</p>
 <p><strong>Today's task:</strong> write three sentences about your business three years from now. What does it do, who does it serve, and what is your role in it?</p>
 <p>If you want more room, use the ${link(`${DL}/founder-growth-plan.pdf`, "Founder Growth Plan")}.</p>`,
+    example: "For SALCOMMS, part of my picture is a company with a sales lead, proper governance, and a founder who no longer configures vehicles himself. For my founder work, it sits inside a bigger picture: 10,000 founders across Africa running their businesses on these five systems.",
   },
   {
     subject: "Day 5: your best customer, in one sentence",
@@ -64,6 +65,7 @@ const DAYS: Email[] = [
     body: `<p>Most founders guess where their customers come from. Today you look.</p>
 <p><strong>Today's task:</strong> list your last ten customers. Next to each, write how they found you: a referral, a post, a walk-in, an old client, an advert.</p>
 <p>Use the ${link(`${DL}/repeat-and-referral-check.pdf`, "Repeat and Referral Check")}. Your top source is where your next customers are most likely to come from.</p>`,
+    example: "When I traced where my fleet business came from, it went back to one person I met through my bank SMS work. He asked if I could do fleet management for 30 trucks. That project never happened, but that one introduction started the whole fleet side of my business.",
   },
   {
     subject: "Day 7: ask two people one question today",
@@ -71,6 +73,7 @@ const DAYS: Email[] = [
 <p>Happy customers are often willing to recommend you. Most are simply never asked.</p>
 <p><strong>Today's task:</strong> contact two happy customers and ask one question: "Do you know one person who could use what we do?"</p>
 <p>That's it. Two messages. Tell me what they said.</p>`,
+    example: "I said yes to that 30-truck question before I knew how to do it, then went and learned. It reminds me that people you have served well often know who else needs you. Most of them are just waiting to be asked.",
   },
   {
     subject: "Day 8: what you really keep from each sale",
@@ -91,6 +94,7 @@ const DAYS: Email[] = [
     body: `<p>You now know your margin and your next 30 days of cash.</p>
 <p><strong>Today's task:</strong> choose one thing to improve this month. A price you have not reviewed in a while, a cost you can cut, or a payment term you can tighten, like asking for a deposit before work starts.</p>
 <p>One fix, written down, with a date to do it.</p>`,
+    example: "My biggest money fix took years to see. I was chasing volume in bulk SMS, a business where the margin kept shrinking. Moving into fleet management changed everything. Yours today can be much smaller: one price, one cost or one payment term.",
   },
   {
     subject: "Day 11: write it down once",
