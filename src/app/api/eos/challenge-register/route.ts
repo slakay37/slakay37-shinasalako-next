@@ -9,7 +9,6 @@ import {
   TRACKER_URL,
   WHATSAPP_GROUP_URL,
   WORKBOOK_URL,
-  ZOOM_URL,
   challengeDayOne,
   formatLagosDay,
 } from "@/lib/challenge";
@@ -85,7 +84,7 @@ export async function POST(req: Request) {
           <ul>
             ${CHALLENGE_CALLS.map((c) => `<li>${c.name}: ${c.when}</li>`).join("")}
           </ul>
-          <p>${ZOOM_URL ? `Join all three with this link: <a href="${ZOOM_URL}">${ZOOM_URL}</a>. Bring your workbook.` : "I'll email the Zoom link on the morning of each call. Bring your workbook."}</p>
+          <p>I'll post the Zoom link in the members' WhatsApp group on the day of each call. Bring your workbook.</p>
           <p>Please keep this email. Your payment reference is ${ref}.</p>
           <p>See you on Day 1,<br>Shina</p>
         `,

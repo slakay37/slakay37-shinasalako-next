@@ -17,9 +17,8 @@ type Email = { subject: string; body: string; example?: string; ownReply?: boole
 
 const link = (href: string, text: string) => `<a href="${href}">${text}</a>`;
 const WORKBOOK = `${DL}/founder-challenge-workbook.pdf`;
-// Members-only links: fill in before launch (keep in step with src/lib/challenge.ts).
+// Members-only link (keep in step with src/lib/challenge.ts). The Zoom link is posted in the group on call days, never emailed.
 const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/HFqXv44UdiV7V52IWL7lnk";
-const ZOOM_URL = "";
 const done = WHATSAPP_GROUP_URL
   ? `<p>Post DONE in the ${link(WHATSAPP_GROUP_URL, "members' WhatsApp group")} when you finish, or reply to this email.</p>`
   : `<p>Post DONE in the members' WhatsApp group when you finish, or reply to this email.</p>`;
@@ -196,7 +195,7 @@ export default async () => {
     if (call) {
       for (const m of all) {
         const first = esc(m.name.trim().split(/\s+/)[0] || "there");
-        const join = ZOOM_URL ? `<p><a href="${ZOOM_URL}">Join on Zoom: ${ZOOM_URL}</a></p>` : "";
+        const join = `<p>I will post the Zoom link in the ${link(WHATSAPP_GROUP_URL, "members' WhatsApp group")} this afternoon. If you have not joined the group yet, join now so you don't miss it.</p>`;
         const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;max-width:600px">
 <p>Hi ${first},</p><p>Our ${call.name.toLowerCase()} call is tonight, ${call.time} Lagos time, on Zoom.</p><p>${call.what}</p>${join}
 <p>Have your ${link(WORKBOOK, "workbook")} with you. See you tonight.</p><p>Shina</p></div>`;

@@ -11,11 +11,10 @@ export const CHALLENGE_SALES_CLOSE = new Date("2027-01-23T18:00:00+01:00");
 export const TRACKER_URL = "https://shinasalako.com/downloads/founder-challenge-tracker.pdf";
 export const WORKBOOK_URL = "https://shinasalako.com/downloads/founder-challenge-workbook.pdf";
 /**
- * Members-only links. Fill these in before launch (keep in step with netlify/functions/founder-challenge.mts).
- * While empty, emails say the link is coming by email before the kick-off call.
+ * Members-only WhatsApp group (keep in step with netlify/functions/founder-challenge.mts).
+ * The Zoom link is posted in the group on the day of each call, never emailed, so it is not shared further.
  */
 export const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/HFqXv44UdiV7V52IWL7lnk";
-export const ZOOM_URL = "";
 /** Live calls on Zoom, 7pm Lagos time. */
 export const CHALLENGE_CALLS = [
   { name: "Kick-off", when: "Sunday 10 January, 7pm to 7:45pm" },
