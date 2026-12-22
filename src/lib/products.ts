@@ -14,6 +14,9 @@ export const PRODUCT_FILE_MAP: Record<string, string> = {
   "EOS Book eBook": "site:/dl/eos/89928256978a1df3/The-Entrepreneur-Operating-System.pdf",
   "EOS Book Bundle": "site:/dl/eos/89928256978a1df3/The-Entrepreneur-Operating-System.pdf", // + paperback shipped
 
+  // Leadership in Practice, Founder Edition
+  "Leadership in Practice eBook": "site:/dl/lip/4bd19f4c104d5d38/Leadership-in-Practice-Founder-Edition.pdf",
+
   // Joseph Protocol
   "The Joseph Protocol": "joseph/joseph-protocol-book/THE JOSEPH PROTOCOL.pdf",
   "The Complete Bundle": "joseph/joseph-protocol-book/THE JOSEPH PROTOCOL.pdf",

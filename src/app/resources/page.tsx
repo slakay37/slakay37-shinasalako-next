@@ -23,6 +23,7 @@ const resources = [
     items: [
       { title: "The Founder Diagnostic", desc: "Fifteen questions, five operating systems. One clear answer about where your business is leaking.", href: "/entrepreneur-os/diagnostic", cta: "Take the diagnostic" },
       { title: "EOS Readiness Worksheet", desc: "A downloadable worksheet to map your five operating systems before the book.", href: "/entrepreneur-os/diagnostic", cta: "Take the diagnostic" },
+      { title: "Leadership in Practice: 10 Free Tools", desc: "Ten one-page tools to delegate, run meetings, give feedback and lead your first team.", href: "/free/lead", cta: "Get the 10 tools" },
     ],
   },
   {

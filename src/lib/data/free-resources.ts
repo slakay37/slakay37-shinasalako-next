@@ -136,6 +136,26 @@ export const freeResources: FreeResource[] = [
     ],
     why: "A good business must be visible, trusted, chosen and remembered. When customers buy once and disappear, every month starts from zero.",
   },
+  {
+    slug: "lead",
+    keyword: "LEAD",
+    name: "Leadership in Practice: Free 10-Tool Sampler",
+    system: "Founder OS",
+    headline: "Lead your team so the business can grow beyond you",
+    subheadline: "Ten one-page leadership tools from Leadership in Practice, one from each chapter, ready to use with your team this week.",
+    button: "Send me the 10 tools",
+    pdf: "/downloads/leadership-in-practice-sampler.pdf",
+    image: "/images/free/lead.jpg",
+    pages: 14,
+    inside: [
+      "Vision on a Page: show your team where the business is going",
+      "Delegate with Clarity and Get Out of the Bottleneck",
+      "The Role Scorecard and a meeting format that ends in agreements",
+      "SBI Feedback and a plan for difficult conversations",
+      "Train Before You Promote and the 5 Whys",
+    ],
+    why: "For years every decision in my business waited for my yes. I also once promoted a young man without training him first, and it went wrong the next day. These tools are what I wish I had used from the start.",
+  },
 ];
 
 export function getFreeResource(slug: string): FreeResource | undefined {

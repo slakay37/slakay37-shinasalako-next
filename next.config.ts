@@ -54,6 +54,8 @@ const nextConfig: NextConfig = {
       { source: "/beyond-you", destination: "/entrepreneur-os/beyond-you", permanent: false },
       // Short link for the 14-Day Founder Systems Challenge (posts and the CHALLENGE keyword reply).
       { source: "/challenge", destination: "/entrepreneur-os/challenge", permanent: false },
+      // Short link printed in the Leadership in Practice sampler.
+      { source: "/leadership", destination: "/entrepreneur-os/leadership-in-practice", permanent: false },
     ];
   },
   async headers() {

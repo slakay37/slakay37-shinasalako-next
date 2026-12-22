@@ -40,6 +40,13 @@ export const PRODUCTS: Record<string, Product> = {
     amountNaira: 25000,
     digital: false,
   },
+  // Leadership in Practice, Founder Edition (100 tools) — eBook only
+  "lip-founder-ebook": {
+    id: "lip-founder-ebook",
+    name: "Leadership in Practice eBook",
+    amountNaira: 10000,
+    digital: true,
+  },
   "eos-book-ebook": {
     id: "eos-book-ebook",
     name: "EOS Book eBook",
