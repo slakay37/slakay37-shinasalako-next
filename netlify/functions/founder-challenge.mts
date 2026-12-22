@@ -140,6 +140,11 @@ function meta(t: { metadata?: unknown }): Record<string, unknown> {
   return m && typeof m === "object" ? m : {};
 }
 
+async function digest(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -189,6 +194,7 @@ export default async () => {
   const from = `Shina Salako <${process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev"}>`;
   const replyTo = process.env.RESEND_REPLY_TO || "hello@shinasalako.com";
   const sent: string[] = [];
+  const queue: Array<{ label: string; email: Record<string, unknown> }> = [];
   try {
     const all = (await members()).filter((m) => m.paidAt <= now);
     const call = CALLS.find((c) => c.date === lagosDate(now));
@@ -199,17 +205,7 @@ export default async () => {
         const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;max-width:600px">
 <p>Hi ${first},</p><p>Our ${call.name.toLowerCase()} call is tonight, ${call.time} Lagos time, on Zoom.</p><p>${call.what}</p>${join}
 <p>Have your ${link(WORKBOOK, "workbook")} with you. See you tonight.</p><p>Shina</p></div>`;
-        const res = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-            "Content-Type": "application/json",
-            "Idempotency-Key": `challenge-${m.email}-${call.date}`,
-          },
-          body: JSON.stringify({ from, to: [m.email], replyTo, subject: `Tonight at 7pm: challenge ${call.name} call`, html }),
-        });
-        if (res.ok) sent.push(`${m.email} ${call.name}`);
-        else console.error("Call reminder failed:", m.email, res.status, await res.text());
+        queue.push({ label: `${m.email} ${call.name}`, email: { from, to: [m.email], reply_to: replyTo, subject: `Tonight at 7pm: challenge ${call.name} call`, html } });
       }
     }
     for (const m of all) {
@@ -221,18 +217,31 @@ export default async () => {
       const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;max-width:600px">
 <p>Hi ${first},</p>${e.body.replace("{{RESET}}", lagosDate(now) < "2027-01-30" ? `<p><strong>If you are in Lagos:</strong> come to ${link(`${SITE}/entrepreneur-os/reset`, "Reset 3.0")} on Saturday 30 January, 9am to 3pm. We put your dream to the test and launch The Entrepreneur Operating System. Tickets are &#8358;50,000.</p>` : "").replace("{{WRAP}}", call?.name === "Wrap-up" ? "Bring your one-page plan to the wrap-up call tonight at 7pm. Then r" : "R")}${e.example ? `<p><strong>My example:</strong> ${e.example}</p>` : ""}<p>Your workbook page for today: ${link(WORKBOOK, `Day ${day}`)}.</p>${e.ownReply ? "" : done}<p>Shina</p>
 <p style="color:#888;font-size:12px">You're getting this because you joined the 14-Day Founder Systems Challenge on shinasalako.com. Day ${day} of 14.</p></div>`;
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-          "Content-Type": "application/json",
-          // One send per member per day, even if the function is retried.
-          "Idempotency-Key": `challenge-${m.email}-day${day}`,
-        },
-        body: JSON.stringify({ from, to: [m.email], replyTo, subject: e.subject, html }),
-      });
-      if (res.ok) sent.push(`${m.email} day ${day}`);
-      else console.error("Challenge send failed:", m.email, day, res.status, await res.text());
+      queue.push({ label: `${m.email} day ${day}`, email: { from, to: [m.email], reply_to: replyTo, subject: e.subject, html } });
+    }
+    // Send in batches of up to 100 (one API request each), so a large cohort finishes well inside
+    // Netlify's 30-second limit and stays under Resend's per-second rate limit.
+    const today = lagosDate(now);
+    for (let i = 0; i < queue.length; i += 100) {
+      const chunk = queue.slice(i, i + 100);
+      const key = `challenge-${today}-${i / 100}-${chunk.length}-${await digest(chunk.map((q) => q.label).join("|"))}`;
+      let res: Response | null = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        res = await fetch("https://api.resend.com/emails/batch", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+            "Content-Type": "application/json",
+            // Same batch, same key: a manual re-run the same day does not send twice.
+            "Idempotency-Key": key,
+          },
+          body: JSON.stringify(chunk.map((q) => q.email)),
+        });
+        if (res.status !== 429 && res.status < 500) break;
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+      }
+      if (res?.ok) sent.push(...chunk.map((q) => q.label));
+      else console.error("Challenge batch failed:", res?.status, await res?.text(), chunk.map((q) => q.label));
     }
   } catch (err) {
     console.error("Founder challenge run failed:", err);
