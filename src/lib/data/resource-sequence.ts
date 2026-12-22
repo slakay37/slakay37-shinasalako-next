@@ -71,6 +71,17 @@ export const resourceFirstStep: Record<string, { subject: string; body: string }
       <p>Lost the PDF? <a href="{{link}}">Here it is again</a>.</p>
     `,
   },
+  lead: {
+    subject: "Pick one tool and use it this week",
+    body: `
+      <p>Hi {{name}},</p>
+      <p>Yesterday you downloaded the Leadership in Practice sampler. Ten tools is a lot to start with, so don't. Pick one.</p>
+      <p>If every decision still waits for you, start with Get Out of the Bottleneck: list the decisions that wait for your yes, pick the three that come up most often, and write a simple rule for each. If you're about to promote someone, start with Train Before You Promote. I once skipped that step, and it went wrong the very next day.</p>
+      <p>Use the tool with your team this week, then reply and tell me what changed.</p>
+      <p>When you're ready for the other 90 tools, the full book is <a href="https://shinasalako.com/entrepreneur-os/leadership-in-practice">₦10,000 here</a>.</p>
+      <p>Lost the PDF? <a href="{{link}}">Here it is again</a>.</p>
+    `,
+  },
 };
 
 /** Emails 2 to 4: shared across all six resources. */

@@ -32,6 +32,7 @@ const bookBenefits = [
   { timing: "3 — Start where you're weakest", title: "Your own reading order", desc: "Take the Founder Diagnostic and start with the Part that covers your weakest system. Then read the rest in order." },
   { timing: "4 — Go deeper", title: "A CLARITY call with Shina", desc: "45 minutes one-to-one to agree the one thing to fix first. ₦25,000, and the fee counts towards Beyond You." },
   { timing: "5 — The launch", title: "Reset 3.0, 30 January 2027", desc: "The official launch of the book. One day to put your dream to the test with Shina and guest speakers." },
+  { timing: "6 — Lead the team", title: "Leadership in Practice", desc: "The companion eBook: 100 one-page tools to delegate, run meetings and hold your team accountable. ₦10,000.", href: "/entrepreneur-os/leadership-in-practice" },
 ];
 
 export default function EosBookPage() {
@@ -214,6 +215,9 @@ export default function EosBookPage() {
                 <p className="text-[10px] tracking-widest uppercase font-bold mb-2" style={{ color: "var(--amber)" }}>{b.timing}</p>
                 <h3 className="font-serif text-lg mb-3" style={{ color: "var(--navy)" }}>{b.title}</h3>
                 <p className="text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>{b.desc}</p>
+                {"href" in b && b.href ? (
+                  <Link href={b.href} className="inline-block mt-3 text-sm font-semibold" style={{ color: "var(--amber)" }}>See the book →</Link>
+                ) : null}
               </div>
             ))}
             <div className="rounded-lg p-6" style={{ background: "var(--navy)" }}>
