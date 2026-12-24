@@ -1,7 +1,8 @@
 'use client';
 import { useState } from "react";
-import { trackLead } from "@/lib/track";
+import { adMeta, metaEvent, newEventId, trackLead } from "@/lib/track";
 import Link from "next/link";
+import { challengeFit, challengeOpen, systemNames } from "@/lib/data/challenge-diagnostic";
 import {
   founderQuestions,
   founderDiagnoses,
@@ -21,6 +22,7 @@ export default function EosDiagnosticForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const [challengeOpenNow] = useState(() => challengeOpen());
 
   function selectOption(i: number) {
     const next = [...answers];
@@ -58,6 +60,7 @@ export default function EosDiagnosticForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
+    const leadEventId = newEventId("diag");
     try {
       const res = await fetch("/api/eos/diagnostic", {
         method: "POST",
@@ -68,10 +71,12 @@ export default function EosDiagnosticForm() {
           weakestOS: weakest,
           strongestOS: sorted[0],
           allScores: scores,
+          leadEventId,
+          ...adMeta(),
         }),
       });
       if (res.ok) {
-        trackLead("founder_diagnostic");
+        trackLead("founder_diagnostic", "Lead", leadEventId);
         setScreen("submitted");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
@@ -317,47 +322,6 @@ export default function EosDiagnosticForm() {
             />
           </div>
 
-          {/* CLARITY CTA */}
-          <div
-            className="rounded-lg p-6 text-center mb-6"
-            style={{ background: "var(--navy)", color: "var(--cream)", borderTop: "4px solid var(--amber)" }}
-          >
-            <span
-              className="inline-block text-[0.7rem] font-bold uppercase px-3 py-1 rounded-full mb-3"
-              style={{ background: "var(--amber)", color: "#fff" }}
-            >
-              Your next step
-            </span>
-            <h3 className="font-serif text-xl mb-3" style={{ color: "var(--cream)" }}>
-              Want help fixing{" "}
-              <span style={{ color: "#e89456" }}>{founderCtaLabels[weakest]}</span>?
-            </h3>
-            <p className="text-sm mb-5 max-w-md mx-auto" style={{ color: "rgba(235,243,251,0.85)" }}>
-              Book a CLARITY call: 45 minutes one-to-one with Shina to agree the one thing to fix first.{" "}
-              <strong style={{ color: "var(--cream)" }}>₦25,000</strong>, and the fee counts towards Beyond You if you
-              join within 14 days.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href={`/entrepreneur-os/clarity?focus=${encodeURIComponent(weakest)}`}
-                className="px-6 py-3 rounded text-sm font-semibold border-0"
-                style={{ background: "var(--amber)", color: "#fff" }}
-              >
-                Book a CLARITY call →
-              </Link>
-              <Link
-                href="/entrepreneur-os/book"
-                className="px-6 py-3 rounded text-sm font-semibold"
-                style={{ background: "transparent", color: "#e89456", border: "1.5px solid #e89456" }}
-              >
-                Get the book
-              </Link>
-            </div>
-            <p className="text-xs mt-4" style={{ color: "rgba(235,243,251,0.6)" }}>
-              Or take the next step below and get the full written diagnosis emailed to you first.
-            </p>
-          </div>
-
           {/* Email capture */}
           <form
             onSubmit={handleSubmit}
@@ -411,6 +375,75 @@ export default function EosDiagnosticForm() {
               No spam. One welcome email immediately, then five short daily emails. Unsubscribe anytime.
             </p>
           </form>
+          {/* 14-DAY CHALLENGE CTA (only while joining is open) */}
+          {challengeOpenNow && (
+            <div
+              className="rounded-lg p-6 text-center mt-6"
+              style={{ background: "#fff", border: "2px solid var(--amber)" }}
+            >
+              <span
+                className="inline-block text-[0.7rem] font-bold uppercase px-3 py-1 rounded-full mb-3"
+                style={{ background: "var(--amber)", color: "#fff" }}
+              >
+                Start fixing it
+              </span>
+              <h3 className="font-serif text-xl mb-3" style={{ color: "var(--navy)" }}>
+                Start fixing your {systemNames[weakest]} in 14 days, 15 minutes a day
+              </h3>
+              <p className="text-sm mb-5 max-w-md mx-auto" style={{ color: "var(--ink-soft)" }}>
+                Join the 14-Day Founder Systems Challenge, from Monday 11 January. In two weeks{" "}
+                {challengeFit[weakest]}. One task each morning, three live Zoom calls and a members&rsquo; WhatsApp group.{" "}
+                <strong style={{ color: "var(--navy)" }}>₦5,000.</strong>
+              </p>
+              <Link
+                href="/entrepreneur-os/challenge"
+                onClick={() => metaEvent("ViewContent", { content_name: "founder-challenge-2027-01", content_category: "diagnostic" })}
+                className="inline-block px-6 py-3 rounded-full text-sm font-semibold border-0"
+                style={{ background: "var(--amber)", color: "#fff" }}
+              >
+                Join the 14-Day Challenge →
+              </Link>
+            </div>
+          )}
+
+          {/* CLARITY CTA */}
+          <div
+            className="rounded-lg p-6 text-center mt-6"
+            style={{ background: "var(--navy)", color: "var(--cream)", borderTop: "4px solid var(--amber)" }}
+          >
+            <span
+              className="inline-block text-[0.7rem] font-bold uppercase px-3 py-1 rounded-full mb-3"
+              style={{ background: "var(--amber)", color: "#fff" }}
+            >
+              Your next step
+            </span>
+            <h3 className="font-serif text-xl mb-3" style={{ color: "var(--cream)" }}>
+              Want help fixing{" "}
+              <span style={{ color: "#e89456" }}>{founderCtaLabels[weakest]}</span>?
+            </h3>
+            <p className="text-sm mb-5 max-w-md mx-auto" style={{ color: "rgba(235,243,251,0.85)" }}>
+              Book a CLARITY call: 45 minutes one-to-one with Shina to agree the one thing to fix first.{" "}
+              <strong style={{ color: "var(--cream)" }}>₦25,000</strong>, and the fee counts towards Beyond You if you
+              join within 14 days.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Link
+                href={`/entrepreneur-os/clarity?focus=${encodeURIComponent(weakest)}`}
+                className="px-6 py-3 rounded text-sm font-semibold border-0"
+                style={{ background: "var(--amber)", color: "#fff" }}
+              >
+                Book a CLARITY call →
+              </Link>
+              <Link
+                href="/entrepreneur-os/book"
+                className="px-6 py-3 rounded text-sm font-semibold"
+                style={{ background: "transparent", color: "#e89456", border: "1.5px solid #e89456" }}
+              >
+                Get the book
+              </Link>
+            </div>
+          </div>
+
 
           <p className="text-center text-sm mt-6" style={{ color: "var(--muted)" }}>
             Already on the list?{" "}
@@ -437,11 +470,27 @@ export default function EosDiagnosticForm() {
           <p className="mb-5" style={{ color: "var(--ink-soft)" }}>
             Your full written diagnosis is on the way. It usually arrives within 60 seconds.
           </p>
-          <p className="text-sm mb-8" style={{ color: "var(--muted)" }}>
-            Want help fixing your weakest system? A 45-minute CLARITY call with Shina is the quickest way to agree
-            what to fix first.
-          </p>
+          {challengeOpenNow ? (
+            <p className="text-sm mb-8" style={{ color: "var(--muted)" }}>
+              Ready to start fixing your {systemNames[weakest]}? The 14-Day Founder Systems Challenge starts Monday
+              11 January: 15 minutes a day for two weeks, ₦5,000.
+            </p>
+          ) : (
+            <p className="text-sm mb-8" style={{ color: "var(--muted)" }}>
+              Want help fixing your weakest system? A 45-minute CLARITY call with Shina is the quickest way to agree
+              what to fix first.
+            </p>
+          )}
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            {challengeOpenNow && (
+              <Link
+                href="/entrepreneur-os/challenge"
+                className="px-7 py-3.5 rounded text-sm font-semibold border-0"
+                style={{ background: "var(--amber)", color: "#fff" }}
+              >
+                Join the 14-Day Challenge →
+              </Link>
+            )}
             <Link
               href="/entrepreneur-os/clarity"
               className="px-7 py-3.5 rounded text-sm font-semibold border-0"

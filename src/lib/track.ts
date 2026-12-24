@@ -40,9 +40,9 @@ export function adMeta(): { trackConsent: string; trackFbclid?: string } {
 }
 
 /** A form that captures a lead (diagnostic, newsletter, waitlist, enquiry). */
-export function trackLead(source: string, metaName: "Lead" | "SubmitApplication" | "Contact" = "Lead") {
+export function trackLead(source: string, metaName: "Lead" | "SubmitApplication" | "Contact" = "Lead", eventId?: string) {
   gaEvent("generate_lead", { lead_source: source });
-  metaEvent(metaName, { content_name: source });
+  metaEvent(metaName, { content_name: source }, false, eventId);
 }
 
 /** Payment popup opened for a product. */
@@ -65,4 +65,9 @@ export function trackPurchase(productId: string, reference: string, amountNaira?
   });
   // Same event id as the server-side Purchase (the Paystack reference), so Meta counts it once.
   metaEvent("Purchase", { content_name: productId, currency: "NGN", value: amountNaira ?? 0 }, false, reference);
+}
+
+/** A unique id for one event, shared by the browser Pixel and the server so Meta counts it once. */
+export function newEventId(prefix: string): string {
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }

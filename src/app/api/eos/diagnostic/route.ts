@@ -4,8 +4,10 @@ import { founderDiagnoses, founderSystemTags } from "@/lib/data/founder-diagnost
 import { founderSequence, sequenceFooter, sequenceOrder } from "@/lib/data/founder-sequence";
 import { addToEmailList, escapeHtml } from "@/lib/email/list";
 import { beyondYouFollowup, followupSendAt } from "@/lib/data/beyond-you-followup";
+import { CHALLENGE_URL, challengeEmailTimes, challengeFit, challengeInvite, challengeLastCall, challengeOpen } from "@/lib/data/challenge-diagnostic";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { validateEmail } from "@/lib/validation";
+import { sendMetaLead } from "@/lib/meta-capi";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
@@ -17,7 +19,7 @@ export async function POST(req: Request) {
   if (!allowed) return NextResponse.json({ error: "Too many requests" }, { status: 429 });
 
   try {
-    const { name, email, weakestOS, strongestOS, allScores } = await req.json();
+    const { name, email, weakestOS, strongestOS, allScores, leadEventId, trackConsent, trackFbclid } = await req.json();
     if (!email || !weakestOS || !validateEmail(String(email))) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
@@ -41,6 +43,7 @@ export async function POST(req: Request) {
         <h3>Your strongest system</h3>
         <p>${safeStrongest}. Keep doing what you're doing here.</p>
         <h3>Your next step</h3>
+        ${challengeOpen() ? `<p><strong>Start fixing it in 14 days.</strong> Join the <a href="${CHALLENGE_URL}">14-Day Founder Systems Challenge</a>, from Monday 11 January: one 15-minute task each morning, three live Zoom calls and a members' WhatsApp group. In those two weeks ${challengeFit[weakestOS] ?? challengeFit["The Loop"]}. It's &#8358;5,000.</p>` : ""}
         <p><strong>Want help choosing what to fix first?</strong> Book a <a href="https://shinasalako.com/entrepreneur-os/clarity">CLARITY call</a>: 45 minutes one-to-one (&#8358;25,000), and the fee counts towards Beyond You if you join within 14 days.</p>
         <p>Or read the full method: <a href="https://shinasalako.com/entrepreneur-os/book">The Entrepreneur Operating System</a>.</p>
         <p>Over the next five days, you'll receive one short email per operating system, starting with your weakest.</p>
@@ -83,6 +86,37 @@ export async function POST(req: Request) {
         })
         .catch((err) => console.error("Beyond You follow-up failed:", err));
     }
+
+    // 4b. While the 14-Day Challenge is open: an invite after the five-day series, and a last call on closing day.
+    const times = challengeEmailTimes();
+    const challengeEmails = [
+      times.invite ? { ...challengeInvite(String(weakestOS)), at: times.invite } : null,
+      times.lastCall ? { ...challengeLastCall(String(weakestOS)), at: times.lastCall } : null,
+    ].filter(Boolean) as { subject: string; body: string; at: Date }[];
+    await Promise.allSettled(
+      challengeEmails.map((e) =>
+        resend.emails
+          .send({
+            from: `Shina Salako <${FROM}>`,
+            to: [email],
+            replyTo: REPLY_TO,
+            subject: e.subject,
+            html: e.body.replace(/\{\{name\}\}/g, safeName),
+            scheduledAt: e.at.toISOString(),
+          })
+          .catch((err) => console.error("Challenge follow-up failed:", err))
+      )
+    );
+
+    // 4c. Report the sign-up to Meta from the server (skipped if they declined cookies).
+    await sendMetaLead(req, {
+      email: String(email),
+      name: String(name || ""),
+      eventId: String(leadEventId || `diag-${Date.now()}`),
+      consent: String(trackConsent || "none"),
+      fbclid: trackFbclid ? String(trackFbclid) : undefined,
+      contentName: "founder_diagnostic",
+    });
 
     // 5. Notify Shina (as before).
     await resend.emails.send({
