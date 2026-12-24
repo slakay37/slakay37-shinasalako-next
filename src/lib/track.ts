@@ -19,8 +19,24 @@ export function gaEvent(name: string, params: Params = {}) {
 }
 
 /** Send a Meta Pixel standard event, or a custom one when custom is true. */
-export function metaEvent(name: string, params: Params = {}, custom = false) {
-  w()?.fbq?.(custom ? "trackCustom" : "track", name, params);
+export function metaEvent(name: string, params: Params = {}, custom = false, eventId?: string) {
+  if (eventId) w()?.fbq?.(custom ? "trackCustom" : "track", name, params, { eventID: eventId });
+  else w()?.fbq?.(custom ? "trackCustom" : "track", name, params);
+}
+
+/**
+ * Sent with every checkout so the server can report the sale to Meta (lib/meta-capi.ts):
+ * the visitor's cookie choice, and the Facebook click id if they arrived from an ad.
+ */
+export function adMeta(): { trackConsent: string; trackFbclid?: string } {
+  if (typeof window === "undefined") return { trackConsent: "none" };
+  let consent = "none";
+  let fbclid: string | undefined;
+  try { consent = localStorage.getItem("ss-cookie-consent") || "none"; } catch { /* storage blocked */ }
+  try {
+    fbclid = new URLSearchParams(location.search).get("fbclid") || sessionStorage.getItem("ss-fbclid") || undefined;
+  } catch { /* storage blocked */ }
+  return consent === "denied" ? { trackConsent: "denied" } : { trackConsent: consent, ...(fbclid ? { trackFbclid: fbclid } : {}) };
 }
 
 /** A form that captures a lead (diagnostic, newsletter, waitlist, enquiry). */
@@ -47,5 +63,6 @@ export function trackPurchase(productId: string, reference: string, amountNaira?
     value: amountNaira,
     item_id: productId,
   });
-  metaEvent("Purchase", { content_name: productId, currency: "NGN", value: amountNaira ?? 0 });
+  // Same event id as the server-side Purchase (the Paystack reference), so Meta counts it once.
+  metaEvent("Purchase", { content_name: productId, currency: "NGN", value: amountNaira ?? 0 }, false, reference);
 }
