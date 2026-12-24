@@ -82,6 +82,14 @@ export default function Analytics() {
     if (consent === "granted") (window as W).fbq?.("track", "PageView");
   }, [pathname, consent]);
 
+  // Keep the Facebook ad click id for this visit, so a payment on a later page can be matched to the ad.
+  useEffect(() => {
+    try {
+      const id = new URLSearchParams(location.search).get("fbclid");
+      if (id) sessionStorage.setItem("ss-fbclid", id);
+    } catch { /* storage blocked */ }
+  }, []);
+
   // Sales video plays and completions, for any <video> on the site.
   useEffect(() => {
     const onPlay = (e: Event) => {

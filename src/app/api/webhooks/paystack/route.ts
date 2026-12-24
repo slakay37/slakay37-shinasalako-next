@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { createHmac } from "crypto";
+import { sendMetaPurchase } from "@/lib/meta-capi";
 import { Resend } from "resend";
 import { generateDownloadUrl } from "@/lib/r2";
 import { signSiteDownload } from "@/lib/site-download";
@@ -58,6 +59,9 @@ export async function POST(req: Request) {
     }
 
     const data = event.data;
+
+    // Report every paid sale to Meta from the server (skipped if the buyer declined cookies).
+    await sendMetaPurchase(data);
 
     // CLARITY bookings, Reset 3.0 tickets and Beyond You places are verified and confirmed by their own routes,
     // so skip the generic "order dispatched" email for them.

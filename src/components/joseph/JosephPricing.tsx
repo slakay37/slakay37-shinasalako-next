@@ -1,6 +1,7 @@
 'use client';
 import { useState } from "react";
 import { pricingTiers } from "@/lib/data/joseph";
+import { adMeta } from "@/lib/track";
 
 // PaystackPop v2 is instantiated as a class: new PaystackPop()
 
@@ -36,7 +37,7 @@ export default function JosephPricing() {
       const res = await fetch("/api/checkout/initialize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId, email, name: email, metadata: { product: tier.title } }),
+        body: JSON.stringify({ productId, email, name: email, metadata: { product: tier.title, ...adMeta() } }),
       });
 
       if (!res.ok) {

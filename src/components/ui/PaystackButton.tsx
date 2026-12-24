@@ -1,6 +1,6 @@
 'use client';
 import { useState } from "react";
-import { trackCheckout, trackPurchase } from "@/lib/track";
+import { adMeta, trackCheckout, trackPurchase } from "@/lib/track";
 
 // PaystackPop v2 is instantiated as a class: new PaystackPop()
 
@@ -42,7 +42,7 @@ export default function PaystackButton({
       const res = await fetch("/api/checkout/initialize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId, email, name, metadata }),
+        body: JSON.stringify({ productId, email, name, metadata: { ...metadata, ...adMeta() } }),
       });
 
       if (!res.ok) {

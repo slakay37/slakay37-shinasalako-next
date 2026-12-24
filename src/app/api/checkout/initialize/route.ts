@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getProduct } from "@/lib/registry";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { randomUUID } from "crypto";
+import { metaCookies } from "@/lib/meta-capi";
 import { countResetSeatsSold, RESET_CAPACITY } from "@/lib/reset-seats";
 import { CHALLENGE_PRODUCT_ID, CHALLENGE_SALES_CLOSE } from "@/lib/challenge";
 import { BEYOND_YOU_PRODUCT_ID, BEYOND_YOU_TEAM_PRODUCT_ID, BEYOND_YOU_SALES_CLOSE, TEAM_MAX, beyondYouPrice, founderTeamStatus } from "@/lib/beyond-you-credit";
@@ -105,6 +106,24 @@ export async function POST(req: Request) {
     // Founder Systems Challenge: closed after the last joining day.
     if (product.id === CHALLENGE_PRODUCT_ID && Date.now() >= CHALLENGE_SALES_CLOSE.getTime()) {
       return NextResponse.json({ error: "Joining for this challenge has closed." }, { status: 409 });
+    }
+
+    // Ad measurement: what the Paystack webhook needs to report this sale to Meta (see lib/meta-capi.ts).
+    // trackConsent comes from the cookie notice; "denied" means the sale is not reported.
+    {
+      const m = metadata as Record<string, unknown>;
+      const consent = String(m.trackConsent || "none");
+      serverMeta.trackConsent = ["granted", "denied"].includes(consent) ? consent : "none";
+      if (serverMeta.trackConsent !== "denied") {
+        const { fbp, fbc } = metaCookies(req);
+        const fbclid = String(m.trackFbclid || "").replace(/[^\w-]/g, "").slice(0, 500);
+        serverMeta.trackIp = getIP(req);
+        serverMeta.trackUa = (req.headers.get("user-agent") || "").slice(0, 400);
+        serverMeta.trackUrl = (req.headers.get("referer") || "").slice(0, 400);
+        if (fbp) serverMeta.trackFbp = fbp;
+        const fbcValue = fbc || (fbclid ? `fb.1.${Date.now()}.${fbclid}` : "");
+        if (fbcValue) serverMeta.trackFbc = fbcValue;
+      }
     }
 
     // Generate a unique reference

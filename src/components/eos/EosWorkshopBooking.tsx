@@ -1,6 +1,6 @@
 'use client';
 import { useState } from "react";
-import { trackCheckout, trackPurchase } from "@/lib/track";
+import { adMeta, trackCheckout, trackPurchase } from "@/lib/track";
 import { validateFields, FieldErrors } from "@/lib/validation";
 
 // PaystackPop v2 is instantiated as a class: new PaystackPop()
@@ -43,7 +43,7 @@ export default function EosWorkshopBooking() {
           productId,
           email: form.email,
           name: form.name,
-          metadata: { phone: form.phone, organisation: form.organisation, instalment: form.instalment },
+          metadata: { phone: form.phone, organisation: form.organisation, instalment: form.instalment, ...adMeta() },
         }),
       });
 
