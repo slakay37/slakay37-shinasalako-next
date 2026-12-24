@@ -23,9 +23,10 @@ export default function EosPrivacyPage() {
               cookies, and the Meta Pixel does not load. <CookieChoiceButton />.
             </p>
             <p>
-              <strong>Payments and ad measurement.</strong> When you pay for something on this site, our server tells Meta
-              that a purchase was made, with the amount and your email address and phone number scrambled (hashed) so they
-              can&rsquo;t be read. This lets us see which Facebook and Instagram ads lead to sales. If you clicked Decline on
+              <strong>Payments and ad measurement.</strong> When you pay for something on this site, or ask for your Founder
+              Diagnostic by email, our server tells Meta that it happened, with any amount and your email address and phone
+              number scrambled (hashed) so they can&rsquo;t be read. This lets us see which Facebook and Instagram ads lead
+              to sign-ups and sales. If you clicked Decline on
               the cookie notice, we don&rsquo;t send this.
             </p>
             <p>To unsubscribe or request data deletion, email hello@shinasalako.com.</p>
