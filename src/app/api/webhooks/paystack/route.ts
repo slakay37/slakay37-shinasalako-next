@@ -99,6 +99,9 @@ export async function POST(req: Request) {
 
     // 4. Send delivery email
     const isPhysical = includesPhysical(product) || !fileKey;
+    // Fleet products are signed by SALCOMMS; founder-brand products by Shina alone.
+    const isFleetProduct = /^Fleet Book|Toolkit/i.test(product);
+    const signOff = isFleetProduct ? "Shina Salako &amp; the SALCOMMS team" : "Shina Salako";
     const digitalFailed = requiresDigitalDelivery(product) && !downloadUrl;
 
     await resend.emails.send({
@@ -149,7 +152,7 @@ export async function POST(req: Request) {
           ` : ""}
 
           <p style="margin-top: 24px;">
-            &mdash; Shina Salako &amp; the SALCOMMS team
+            &mdash; ${signOff}
           </p>
         </div>
       `,
