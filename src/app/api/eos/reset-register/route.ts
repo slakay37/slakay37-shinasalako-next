@@ -78,7 +78,7 @@ export async function POST(req: Request) {
           <p><strong>Your free gifts:</strong></p>
           <ul>
             <li><a href="https://shinasalako.com/downloads/be-a-magnet-reset-2025.pdf">Be a Magnet</a>, the lessons from RESET 2025. Read it before the day.</li>
-            <li><strong>The Founder's Desk Kit</strong>: 41 one-page sheets to plan your business and your week. <a href="https://shinasalako.com/downloads/desk-kit-business-building-b3e8419d.pdf">The Business Building Sheets</a> (21 sheets) and <a href="https://shinasalako.com/downloads/desk-kit-founder-focus-b3e8419d.pdf">The Founder Focus Sheets</a> (20 sheets). Print <em>My Dream on One Page</em> and <em>Put Your Dream to the Test</em> and bring them with you: we'll use them on the day.</li>
+            <li><a href="https://shinasalako.com/downloads/founders-desk-kit-b3e8419d.pdf"><strong>The Founder's Desk Kit</strong></a>: 41 one-page sheets to plan your business and your week, in one download. Print <em>My Dream on One Page</em> and <em>Put Your Dream to the Test</em> and bring them with you: we'll use them on the day.</li>
           </ul>
           <p><strong>Also before the day:</strong> take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a> so you know which part of your business needs attention first.</p>
           <p>Please keep this email. Your payment reference is ${ref}.</p>
