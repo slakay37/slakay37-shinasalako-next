@@ -119,11 +119,11 @@ export default function EosDiagnosticForm() {
             className="inline-block text-[0.7rem] font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-4"
             style={{ background: "var(--amber)", color: "#fff" }}
           >
-            Free — 12 minutes
+            Free · 12 minutes
           </span>
-          <h1 className="font-serif font-bold mb-3" style={{ fontSize: "clamp(2rem, 4.5vw, 3rem)", color: "var(--navy)" }}>
+          <h2 className="font-serif font-bold mb-3" style={{ fontSize: "clamp(2rem, 4.5vw, 3rem)", color: "var(--navy)" }}>
             The Founder Diagnostic
-          </h1>
+          </h2>
           <p className="mb-6" style={{ color: "var(--ink-soft)", fontSize: "1.05rem" }}>
             Fifteen questions, about twelve minutes. Five operating systems. One clear answer about where your business is silently leaking.
           </p>
