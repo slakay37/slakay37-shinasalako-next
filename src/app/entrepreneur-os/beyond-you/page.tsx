@@ -29,6 +29,12 @@ export const metadata = buildMetadata({
 
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 
+const pains = [
+  "Staff wait for your yes before they act, so nothing moves when you are busy or away.",
+  "You would hand more over, but you worry about being cheated or let down.",
+  "Every week goes to keeping things running, and growing the business keeps moving to next month.",
+];
+
 const joinSteps = [
   {
     label: "1. Check it fits",
@@ -54,7 +60,7 @@ export default function BeyondYouPage() {
         <div style={{ maxWidth: "1080px" }} className="mx-auto px-5 md:px-8 grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-8 md:gap-12 items-center">
           <div>
             <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--amber)" }}>
-              Beyond You · 11–13 March 2027 · live online
+              Beyond You · 11–13 March 2027 · live online · joining closes 6pm, 11 March
             </p>
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight mb-4" style={{ color: "#fff" }}>
               From the founder who does everything to a structured CEO.
@@ -63,22 +69,18 @@ export default function BeyondYouPage() {
               Three live evenings working on the five systems of <span className="not-italic">The Entrepreneur Operating System</span>,
               with your own business on the table. You leave with written systems for how it runs.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href="#join"
-                className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold border-0"
-                style={{ background: "var(--amber)", color: "#fff" }}
-              >
-                Reserve your place →
-              </a>
-              <Link
-                href="/entrepreneur-os/clarity"
-                className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold"
-                style={{ background: "transparent", color: "#fff", border: "1.5px solid rgba(235,243,251,0.6)" }}
-              >
-                Start with a CLARITY call
-              </Link>
-            </div>
+            <a
+              href="#join"
+              className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold border-0"
+              style={{ background: "var(--amber)", color: "#fff" }}
+            >
+              Reserve your place →
+            </a>
+            <p className="text-sm mt-4" style={{ color: "rgba(235,243,251,0.85)" }}>
+              Full refund if the first evening isn&rsquo;t for you.{" "}
+              <span style={{ color: "rgba(235,243,251,0.65)" }}>Not sure it fits?</span>{" "}
+              <Link href="/entrepreneur-os/clarity" className="underline" style={{ color: "#fff" }}>Start with a CLARITY call</Link>.
+            </p>
           </div>
           <Image
             src="/images/speaking/executive-retreat.jpg"
@@ -142,10 +144,18 @@ export default function BeyondYouPage() {
 
       <section className="py-12 md:py-16" style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
         <div style={{ maxWidth: "780px" }} className="mx-auto px-5 md:px-8">
-          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Why it exists</p>
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Sound familiar?</p>
           <h2 className="font-serif text-2xl sm:text-3xl mb-4" style={{ color: "var(--navy)" }}>
             You can&rsquo;t take a day off, because every call, payment and complaint still comes to you.
           </h2>
+          <ul className="space-y-3 mb-6">
+            {pains.map((p) => (
+              <li key={p} className="rounded-lg p-4 flex gap-3 text-sm md:text-base" style={{ background: "var(--cream)", color: "var(--ink-soft)" }}>
+                <span className="mt-2 h-2 w-2 flex-none rounded-full" style={{ background: "var(--amber)" }} />
+                {p}
+              </li>
+            ))}
+          </ul>
           <p className="text-sm md:text-base leading-relaxed mb-3" style={{ color: "var(--ink-soft)" }}>
             I know that place. In the early days of SALCOMMS I was the accountant, the marketer and the man driving the
             engineers to every installation. It worked until the bigger clients came, and I found out that a business
@@ -286,7 +296,9 @@ export default function BeyondYouPage() {
       <section id="join" className="py-12 md:py-16" style={{ background: "var(--cream)" }}>
         <div style={{ maxWidth: "640px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>How to join</p>
-          <h2 className="font-serif text-2xl sm:text-3xl mb-5" style={{ color: "var(--navy)" }}>Reserve your place</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-5" style={{ color: "var(--navy)" }}>
+            Build the business that runs beyond you
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
             {joinSteps.map((s) => (
               <div key={s.label} className="bg-white rounded-lg p-4" style={{ border: "1px solid var(--line)" }}>
