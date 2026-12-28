@@ -47,6 +47,10 @@ const faqs = [
     a: "The one system to fix first, and a clear next step for the next 30 days.",
   },
   {
+    q: "What if I can't make the call?",
+    a: "Full refund if you cancel at least 24 hours before your call. You can also move your call once at no cost. Email hello@shinasalako.com.",
+  },
+  {
     q: "Does the fee count towards Beyond You?",
     a: "Yes. If you join Beyond You within 21 days of your call, the ₦25,000 comes off the Beyond You fee. Pay with the same email and it is applied automatically.",
   },
@@ -79,7 +83,7 @@ export default async function EosClarityPage({
               Book your call for ₦25,000
             </a>
             <span className="text-sm" style={{ color: "rgba(235,243,251,0.8)" }}>
-              Your call time is confirmed within one working day.
+              Full refund if you cancel at least 24 hours before your call.
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
