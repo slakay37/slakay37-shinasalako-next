@@ -41,11 +41,12 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  // The workshop page is hidden for now (the code is kept in src/app/entrepreneur-os/workshop).
-  // To bring it back, delete this redirect and add the links back to the nav and footer.
+  // The workshop page is hidden until a date is set (see src/lib/data/workshop.ts).
+  // To launch, delete this redirect and add the links back to the nav and footer.
+  // While hidden, /entrepreneur-os/workshop?preview=1 still shows the page.
   async redirects() {
     return [
-      { source: "/entrepreneur-os/workshop", destination: "/entrepreneur-os/reset", permanent: false },
+      { source: "/entrepreneur-os/workshop", missing: [{ type: "query", key: "preview" }], destination: "/entrepreneur-os/reset", permanent: false },
       // Founder Voices is hidden until there are real founder stories (the page code is kept). To bring it back, delete this redirect and re-add the footer link.
       { source: "/entrepreneur-os/voices", destination: "/entrepreneur-os", permanent: false },
       // Short link for the Beyond You workbook, used in the joining email.
