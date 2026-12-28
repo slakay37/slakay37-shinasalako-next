@@ -37,6 +37,29 @@ const pages = [
   { src: "/images/lip/checkpoint.jpg", alt: "A chapter checkpoint page", label: "A chapter checkpoint" },
 ];
 
+const faqs = [
+  {
+    q: "Who is this book for?",
+    a: "Founders building their first team, and anyone who has just become a manager. The examples come from Nigerian bakeries, boutiques, clinics, salons, agencies and restaurants.",
+  },
+  {
+    q: "What format is it?",
+    a: "A 126-page PDF eBook. It arrives in your inbox straight after payment. Read it on your phone, or print the tool cards for your team.",
+  },
+  {
+    q: "Can I try it before I buy?",
+    a: "Yes. Get 10 of the tools free and use one with your team this week.",
+  },
+  {
+    q: "How does it fit with The Entrepreneur Operating System?",
+    a: "It is the people side of the book. Its chapters build three of the five systems: Founder, Management and Momentum.",
+  },
+  {
+    q: "Can I get a refund?",
+    a: "eBooks can't be refunded once downloaded, which is why the 10 free tools are there to try first. If your download doesn't work, email hello@shinasalako.com within 48 hours and we'll fix it.",
+  },
+];
+
 export default function LeadershipInPracticePage() {
   return (
     <main>
@@ -55,23 +78,23 @@ export default function LeadershipInPracticePage() {
               />
             </div>
             <div>
-              <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Founder Edition · eBook</p>
+              <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Leadership in Practice · Founder Edition · eBook</p>
               <h1 className="font-serif text-3xl sm:text-4xl mb-3" style={{ color: "var(--navy)" }}>
-                Leadership in Practice
+                Lead your team without everything waiting for you.
               </h1>
               <p className="font-serif italic text-base md:text-lg mb-4" style={{ color: "var(--ink-soft)" }}>
-                100 tools to lead and manage your team, explained visually.
+                100 one-page tools to lead and manage your team, explained visually.
               </p>
               <p className="text-sm mb-6 leading-relaxed" style={{ color: "var(--ink-soft)" }}>
                 For founders building their first team. Delegate with clarity, prepare difficult conversations and turn meetings into
                 agreements, one page at a time. By <strong style={{ color: "var(--navy)" }}>Shina Salako</strong>.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 mb-5">
+              <div className="mb-5">
                 <Link href="#buy" className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold border-0" style={{ background: "var(--amber)", color: "#fff" }}>
                   Get the eBook · ₦10,000
                 </Link>
-                <Link href="/free/lead" className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold" style={{ background: "transparent", color: "var(--navy)", border: "1.5px solid var(--navy)" }}>
-                  Try 10 tools free
+                <Link href="/free/lead" className="ml-5 text-sm font-semibold" style={{ color: "var(--navy)" }}>
+                  Try 10 tools free →
                 </Link>
               </div>
               <p className="text-sm" style={{ color: "var(--muted)" }}>
@@ -172,11 +195,30 @@ export default function LeadershipInPracticePage() {
         </div>
       </section>
 
+      {/* Questions */}
+      <section className="py-16 md:py-20" style={{ background: "#fff" }}>
+        <div style={{ maxWidth: "780px" }} className="mx-auto px-5 md:px-8">
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Questions</p>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-6" style={{ color: "var(--navy)" }}>Before you buy</h2>
+          <div className="divide-y" style={{ borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+            {faqs.map((f) => (
+              <details key={f.q} className="py-4">
+                <summary className="cursor-pointer font-semibold text-base list-none flex justify-between gap-4" style={{ color: "var(--navy)" }}>
+                  {f.q}
+                  <span className="shrink-0" style={{ color: "var(--amber)" }}>+</span>
+                </summary>
+                <p className="text-sm leading-relaxed mt-3" style={{ color: "var(--ink-soft)" }}>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Buy */}
       <section className="py-16 md:py-24" style={{ background: "#fff", borderTop: "4px solid var(--amber)" }} id="buy">
         <div style={{ maxWidth: "640px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3 text-center" style={{ color: "var(--amber)" }}>Get your copy</p>
-          <h2 className="font-serif text-2xl sm:text-3xl mb-8 text-center" style={{ color: "var(--navy)" }}>Leadership in Practice, Founder Edition</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-8 text-center" style={{ color: "var(--navy)" }}>Start leading a team that moves without you</h2>
           <LipBuyClient />
           <p className="text-sm text-center mt-8" style={{ color: "var(--ink-soft)" }}>
             Not sure yet? <Link href="/free/lead" style={{ color: "var(--amber)", fontWeight: 600 }}>Get 10 of the tools free</Link> and try one with your team this week.
