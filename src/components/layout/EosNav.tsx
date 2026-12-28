@@ -25,6 +25,7 @@ const FOCUS_PAGES = [
   { path: "/entrepreneur-os/reset", href: "#register", label: "Reserve your seat" },
   { path: "/entrepreneur-os/beyond-you", href: "#join", label: "Reserve your place" },
   { path: "/entrepreneur-os/book", href: "#buy", label: "Get the book" },
+  { path: "/entrepreneur-os/clarity", href: "#book", label: "Book your call" },
   { path: "/entrepreneur-os/workshop", href: "#book", label: "Book your seat" },
 ];
 
