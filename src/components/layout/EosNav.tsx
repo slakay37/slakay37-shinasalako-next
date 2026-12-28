@@ -20,12 +20,18 @@ const globalLinks = [
   { href: "/resources", label: "Resources" },
 ];
 
+const FOCUS_PAGES = [
+  { path: "/entrepreneur-os/challenge", href: "#join", label: "Join for ₦5,000" },
+  { path: "/entrepreneur-os/reset", href: "#register", label: "Reserve your seat" },
+];
+
 export default function EosNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
   // Sales pages that ad traffic lands on get a single call to action, no menu.
-  if (pathname?.startsWith("/entrepreneur-os/challenge")) {
+  const focus = FOCUS_PAGES.find((p) => pathname?.startsWith(p.path));
+  if (focus) {
     return (
       <nav
         className="sticky top-0 z-40"
@@ -37,11 +43,11 @@ export default function EosNav() {
               The Entrepreneur <span style={{ color: "var(--amber)" }}>OS</span>
             </span>
             <a
-              href="#join"
+              href={focus.href}
               className="text-sm px-4 py-2.5 rounded-full border-0 font-semibold whitespace-nowrap"
               style={{ background: "var(--amber)", color: "#fff" }}
             >
-              Join for ₦5,000
+              {focus.label}
             </a>
           </div>
         </div>
