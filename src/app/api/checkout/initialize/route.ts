@@ -4,6 +4,7 @@ import { rateLimit, getIP } from "@/lib/rate-limit";
 import { randomUUID } from "crypto";
 import { metaCookies } from "@/lib/meta-capi";
 import { countResetSeatsSold, RESET_CAPACITY } from "@/lib/reset-seats";
+import { validResetCode, RESET_CODE_PRICE } from "@/lib/reset-codes";
 import { CHALLENGE_PRODUCT_ID, CHALLENGE_SALES_CLOSE } from "@/lib/challenge";
 import { BEYOND_YOU_PRODUCT_ID, BEYOND_YOU_TEAM_PRODUCT_ID, BEYOND_YOU_SALES_CLOSE, TEAM_MAX, beyondYouPrice, founderTeamStatus } from "@/lib/beyond-you-credit";
 
@@ -74,6 +75,7 @@ export async function POST(req: Request) {
       const price = await beyondYouPrice(email);
       amountNaira = price.amountNaira;
       serverMeta.creditType = price.creditType ?? "none";
+      serverMeta.creditNaira = String(price.creditNaira);
       serverMeta.clarityCredit = price.creditType === "clarity" ? "yes" : "no";
     }
     // Team place: the founder must have paid, and each founder can bring up to TEAM_MAX people.
@@ -101,6 +103,21 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Could not check the founder's place. Please try again in a minute." }, { status: 503 });
       }
       serverMeta.founderEmail = founderEmail;
+    }
+
+    // Reset 3.0 discount code: checked here, never trusted from the client.
+    if (product.id === "reset-3-ticket") {
+      const raw = (metadata as Record<string, unknown>).discountCode;
+      if (raw) {
+        const code = validResetCode(raw);
+        if (!code) {
+          return NextResponse.json({ error: "That discount code isn't valid." }, { status: 400 });
+        }
+        amountNaira = RESET_CODE_PRICE;
+        serverMeta.discountCode = code;
+      } else {
+        serverMeta.discountCode = "";
+      }
     }
 
     // Founder Systems Challenge: closed after the last joining day.

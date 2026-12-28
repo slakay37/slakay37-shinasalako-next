@@ -4,6 +4,7 @@ import { getProduct } from "@/lib/registry";
 import { addToEmailList, escapeHtml } from "@/lib/email/list";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { resetVenueText } from "@/lib/data/reset";
+import { RESET_CODES, RESET_CODE_PRICE, normaliseCode } from "@/lib/reset-codes";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 // Resend segment "Reset 3.0 ticket holders" (paid tickets only; the 31 Jan thank-you email goes to it).
@@ -39,10 +40,14 @@ export async function POST(req: Request) {
     const { data } = await verifyRes.json();
 
     const product = getProduct("reset-3-ticket")!;
+    // A code is checked for expiry when the payment starts; here we only need it to be one of ours.
+    const code = normaliseCode(data?.metadata?.discountCode);
+    const usedCode = code && code in RESET_CODES ? code : "";
+    const expectedNaira = usedCode ? RESET_CODE_PRICE : product.amountNaira;
     const paid =
       data?.status === "success" &&
       data?.currency === "NGN" &&
-      Number(data?.amount) === product.amountNaira * 100 &&
+      Number(data?.amount) === expectedNaira * 100 &&
       data?.metadata?.productId === "reset-3-ticket";
     if (!paid) {
       return NextResponse.json({ error: "Payment not confirmed" }, { status: 402 });
@@ -66,7 +71,7 @@ export async function POST(req: Request) {
         subject: "Your Reset 3.0 seat is confirmed",
         html: `
           <p>Hi ${firstName},</p>
-          <p>Thank you. Your payment of &#8358;${product.amountNaira.toLocaleString()} is confirmed and your seat at <strong>Reset 3.0</strong> is reserved.</p>
+          <p>Thank you. Your payment of &#8358;${expectedNaira.toLocaleString()} is confirmed and your seat at <strong>Reset 3.0</strong> is reserved.</p>
           <p><strong>Saturday 30 January 2027, 9am to 3pm.</strong><br>
              Venue: ${resetVenueText() ? escapeHtml(resetVenueText()!) : "we'll email it to you as soon as it's confirmed."}</p>
           <p>The theme is <em>Put Your Dream to the Test</em>. Come with the dream you are working on. You'll leave knowing what to build first, and the day is also the launch of my book, <em>The Entrepreneur Operating System</em>.</p>
@@ -86,7 +91,8 @@ export async function POST(req: Request) {
              <strong>Email:</strong> ${escapeHtml(email)}<br>
              <strong>Phone / WhatsApp:</strong> ${phone}<br>
              <strong>Business:</strong> ${business || "not given"}</p>
-          <p><strong>Amount:</strong> &#8358;${product.amountNaira.toLocaleString()}<br>
+          <p><strong>Amount:</strong> &#8358;${expectedNaira.toLocaleString()}<br>
+             <strong>Discount code:</strong> ${usedCode ? `${usedCode} (${escapeHtml(RESET_CODES[usedCode])})` : "none"}<br>
              <strong>Reference:</strong> ${ref}</p>
         `,
       }),

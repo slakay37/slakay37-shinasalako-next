@@ -52,7 +52,14 @@ export async function POST(req: Request) {
         : m.clarityCredit === "yes"
           ? "clarity"
           : null;
-    const expected = full - (creditType ? CREDIT_AMOUNTS[creditType] : 0);
+    // The credit was worked out at checkout and stored in the metadata; older payments fall back to the fixed amounts.
+    const storedCredit = Number(m.creditNaira);
+    const creditNaira = !creditType
+      ? 0
+      : Number.isFinite(storedCredit) && storedCredit > 0 && storedCredit <= CREDIT_AMOUNTS[creditType]
+        ? storedCredit
+        : CREDIT_AMOUNTS[creditType];
+    const expected = full - creditNaira;
     const paid =
       data?.status === "success" &&
       data?.currency === "NGN" &&
