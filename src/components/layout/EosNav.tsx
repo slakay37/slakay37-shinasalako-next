@@ -24,6 +24,7 @@ const FOCUS_PAGES = [
   { path: "/entrepreneur-os/challenge", href: "#join", label: "Join for ₦5,000" },
   { path: "/entrepreneur-os/reset", href: "#register", label: "Reserve your seat" },
   { path: "/entrepreneur-os/beyond-you", href: "#join", label: "Reserve your place" },
+  { path: "/entrepreneur-os/workshop", href: "#book", label: "Book your seat" },
 ];
 
 export default function EosNav() {
