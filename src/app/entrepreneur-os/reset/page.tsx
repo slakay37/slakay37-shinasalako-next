@@ -92,7 +92,7 @@ export default function EosResetPage() {
             <span className="text-[11px] tracking-widest uppercase font-bold pt-0.5 shrink-0" style={{ color: "var(--amber)" }}>Included</span>
             <span className="text-sm" style={{ color: "var(--cream)" }}>
               Every seat comes with <strong style={{ color: "#fff" }}>the Founder&rsquo;s Desk Kit</strong>: 41 one-page sheets to plan your business and
-              your week, sent with your confirmation email. We&rsquo;ll use two of them on the day.
+              your week, plus <strong style={{ color: "#fff" }}>Where My Week Really Goes</strong>, a time audit spreadsheet that shows how many hours you could hand over. Both come with your confirmation email. We&rsquo;ll use two of the sheets on the day.
             </span>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -237,7 +237,7 @@ export default function EosResetPage() {
             Bring the dream. Leave with the plan to carry it.
           </h2>
           <p className="font-serif italic text-sm md:text-base mb-8" style={{ color: "var(--ink-soft)" }}>
-            80 seats only. Pay once on this page and your seat is confirmed by email straight away. We&rsquo;ll email every registered guest the venue as soon as it&rsquo;s confirmed. Your confirmation email includes Be a Magnet and the Founder&rsquo;s Desk Kit too.
+            80 seats only. Pay once on this page and your seat is confirmed by email straight away. We&rsquo;ll email every registered guest the venue as soon as it&rsquo;s confirmed. Your confirmation email includes Be a Magnet, the Founder&rsquo;s Desk Kit and the time audit spreadsheet too.
           </p>
           <EosResetRegister />
         </div>

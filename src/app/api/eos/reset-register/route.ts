@@ -79,6 +79,7 @@ export async function POST(req: Request) {
           <ul>
             <li><a href="https://shinasalako.com/downloads/be-a-magnet-reset-2025.pdf">Be a Magnet</a>, the lessons from RESET 2025. Read it before the day.</li>
             <li><a href="https://shinasalako.com/downloads/founders-desk-kit-b3e8419d.pdf"><strong>The Founder's Desk Kit</strong></a>: 41 one-page sheets to plan your business and your week, in one download. Print <em>My Dream on One Page</em> and <em>Put Your Dream to the Test</em> and bring them with you: we'll use them on the day.</li>
+            <li><a href="https://shinasalako.com/downloads/founder-time-audit-7c41e2.xlsx"><strong>Where My Week Really Goes</strong></a>: a founder time audit spreadsheet. Log one week, and it shows where your hours go and how many you could hand over. Opens in Excel or Google Sheets.</li>
           </ul>
           <p><strong>Also before the day:</strong> take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a> so you know which part of your business needs attention first.</p>
           <p>Please keep this email. Your payment reference is ${ref}.</p>
