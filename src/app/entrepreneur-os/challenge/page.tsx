@@ -19,7 +19,7 @@ const details = [
 
 const proof = [
   { number: "2009", label: "Started with ₦30,000" },
-  { number: "25", label: "People on my team today" },
+  { number: "Author", label: "The Entrepreneur Operating System" },
   { number: "Maxwell", label: "Certified leadership coach" },
 ];
 
