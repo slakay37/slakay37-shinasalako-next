@@ -1,5 +1,6 @@
 'use client';
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { trackStep } from "@/lib/track";
 import Link from "next/link";
 import PaystackButton from "@/components/ui/PaystackButton";
 
@@ -13,6 +14,28 @@ export default function EosChallengeRegister() {
   const [reference, setReference] = useState("");
   const [dayOne, setDayOne] = useState("");
   const [closed] = useState(() => Date.now() >= CLOSES);
+
+  // Step tracking: where do visitors stop before paying?
+  const PRODUCT = "founder-challenge-2027-01";
+  const rootRef = useRef<HTMLDivElement>(null);
+  const started = useRef(false);
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.('a[href="#join"]');
+      if (a) trackStep("join_click", PRODUCT);
+    };
+    document.addEventListener("click", onClick);
+    let seen = false;
+    const io = new IntersectionObserver((entries) => {
+      if (!seen && entries.some((en) => en.isIntersecting)) {
+        seen = true;
+        trackStep("join_section_view", PRODUCT);
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
+    if (rootRef.current) io.observe(rootRef.current);
+    return () => { document.removeEventListener("click", onClick); io.disconnect(); };
+  }, []);
 
   const ready = form.name.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
 
@@ -84,7 +107,7 @@ export default function EosChallengeRegister() {
   }
 
   return (
-    <div className="space-y-5">
+    <div ref={rootRef} className="space-y-5">
       {[
         { key: "name", label: "First name", type: "text", placeholder: "Your name", required: true },
         { key: "email", label: "Email address", type: "email", placeholder: "your@email.com", required: true },
@@ -97,7 +120,10 @@ export default function EosChallengeRegister() {
             required={f.required}
             placeholder={f.placeholder}
             value={form[f.key as keyof typeof form]}
-            onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
+            onChange={(e) => {
+              if (!started.current) { started.current = true; trackStep("form_start", PRODUCT); }
+              setForm({ ...form, [f.key]: e.target.value });
+            }}
             className="w-full px-4 py-3 rounded-lg text-sm outline-none"
             style={inputStyle}
           />

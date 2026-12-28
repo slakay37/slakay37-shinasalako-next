@@ -1,6 +1,6 @@
 'use client';
 import { useState } from "react";
-import { adMeta, trackCheckout, trackPurchase } from "@/lib/track";
+import { adMeta, trackCheckout, trackPurchase, trackStep } from "@/lib/track";
 
 // PaystackPop v2 is instantiated as a class: new PaystackPop()
 
@@ -47,6 +47,7 @@ export default function PaystackButton({
 
       if (!res.ok) {
         const { error: errMsg } = await res.json();
+        trackStep("checkout_error", productId, { reason: String(errMsg || res.status).slice(0, 80) });
         setError(errMsg || "Failed to initialize payment. Please try again.");
         setLoading(false);
         return;
@@ -67,6 +68,7 @@ export default function PaystackButton({
           },
           onCancel: () => {
             setLoading(false);
+            trackStep("checkout_cancelled", productId);
             onClose?.();
           },
         });
@@ -79,6 +81,7 @@ export default function PaystackButton({
         script.src = "https://js.paystack.co/v2/inline.js";
         script.onload = initPaystack;
         script.onerror = () => {
+          trackStep("checkout_error", productId, { reason: "sdk_load_failed" });
           setError("Failed to load payment SDK. Please check your connection.");
           setLoading(false);
         };
@@ -87,6 +90,7 @@ export default function PaystackButton({
 
     } catch (err) {
       console.error("Payment error:", err);
+      trackStep("checkout_error", productId, { reason: "exception" });
       setError("Something went wrong. Please try again.");
       setLoading(false);
     }
