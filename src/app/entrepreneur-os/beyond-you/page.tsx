@@ -241,7 +241,7 @@ export default function BeyondYouPage() {
             and weeks you can&rsquo;t step away. Results depend on the work you put in, during the three evenings and afterwards.
           </p>
           <p className="text-sm md:text-base leading-relaxed mb-3" style={{ color: "var(--ink-soft)" }}>
-            <strong style={{ color: "var(--navy)" }}>Already paid for a step?</strong> A Reset 3.0 ticket counts {naira(RESET_CREDIT)} towards
+            <strong style={{ color: "var(--navy)" }}>Already paid for a step?</strong> A Reset 3.0 ticket counts what you paid for it (up to {naira(RESET_CREDIT)}) towards
             Beyond You if you join by 13 February. A CLARITY call counts {naira(CLARITY_CREDIT)} if you join within 14 days of it. Pay
             with the same email and the larger credit is applied automatically.
           </p>

@@ -10,6 +10,33 @@ export default function EosResetRegister() {
   const [status, setStatus] = useState<"idle" | "confirming" | "done" | "error">("idle");
   const [reference, setReference] = useState("");
   const [seatsLeft, setSeatsLeft] = useState<number | null>(null);
+  const [codeInput, setCodeInput] = useState("");
+  const [code, setCode] = useState<{ code: string; amountNaira: number } | null>(null);
+  const [codeMsg, setCodeMsg] = useState("");
+
+  async function applyCode() {
+    setCodeMsg("");
+    if (!codeInput.trim()) return;
+    try {
+      const res = await fetch("/api/eos/reset-code", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: codeInput }),
+      });
+      const d = await res.json();
+      if (d.valid) {
+        setCode({ code: d.code, amountNaira: d.amountNaira });
+        setCodeMsg(`Code ${d.code} applied. You pay ₦${Number(d.amountNaira).toLocaleString("en-NG")}.`);
+      } else {
+        setCode(null);
+        setCodeMsg("That code isn't valid. Check the spelling, or leave it empty to pay ₦50,000.");
+      }
+    } catch {
+      setCodeMsg("We couldn't check the code. Please try again.");
+    }
+  }
+
+  const price = code ? code.amountNaira : 50000;
 
   useEffect(() => {
     fetch("/api/eos/reset-seats")
@@ -106,12 +133,41 @@ export default function EosResetRegister() {
         </div>
       ))}
 
+      <div>
+        <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--navy)" }}>Discount code (optional)</label>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            placeholder="If you were given one"
+            value={codeInput}
+            onChange={(e) => { setCodeInput(e.target.value); if (code) { setCode(null); setCodeMsg(""); } }}
+            className="flex-1 min-w-0 px-4 py-3 rounded-lg text-sm outline-none uppercase"
+            style={inputStyle}
+          />
+          <button
+            type="button"
+            onClick={applyCode}
+            className="px-5 py-3 rounded-lg text-sm font-semibold border-0"
+            style={{ background: "var(--navy)", color: "#fff" }}
+          >
+            Apply
+          </button>
+        </div>
+        {codeMsg && (
+          <p className="text-xs mt-2" style={{ color: code ? "var(--teal)" : "var(--ink-soft)" }}>{codeMsg}</p>
+        )}
+      </div>
+
       <PaystackButton
         productId="reset-3-ticket"
         email={form.email.trim()}
         name={form.name.trim()}
-        label="Pay ₦50,000 and reserve my seat →"
-        metadata={{ phone: form.phone.trim().slice(0, 40), business: form.business.trim().slice(0, 200) }}
+        label={`Pay ₦${price.toLocaleString("en-NG")} and reserve my seat →`}
+        metadata={{
+          phone: form.phone.trim().slice(0, 40),
+          business: form.business.trim().slice(0, 200),
+          ...(code ? { discountCode: code.code } : {}),
+        }}
         onSuccess={handlePaid}
         disabled={!ready}
         className="w-full py-3.5 rounded-full text-sm font-semibold border-0"

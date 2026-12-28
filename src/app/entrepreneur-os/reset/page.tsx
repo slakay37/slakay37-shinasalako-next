@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     q: "Does my ticket count towards Beyond You?",
-    a: "Yes. Your ₦50,000 ticket counts in full towards Beyond You if you join by 13 February. Pay with the same email and it is applied automatically.",
+    a: "Yes. What you paid for your ticket counts towards Beyond You if you join by 13 February. Pay with the same email and it is applied automatically.",
   },
   {
     q: "How do I pay?",
