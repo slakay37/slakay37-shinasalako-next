@@ -1,6 +1,7 @@
 'use client';
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark, faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 
@@ -21,6 +22,32 @@ const globalLinks = [
 
 export default function EosNav() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Sales pages that ad traffic lands on get a single call to action, no menu.
+  if (pathname?.startsWith("/entrepreneur-os/challenge")) {
+    return (
+      <nav
+        className="sticky top-0 z-40"
+        style={{ background: "var(--cream)", borderBottom: "1px solid var(--line)" }}
+      >
+        <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
+          <div className="flex items-center justify-between py-3.5 gap-6">
+            <span className="font-serif font-bold text-lg whitespace-nowrap" style={{ color: "var(--navy)" }}>
+              The Entrepreneur <span style={{ color: "var(--amber)" }}>OS</span>
+            </span>
+            <a
+              href="#join"
+              className="text-sm px-4 py-2.5 rounded-full border-0 font-semibold whitespace-nowrap"
+              style={{ background: "var(--amber)", color: "#fff" }}
+            >
+              Join for ₦5,000
+            </a>
+          </div>
+        </div>
+      </nav>
+    );
+  }
 
   return (
     <nav

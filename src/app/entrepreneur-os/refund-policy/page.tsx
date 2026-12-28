@@ -13,6 +13,7 @@ export default function EosRefundPage() {
           <div className="space-y-5 text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>
             {[
               { title: "Beyond You", body: "Join the first evening, do the work, and if you decide it isn\u2019t for you, email hello@shinasalako.com before midnight that night for a full refund. Before the cohort starts: a full refund up to 14 days before, 50% from 7 to 13 days before, and no refund within 7 days (your place can be passed to someone else)." },
+              { title: "14-Day Founder Systems Challenge", body: "Do Days 1 to 3. If it isn\u2019t useful, email hello@shinasalako.com before your Day 4 email arrives for a full refund of your \u20a65,000." },
               { title: "Event seats (Reset 3.0 and workshops)", body: "Full refund if cancelled 14+ days before the event. 50% refund if cancelled 7–13 days before. No refund within 7 days of the event. Your seat may be transferred to another person at any time." },
               { title: "eBook / digital products", body: "Due to the nature of digital delivery, eBooks and PDF downloads are non-refundable once accessed. If you experience a technical issue, contact us within 48 hours." },
               { title: "Physical books", body: "Unopened physical books may be returned within 7 days of delivery for a full refund minus shipping costs." },
