@@ -1,9 +1,10 @@
 import { buildMetadata } from "@/lib/metadata";
 import Link from "next/link";
+import FleetTestimonial from "@/components/fleet/FleetTestimonial";
 
 export const metadata = buildMetadata({
   title: "Training Programmes",
-  description: "Six-week practitioner cohorts for fleet management teams — Cargo-Owner and Transporter programmes.",
+  description: "Six-week practitioner cohorts for fleet management teams: Cargo-Owner and Transporter programmes.",
   path: "/fleet/training",
 });
 
@@ -43,10 +44,10 @@ export default function TrainingPage() {
             Practitioner programmes
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl mb-4" style={{ color: "#fff" }}>
-            Training Programmes
+            Train your fleet team to run on data, not guesswork.
           </h1>
           <p className="font-serif italic text-base md:text-lg mb-6" style={{ color: "var(--cream)", maxWidth: "680px" }}>
-            Six-week cohorts built around the seven-layer Fleet Operating System — for cargo-owners, transporters, and in-house teams.
+            Six-week training programmes built around the seven-layer Fleet Operating System, for cargo-owners, transporters, and in-house teams.
           </p>
           <Link
             href="/fleet/training/scoping-call"
@@ -81,6 +82,7 @@ export default function TrainingPage() {
           </div>
         </div>
       </section>
+      <FleetTestimonial />
     </main>
   );
 }

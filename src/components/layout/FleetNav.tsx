@@ -1,6 +1,7 @@
 'use client';
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark, faChevronDown } from "@fortawesome/free-solid-svg-icons";
 
@@ -147,9 +148,36 @@ function DropdownItem({ group }: { group: typeof navGroups[0] }) {
   );
 }
 
+// Sales pages get a single call to action and no menu.
+const FOCUS_PAGES = [
+  { path: "/fleet/book", href: "#buy", label: "Get the book" },
+  { path: "/fleet/toolkit", href: "#buy", label: "Get the toolkit" },
+];
+
 export default function FleetNav() {
   const [open, setOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const pathname = usePathname();
+
+  const focus = FOCUS_PAGES.find((p) => pathname === p.path);
+  if (focus) {
+    return (
+      <nav className="sticky top-0 z-40" style={{ background: "rgba(255,255,255,0.96)", borderBottom: "1px solid var(--line)" }}>
+        <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8 flex items-center justify-between py-3.5 gap-6">
+          <span className="font-serif font-bold text-lg whitespace-nowrap" style={{ color: "var(--navy)" }}>
+            Fleet <span style={{ color: "var(--amber)" }}>&amp;</span> Telematics
+          </span>
+          <a
+            href={focus.href}
+            className="text-sm px-4 py-2.5 rounded-full border-0 font-semibold whitespace-nowrap"
+            style={{ background: "var(--amber)", color: "#fff" }}
+          >
+            {focus.label}
+          </a>
+        </div>
+      </nav>
+    );
+  }
 
   return (
     <nav className="sticky top-0 z-40">

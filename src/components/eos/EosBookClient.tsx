@@ -102,7 +102,7 @@ export default function EosBookClient() {
           />
         </div>
         <div className="bg-white rounded-lg p-7" style={{ border: "2px solid var(--amber)" }}>
-          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--amber)" }}>eBook — PDF</p>
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--amber)" }}>eBook · PDF</p>
           <p className="font-serif text-3xl font-bold mb-1" style={{ color: "var(--navy)" }}>₦12,500</p>
           <p className="text-xs mb-5" style={{ color: "var(--muted)" }}>Instant delivery · Read on any device</p>
           <PaystackButton

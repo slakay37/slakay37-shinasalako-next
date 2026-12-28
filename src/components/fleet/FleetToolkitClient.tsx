@@ -1,6 +1,7 @@
 'use client';
 import { useState } from "react";
 import PaystackButton from "@/components/ui/PaystackButton";
+import FleetTestimonial from "@/components/fleet/FleetTestimonial";
 import { toolkitCategories, toolkitTiers, toolkitBuyerTypes, toolkitFaqs } from "@/lib/data/toolkit";
 
 export default function FleetToolkitClient() {
@@ -36,7 +37,7 @@ export default function FleetToolkitClient() {
             className="font-serif italic mb-7"
             style={{ color: "var(--cream)", fontSize: "1.2rem", lineHeight: 1.5, maxWidth: "680px" }}
           >
-            The working templates behind the book — KPI dictionary, transporter scorecard, control-tower
+            The working templates behind the book: KPI dictionary, transporter scorecard, control-tower
             routine, ROI calculator, sample SOPs, the maturity workbook, the six-month practice plan, the
             extended Guinness case study. Editable. Brand-neutral. Ready to use.
           </p>
@@ -176,7 +177,7 @@ export default function FleetToolkitClient() {
           <p className="font-serif italic text-lg mb-10" style={{ color: "var(--ink-soft)", maxWidth: "780px" }}>
             Every template is editable, brand-neutral, and built from real operating use across cargo-owner and
             transporter engagements. You drop in your own logo, your own KPI definitions, your own transporter
-            mix — and the templates work in your operation tomorrow.
+            mix, and the templates work in your operation tomorrow.
           </p>
 
           {toolkitCategories.map((cat) => (
@@ -237,19 +238,21 @@ export default function FleetToolkitClient() {
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--cream)" }}>Licence terms</p>
           <h2 className="font-serif text-2xl mb-5" style={{ color: "#fff" }}>One organisation, unlimited internal users.</h2>
           <p className="text-sm leading-relaxed mb-3" style={{ color: "rgba(235,243,251,0.92)" }}>
-            The Toolkit is licensed for use inside a single buying organisation — head office, all branches,
+            The Toolkit is licensed for use inside a single buying organisation: head office, all branches,
             all internal users, no per-seat limit. You may rebrand the templates with your own logo and adapt
             them to your operation. You may not redistribute, resell, or use them inside a paid consulting
-            engagement for a third party without a separate commercial licence — write to{" "}
+            engagement for a third party without a separate commercial licence. Write to{" "}
             <a href="mailto:enquiries@salcomms.com" style={{ color: "#fff" }}>enquiries@salcomms.com</a> for
             consultant licensing.
           </p>
           <p className="text-sm leading-relaxed" style={{ color: "rgba(235,243,251,0.92)" }}>
-            Free updates for twelve months. After twelve months, an annual renewal is available — or you
+            Free updates for twelve months. After twelve months, an annual renewal is available, or you
             keep the version you have, indefinitely.
           </p>
         </div>
       </section>
+
+      <FleetTestimonial background="#fff" />
 
       {/* FAQ Accordion */}
       <section className="py-16 md:py-24" style={{ background: "var(--cream)" }}>
