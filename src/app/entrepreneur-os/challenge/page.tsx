@@ -44,10 +44,17 @@ export default function EosChallengePage() {
           <h1 className="font-serif text-3xl sm:text-5xl mb-4" style={{ color: "#fff" }}>
             14 days to find what is holding your business back, and fix the first part of it.
           </h1>
-          <p className="font-serif italic text-base md:text-lg mb-10" style={{ color: "var(--cream)" }}>
+          <p className="font-serif italic text-base md:text-lg mb-7" style={{ color: "var(--cream)" }}>
             A challenge for founders who are still the person everything waits for. One task a day, about 15 minutes,
             with three live calls and a members&rsquo; group to keep you going. Starts Monday 11 January.
           </p>
+          <a
+            href="#join"
+            className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold border-0 mb-10"
+            style={{ background: "var(--amber)", color: "#fff" }}
+          >
+            Join for ₦5,000 →
+          </a>
           <div className="grid grid-cols-2 gap-4">
             {details.map((d) => (
               <div
@@ -134,6 +141,15 @@ export default function EosChallengePage() {
             <strong style={{ color: "var(--navy)" }}>Who it is for:</strong> founders who already have customers and a
             small team. If you have not started yet, the Founder Diagnostic is a better first step.
           </p>
+          <div className="text-center mt-10">
+            <a
+              href="#join"
+              className="inline-block px-7 py-3.5 rounded-full text-sm font-semibold"
+              style={{ background: "var(--amber)", color: "#fff" }}
+            >
+              Join for ₦5,000 →
+            </a>
+          </div>
         </div>
       </section>
 
