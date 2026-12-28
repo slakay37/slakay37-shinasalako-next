@@ -5,6 +5,9 @@ import PaystackButton from "@/components/ui/PaystackButton";
 
 const inputStyle = { border: "1px solid var(--line)", background: "#fff", color: "var(--ink)" };
 
+/** Hide "x of 80 seats left" until this many seats are sold. */
+const SHOW_COUNTER_AFTER_SOLD = 10;
+
 export default function EosResetRegister() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", business: "" });
   const [status, setStatus] = useState<"idle" | "confirming" | "done" | "error">("idle");
@@ -86,7 +89,7 @@ export default function EosResetRegister() {
 
   return (
     <div className="space-y-5">
-      {seatsLeft !== null && (
+      {seatsLeft !== null && 80 - seatsLeft >= SHOW_COUNTER_AFTER_SOLD && (
         <p className="text-sm font-semibold text-center" style={{ color: "var(--amber)" }}>
           {seatsLeft} of 80 seats left
         </p>
