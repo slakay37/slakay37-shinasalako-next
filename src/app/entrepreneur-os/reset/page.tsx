@@ -39,8 +39,6 @@ const pains = [
   "You know you need systems, but you don't know which one to start with.",
 ];
 
-const speakers = ["Coach Shina Salako", "Folashade Aderoju", "Dr Yemi Ogundipe", "Olabanji Abiola"];
-
 const faqs = [
   {
     q: "Who is Reset 3.0 for?",
@@ -159,12 +157,11 @@ export default function EosResetPage() {
             This is the third Reset. Here is the last one.
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <Image src="/images/reset/shina-on-stage.jpg" alt="Shina Salako speaking at RESET 2025" width={1200} height={864} className="rounded-lg w-full h-auto" />
-            <Image src="/images/reset/fireside-chat.jpg" alt="The RESET 2025 fireside chat" width={1200} height={672} className="rounded-lg w-full h-auto" />
+            <Image src="/images/reset/shina-on-stage.jpg" alt="Shina Salako speaking at RESET 2025" width={1200} height={864} className="rounded-lg w-full aspect-[4/3] object-cover" />
+            <Image src="/images/reset/fireside-chat.jpg" alt="The RESET 2025 fireside chat" width={1200} height={672} className="rounded-lg w-full aspect-[4/3] object-cover" />
           </div>
           <p className="text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>
-            RESET 2025 brought together talks and a fireside chat from {speakers.join(", ").replace(/, ([^,]*)$/, " and $1")}.
-            The lessons from that day became the free eBook below.
+            Shina on stage and the fireside chat at RESET 2025. The lessons from that day became the free eBook below.
           </p>
         </div>
       </section>
