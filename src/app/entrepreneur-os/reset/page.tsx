@@ -76,7 +76,7 @@ export default function EosResetPage() {
           <p className="font-serif italic text-base md:text-lg mb-8" style={{ color: "var(--cream)" }}>
             One day for founders and dreamers who are ready to build. Bring the dream. Leave with the systems to carry it.
           </p>
-          <div className="flex flex-wrap items-center gap-4 mb-10">
+          <div className="flex flex-wrap items-center gap-4 mb-5">
             <a
               href="#register"
               className="text-base px-7 py-3.5 rounded-full font-semibold"
@@ -86,6 +86,13 @@ export default function EosResetPage() {
             </a>
             <span className="text-sm" style={{ color: "rgba(235,243,251,0.8)" }}>
               Full refund if you cancel 14 or more days before the day.
+            </span>
+          </div>
+          <div className="rounded-lg px-5 py-4 mb-10 flex gap-3 items-start" style={{ background: "rgba(255,107,0,0.12)", border: "1px solid rgba(255,107,0,0.45)" }}>
+            <span className="text-[11px] tracking-widest uppercase font-bold pt-0.5 shrink-0" style={{ color: "var(--amber)" }}>Included</span>
+            <span className="text-sm" style={{ color: "var(--cream)" }}>
+              Every seat comes with <strong style={{ color: "#fff" }}>the Founder&rsquo;s Desk Kit</strong>: 41 one-page sheets to plan your business and
+              your week, sent with your confirmation email. We&rsquo;ll use two of them on the day.
             </span>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -230,7 +237,7 @@ export default function EosResetPage() {
             Bring the dream. Leave with the plan to carry it.
           </h2>
           <p className="font-serif italic text-sm md:text-base mb-8" style={{ color: "var(--ink-soft)" }}>
-            80 seats only. Pay once on this page and your seat is confirmed by email straight away. We&rsquo;ll email every registered guest the venue as soon as it&rsquo;s confirmed. Your confirmation email includes Be a Magnet too.
+            80 seats only. Pay once on this page and your seat is confirmed by email straight away. We&rsquo;ll email every registered guest the venue as soon as it&rsquo;s confirmed. Your confirmation email includes Be a Magnet and the Founder&rsquo;s Desk Kit too.
           </p>
           <EosResetRegister />
         </div>
