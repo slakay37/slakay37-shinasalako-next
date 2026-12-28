@@ -45,6 +45,27 @@ export function trackLead(source: string, metaName: "Lead" | "SubmitApplication"
   metaEvent(metaName, { content_name: source }, false, eventId);
 }
 
+/**
+ * A step on the way to paying, so reports show where visitors stop:
+ * join_section_view → join_click → form_start → begin_checkout (Paystack opens) → purchase,
+ * or checkout_cancelled / checkout_error. Sent to GA4 and, as a custom event, to the Meta Pixel.
+ */
+export function trackStep(
+  step: "join_section_view" | "join_click" | "form_start" | "checkout_cancelled" | "checkout_error",
+  productId: string,
+  params: Params = {}
+) {
+  gaEvent(step, { item_id: productId, ...params });
+  const meta: Record<string, string> = {
+    join_section_view: "ViewJoinSection",
+    join_click: "JoinClick",
+    form_start: "StartJoinForm",
+    checkout_cancelled: "CheckoutCancelled",
+    checkout_error: "CheckoutError",
+  };
+  metaEvent(meta[step], { content_name: productId, ...params }, true);
+}
+
 /** Payment popup opened for a product. */
 export function trackCheckout(productId: string, amountNaira?: number) {
   gaEvent("begin_checkout", {
