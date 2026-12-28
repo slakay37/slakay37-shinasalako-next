@@ -75,7 +75,11 @@ export async function POST(req: Request) {
           <p><strong>Saturday 30 January 2027, 9am to 3pm.</strong><br>
              Venue: ${resetVenueText() ? escapeHtml(resetVenueText()!) : "we'll email it to you as soon as it's confirmed."}</p>
           <p>The theme is <em>Put Your Dream to the Test</em>. Come with the dream you are working on. You'll leave knowing what to build first, and the day is also the launch of my book, <em>The Entrepreneur Operating System</em>.</p>
-          <p><strong>Your free gift:</strong> <a href="https://shinasalako.com/downloads/be-a-magnet-reset-2025.pdf">Be a Magnet</a>, the lessons from RESET 2025. Read it before the day.</p>
+          <p><strong>Your free gifts:</strong></p>
+          <ul>
+            <li><a href="https://shinasalako.com/downloads/be-a-magnet-reset-2025.pdf">Be a Magnet</a>, the lessons from RESET 2025. Read it before the day.</li>
+            <li><a href="https://shinasalako.com/downloads/founders-desk-kit-b3e8419d.pdf"><strong>The Founder's Desk Kit</strong></a>: 41 one-page sheets to plan your business and your week, in one download. Print <em>My Dream on One Page</em> and <em>Put Your Dream to the Test</em> and bring them with you: we'll use them on the day.</li>
+          </ul>
           <p><strong>Also before the day:</strong> take the 12-minute <a href="https://shinasalako.com/entrepreneur-os/diagnostic">Founder Diagnostic</a> so you know which part of your business needs attention first.</p>
           <p>Please keep this email. Your payment reference is ${ref}.</p>
           <p>See you there,<br>Shina</p>
