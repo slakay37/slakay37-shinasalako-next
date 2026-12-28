@@ -13,7 +13,7 @@ export default function EosFooter() {
             <p className="font-serif font-bold text-lg mb-3" style={{ color: "var(--cream)" }}>
               The Entrepreneur <span style={{ color: "var(--amber)" }}>OS</span>
             </p>
-            <p>A book, a diagnostic, CLARITY calls, and a way of seeing your business — by Shina Salako.</p>
+            <p>A book, a diagnostic, CLARITY calls, and a way of seeing your business, by Shina Salako.</p>
           </div>
 
           <div>

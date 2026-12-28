@@ -3,6 +3,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import PaystackButton from "@/components/ui/PaystackButton";
+import FleetTestimonial from "@/components/fleet/FleetTestimonial";
 
 export default function FleetBookClient() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", address: "" });
@@ -37,13 +38,13 @@ export default function FleetBookClient() {
             </div>
             <div>
               <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--cream)" }}>
-                The book
+                Telematics &amp; Fleet Management · by Shina Salako
               </p>
               <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl mb-4" style={{ color: "#fff" }}>
-                Telematics & Fleet Management
+                Run a fleet you can see, control and trust.
               </h1>
               <p className="font-serif italic text-base md:text-lg mb-6" style={{ color: "var(--cream)" }}>
-                The operating playbook for fleet leaders in emerging markets.
+                The operating playbook for fleet leaders in emerging markets: visibility, control, safety, efficiency and growth.
               </p>
               <div className="space-y-3 mb-8">
                 {[
@@ -58,23 +59,44 @@ export default function FleetBookClient() {
                   </div>
                 ))}
               </div>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link
-                  href="#buy"
-                  className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold border-0"
-                  style={{ background: "var(--amber)", color: "#fff" }}
-                >
-                  Buy the book
-                </Link>
-                <Link
-                  href="/fleet/firstlook"
-                  className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold"
-                  style={{ background: "transparent", color: "#fff", border: "1.5px solid rgba(235,243,251,0.6)" }}
-                >
-                  Get First Look free
-                </Link>
-              </div>
+              <Link
+                href="#buy"
+                className="inline-block text-center px-7 py-3.5 rounded-full text-sm font-semibold border-0"
+                style={{ background: "var(--amber)", color: "#fff" }}
+              >
+                Get the book from ₦12,500
+              </Link>
+              <p className="text-sm mt-4" style={{ color: "rgba(235,243,251,0.8)" }}>
+                Paperback ₦25,000, eBook ₦12,500, or both ₦30,000.{" "}
+                <Link href="/fleet/firstlook" className="underline" style={{ color: "#fff" }}>Read the First Look free</Link>.
+              </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <FleetTestimonial background="#fff" />
+
+      <section className="py-16 md:py-20" style={{ background: "#fff", borderTop: "1px solid var(--line)" }}>
+        <div style={{ maxWidth: "780px" }} className="mx-auto px-5 md:px-8">
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Questions</p>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-6" style={{ color: "var(--navy)" }}>Before you buy</h2>
+          <div className="divide-y" style={{ borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+            {[
+              { q: "Who is this book for?", a: "Fleet managers, logistics heads, transport owners and business owners who run vehicles and want to see, control and improve what their fleet is doing." },
+              { q: "Which format should I buy?", a: "The paperback (₦25,000) to keep on your desk and share with your team. The eBook (₦12,500) to start reading today. Both (₦30,000) to do both." },
+              { q: "How long does delivery take?", a: "The eBook link arrives by email within a few minutes. The paperback is dispatched within 1 to 2 business days, and we email you when it ships." },
+              { q: "Can I read some of it first?", a: "Yes. The First Look is free and gives you a taste of the book before you buy." },
+              { q: "What if it isn't right for me?", a: "Unopened paperbacks can be returned within 7 days of delivery for a full refund, minus delivery. eBooks can't be refunded once downloaded. If a download doesn't work, email us within 48 hours and we'll fix it." },
+            ].map((f) => (
+              <details key={f.q} className="py-4">
+                <summary className="cursor-pointer font-semibold text-base list-none flex justify-between gap-4" style={{ color: "var(--navy)" }}>
+                  {f.q}
+                  <span className="shrink-0" style={{ color: "var(--amber)" }}>+</span>
+                </summary>
+                <p className="text-sm leading-relaxed mt-3" style={{ color: "var(--ink-soft)" }}>{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
@@ -109,7 +131,7 @@ export default function FleetBookClient() {
               <div className="rounded-lg p-5 mb-8 text-left" style={{ background: "var(--cream)" }}>
                 <p className="text-sm" style={{ color: "var(--ink-soft)" }}>
                   {successInfo.product === "eBook"
-                    ? "Check your inbox — your eBook link will arrive within a few minutes."
+                    ? "Check your inbox. Your eBook link will arrive within a few minutes."
                     : successInfo.product === "Paperback + eBook"
                     ? "Your eBook link will arrive within a few minutes, and your paperback will be dispatched within 1–2 business days."
                     : "Your paperback will be dispatched within 1–2 business days. We'll email you a tracking update when it ships."}
@@ -135,7 +157,7 @@ export default function FleetBookClient() {
           ) : (
             <>
               <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--teal)" }}>Get your copy</p>
-              <h2 className="font-serif text-2xl sm:text-3xl mb-4" style={{ color: "var(--navy)" }}>Choose your format</h2>
+              <h2 className="font-serif text-2xl sm:text-3xl mb-4" style={{ color: "var(--navy)" }}>Start running a fleet you can see and control</h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                 <div>
@@ -198,7 +220,7 @@ export default function FleetBookClient() {
                   />
                 </div>
                 <div className="bg-white rounded-lg p-7" style={{ border: "2px solid var(--amber)" }}>
-                  <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--amber)" }}>eBook — PDF</p>
+                  <p className="text-[11px] tracking-widest uppercase font-bold mb-3" style={{ color: "var(--amber)" }}>eBook · PDF</p>
                   <p className="font-serif text-3xl font-bold mb-1" style={{ color: "var(--navy)" }}>₦12,500</p>
                   <p className="text-xs mb-5" style={{ color: "var(--muted)" }}>Instant delivery · Read on any device</p>
                   <PaystackButton
