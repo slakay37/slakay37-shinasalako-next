@@ -15,7 +15,7 @@ export default function HubFooter() {
               Shina Salako
             </h4>
             <p className="mb-2">Author, founder and Maxwell Leadership coach · Lagos, Nigeria</p>
-            <p>Helping founders build businesses that work beyond them, through the book, the Founder Diagnostic, coaching and the RESET conference.</p>
+            <p>Helping founders build businesses that run beyond them, through the book, the Founder Diagnostic, coaching and the RESET conference.</p>
           </div>
 
           <div>

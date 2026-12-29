@@ -4,7 +4,7 @@ import Image from "next/image";
 import EosBookClient from "@/components/eos/EosBookClient";
 
 export const metadata = buildMetadata({
-  title: "The Entrepreneur Operating System: build a business that works beyond you",
+  title: "The Entrepreneur Operating System: build a business that runs beyond you",
   description:
     "The Entrepreneur Operating System: twenty-five chapters across five operating systems. By Shina Salako.",
   path: "/entrepreneur-os/book",
@@ -80,7 +80,7 @@ export default function EosBookPage() {
                 The Entrepreneur Operating System · by Shina Salako
               </p>
               <h1 className="font-serif text-3xl sm:text-4xl mb-3" style={{ color: "var(--navy)" }}>
-                Build a business that works beyond you.
+                Build a business that runs beyond you.
               </h1>
               <p className="font-serif italic text-base md:text-lg mb-4" style={{ color: "var(--ink-soft)" }}>
                 The five systems every business needs to start, structure, grow and scale, so it stops depending on you for everything.
@@ -268,7 +268,7 @@ export default function EosBookPage() {
       <section className="py-16 md:py-24" style={{ background: "var(--cream)" }} id="buy">
         <div style={{ maxWidth: "680px" }} className="mx-auto px-5 md:px-8">
           <p className="text-[11px] tracking-widest uppercase font-bold mb-3 text-center" style={{ color: "var(--teal)" }}>Get your copy</p>
-          <h2 className="font-serif text-2xl sm:text-3xl mb-4 text-center" style={{ color: "var(--navy)" }}>Start building a business that works beyond you</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-4 text-center" style={{ color: "var(--navy)" }}>Start building a business that runs beyond you</h2>
           <p className="text-sm mb-8 text-center" style={{ color: "var(--muted)" }}>
             Payment processed securely via Paystack. Nigerian cards, bank transfer, and USSD supported.
           </p>

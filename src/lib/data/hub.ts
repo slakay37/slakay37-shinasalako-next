@@ -5,7 +5,7 @@ export const hubBooks: BookCard[] = [
     slug: "eos",
     label: "For founders",
     title: "The Entrepreneur Operating System",
-    who: "For the founder who has become the bottleneck — building a business that works beyond them.",
+    who: "For the founder who has become the bottleneck — building a business that runs beyond them.",
     description:
       "Your business runs on five operating systems, and one of them is leaking. This is the playbook for finding the leak and building the 90-day plan to fix it. The book, a twelve-minute founder diagnostic, and Reset 3.0.",
     href: "/entrepreneur-os",
@@ -81,7 +81,7 @@ export const hubServices: ServiceCard[] = [
     label: "Speaking",
     title: "Keynotes & conferences",
     description:
-      "Keynotes for conferences, business communities and leadership retreats on building a business that works beyond the founder.",
+      "Keynotes for conferences, business communities and leadership retreats on building a business that runs beyond the founder.",
     ctaText: "Enquire about speaking →",
     ctaHref: "/entrepreneur-os/coaching",
   },

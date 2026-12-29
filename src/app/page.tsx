@@ -11,7 +11,7 @@ import HubFinalCta from "@/components/hub/HubFinalCta";
 import HubFooter from "@/components/hub/HubFooter";
 
 export const metadata = buildMetadata({
-  title: "Shina Salako | Build a business that works beyond you",
+  title: "Shina Salako | Build a business that runs beyond you",
   description:
     "Shina Salako helps founders find the one system holding their business back, and fix it. Take the free 12-minute Founder Diagnostic, read The Entrepreneur Operating System, and join Reset 3.0 on 30 January 2027.",
   path: "/",

@@ -54,7 +54,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
           <p>Hi ${firstName},</p>
           <p>Here is your copy of <strong>${resource.name}</strong>.</p>
           <p><a href="${SITE}${resource.pdf}">Download it (PDF)</a></p>
-          <p>Print it or fill it in on screen, and put it to work this week. Small, steady changes are how a business starts to work beyond you.</p>
+          <p>Print it or fill it in on screen, and put it to work this week. Small, steady changes are how a business starts to run beyond you.</p>
           <p>${resource.system} is one of the five systems in my book, <em>The Entrepreneur Operating System</em>. If you want to know which of the five is holding your business back, take the free Founder Diagnostic. It's 15 questions, about 12 minutes, and your result comes straight to your inbox.</p>
           <p><a href="${SITE}/entrepreneur-os/diagnostic">Take the Founder Diagnostic</a></p>
           <p>Reply and tell me how it goes. I read every reply.</p>

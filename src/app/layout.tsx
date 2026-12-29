@@ -23,7 +23,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Shina Salako | Build a business that works beyond you",
+    default: "Shina Salako | Build a business that runs beyond you",
     template: "%s | Shina Salako", // buildMetadata() passes titles WITHOUT "Shina Salako" already in them,
                                     // so this template safely appends it exactly once. Pages that build their
                                     // own full title (rare) should use { title: { absolute: "..." } } instead.
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
     locale: "en_NG",
     url: "https://shinasalako.com",
     siteName: "Shina Salako",
-    title: "Shina Salako | Build a business that works beyond you",
+    title: "Shina Salako | Build a business that runs beyond you",
     description:
       "Shina Salako helps founders who are still the bottleneck find the one system holding their business back, and fix it. Author of The Entrepreneur Operating System and a John Maxwell Leadership Team certified coach.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shina Salako | Build a business that works beyond you",
+    title: "Shina Salako | Build a business that runs beyond you",
     description:
       "Shina Salako helps founders who are still the bottleneck find the one system holding their business back, and fix it. Author of The Entrepreneur Operating System and a John Maxwell Leadership Team certified coach.",
   },
