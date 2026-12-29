@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SocialLinks from "@/components/global/SocialLinks";
 
 export default function EosFooter() {
   return (
@@ -79,10 +80,11 @@ export default function EosFooter() {
         </div>
 
         <div
-          className="flex flex-wrap justify-between gap-4 pt-5 text-[13px]"
+          className="flex flex-wrap justify-between items-center gap-4 pt-5 text-[13px]"
           style={{ borderTop: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.6)" }}
         >
           <span>© 2026 Shina Salako. All rights reserved.</span>
+          <SocialLinks />
           <span>Made in Lagos.</span>
         </div>
       </div>

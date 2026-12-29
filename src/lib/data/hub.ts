@@ -41,6 +41,12 @@ export const hubDiagnostics: DiagnosticLink[] = [
     href: "/entrepreneur-os/diagnostic",
   },
   {
+    title: "The Launch Readiness Test",
+    description:
+      "Not launched yet? Twenty-five questions across the five systems: your readiness score, your red, amber and green items, and what to fix before you spend serious money.",
+    href: "/entrepreneur-os/ready",
+  },
+  {
     title: "The Fleet Maturity Assessment",
     description:
       "Eighteen questions across the seven FOS layers — your maturity stage and the layer holding the others back, in ten minutes.",

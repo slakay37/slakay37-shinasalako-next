@@ -27,6 +27,12 @@ export default function EosDiagnosticPromo() {
         >
           Start the diagnostic →
         </Link>
+        <p className="text-sm mt-6" style={{ color: "var(--muted)" }}>
+          Not launched yet?{" "}
+          <Link href="/entrepreneur-os/ready" style={{ color: "var(--amber)" }}>
+            Take the Launch Readiness Test →
+          </Link>
+        </p>
       </div>
     </section>
   );
