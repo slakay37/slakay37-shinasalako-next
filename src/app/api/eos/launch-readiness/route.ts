@@ -5,6 +5,7 @@ import { LAUNCH_KIT, launchItems, lightFor, scoreLaunch } from "@/lib/data/launc
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { validateEmail } from "@/lib/validation";
 import { sendMetaLead } from "@/lib/meta-capi";
+import { launchNotifyEmail } from "@/lib/email/launch-notify";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
@@ -85,19 +86,14 @@ export async function POST(req: Request) {
       contentName: "launch_readiness_test",
     });
 
-    // 4. Notify Shina.
+    // 4. Notify Shina, with a ready-made personal follow-up.
+    const notify = launchNotifyEmail({ name: String(name || ""), email: String(email), answers: answers as number[], r });
     await resend.emails.send({
       from: `Shina Salako Website <${FROM}>`,
       to: [process.env.RESEND_TO_EMAIL || "enquiries@salcomms.com"],
-      subject: `New Launch Readiness Test: ${escapeHtml(String(name || ""))} (${r.score}, ${r.band.name})`,
-      html: `
-        <p><strong>Name:</strong> ${escapeHtml(String(name || ""))}</p>
-        <p><strong>Email:</strong> ${escapeHtml(String(email))}</p>
-        <p><strong>Score:</strong> ${r.score}/100, ${r.band.name}</p>
-        <p><strong>Systems:</strong> ${r.systems.map((s) => `${s.id} ${s.pct}%`).join(", ")}</p>
-        <p><strong>Red must-haves:</strong> ${r.mustRed.map((m) => m.name).join(", ") || "none"}</p>
-        <p><strong>Top gaps:</strong> ${r.gaps.slice(0, 3).map((g) => g.name).join(", ") || "none"}</p>
-      `,
+      replyTo: String(email),
+      subject: notify.subject,
+      html: notify.html,
     });
 
     return NextResponse.json({ success: true });
