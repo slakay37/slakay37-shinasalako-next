@@ -27,6 +27,7 @@ export default function EosFooter() {
                 { href: "/entrepreneur-os/clarity", label: "CLARITY Call" },
                 { href: "/entrepreneur-os/beyond-you", label: "Beyond You" },
                 { href: "/entrepreneur-os/diagnostic", label: "The Diagnostic" },
+                { href: "/entrepreneur-os/ready", label: "Launch Readiness Test" },
                 { href: "/entrepreneur-os/coaching", label: "1:1 Coaching" },
               ].map((l) => (
                 <li key={l.href}>

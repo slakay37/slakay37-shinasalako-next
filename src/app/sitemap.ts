@@ -11,6 +11,7 @@ const pages: { path: string; priority: number; freq: "weekly" | "monthly" | "yea
   { path: "/entrepreneur-os", priority: 0.9, freq: "weekly" },
   { path: "/entrepreneur-os/beyond-you", priority: 0.9, freq: "weekly" },
   { path: "/entrepreneur-os/diagnostic", priority: 0.9, freq: "monthly" },
+  { path: "/entrepreneur-os/ready", priority: 0.8, freq: "monthly" },
   { path: "/entrepreneur-os/book", priority: 0.8, freq: "monthly" },
   { path: "/entrepreneur-os/reset", priority: 0.8, freq: "weekly" },
   { path: "/entrepreneur-os/clarity", priority: 0.8, freq: "monthly" },
