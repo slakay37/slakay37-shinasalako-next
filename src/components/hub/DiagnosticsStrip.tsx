@@ -13,13 +13,13 @@ export default function DiagnosticsStrip() {
           Start free
         </p>
         <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-4" style={{ color: "#fff", maxWidth: "780px" }}>
-          Three diagnostics. Each one tells you where you actually stand.
+          Four free tests. Each one tells you where you actually stand.
         </h2>
         <p className="font-serif italic text-base md:text-xl mb-8 md:mb-10" style={{ color: "rgba(235,243,251,0.92)", maxWidth: "820px" }}>
           Every book comes with a free, self-paced diagnostic. No login, no
           sales call — just an honest read on where you are before you decide what to read.
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {hubDiagnostics.map((diag) => (
             <div
               key={diag.href}

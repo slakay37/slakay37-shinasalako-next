@@ -14,7 +14,7 @@ export default function HubHero() {
               className="font-serif text-4xl sm:text-5xl lg:text-[56px] leading-tight mb-5"
               style={{ color: "#fff" }}
             >
-              Build a business that works beyond you.
+              Build a business that runs beyond you.
             </h1>
             <p className="font-serif italic text-base sm:text-lg md:text-xl mb-7" style={{ color: "var(--cream)", maxWidth: "560px" }}>
               I started with ₦30,000 in 2009 and became the bottleneck in my own business. Today I help founders find

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import EosDiagnosticForm from "@/components/eos/EosDiagnosticForm";
 
@@ -18,6 +19,12 @@ export default function EosDiagnosticPage() {
             Fifteen questions. Five operating systems. One clear answer about where your business is silently leaking.
           </p>
           <p className="text-sm" style={{ color: "rgba(235,243,251,0.7)" }}>Free · No credit card · Result in your inbox immediately</p>
+          <p className="text-sm mt-4" style={{ color: "rgba(235,243,251,0.85)" }}>
+            Not launched yet?{" "}
+            <Link href="/entrepreneur-os/ready" style={{ color: "#e89456" }}>
+              Take the Launch Readiness Test instead →
+            </Link>
+          </p>
         </div>
       </section>
       <section className="py-16 md:py-24" style={{ background: "var(--cream)" }}>

@@ -25,7 +25,7 @@ const day = [
   },
   {
     label: "Build the system",
-    desc: "A dream needs systems to carry it. Shina shows how the five operating systems of a business turn a dream into a business that works beyond you.",
+    desc: "A dream needs systems to carry it. Shina shows how the five operating systems of a business turn a dream into a business that runs beyond you.",
   },
   {
     label: "Leave with a next step",

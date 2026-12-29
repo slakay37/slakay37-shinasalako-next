@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SocialLinks from "@/components/global/SocialLinks";
 
 export default function HubFooter() {
   return (
@@ -14,7 +15,7 @@ export default function HubFooter() {
               Shina Salako
             </h4>
             <p className="mb-2">Author, founder and Maxwell Leadership coach · Lagos, Nigeria</p>
-            <p>Helping founders build businesses that work beyond them, through the book, the Founder Diagnostic, coaching and the RESET conference.</p>
+            <p>Helping founders build businesses that run beyond them, through the book, the Founder Diagnostic, coaching and the RESET conference.</p>
           </div>
 
           <div>
@@ -40,6 +41,7 @@ export default function HubFooter() {
               {[
                 { href: "/newsletter", label: "The Tuesday Letter" },
                 { href: "/entrepreneur-os/diagnostic", label: "Founder diagnostic" },
+                { href: "/entrepreneur-os/ready", label: "Launch Readiness Test" },
                 { href: "/entrepreneur-os/reset#ebook", label: "Free RESET 2025 eBook" },
                 { href: "/entrepreneur-os/clarity", label: "CLARITY call" },
                 { href: "/entrepreneur-os/reset", label: "Reset 3.0" },
@@ -73,10 +75,11 @@ export default function HubFooter() {
         </div>
 
         <div
-          className="flex flex-wrap justify-between gap-4 pt-5 text-[13px]"
+          className="flex flex-wrap justify-between items-center gap-4 pt-5 text-[13px]"
           style={{ borderTop: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.6)" }}
         >
           <span>© 2026 Shina Salako. All rights reserved.</span>
+          <SocialLinks />
           <span>
             shinasalako.com ·{" "}
             <a href="mailto:hello@shinasalako.com" className="border-0 hover:text-white" style={{ color: "rgba(255,255,255,0.6)" }}>
