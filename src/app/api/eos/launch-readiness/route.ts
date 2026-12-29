@@ -27,7 +27,8 @@ export async function POST(req: Request) {
     }
 
     const r = scoreLaunch(answers as number[]);
-    const firstName = escapeHtml(String(name || "there").trim().split(/\s+/)[0] || "there");
+    const rawFirst = String(name || "").trim().split(/\s+/)[0] || "there";
+    const firstName = escapeHtml(rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1));
     const fixes = (r.gaps.length ? r.gaps : r.strengths.slice(-2)).slice(0, 3);
 
     const systemRows = r.systems
