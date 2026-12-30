@@ -19,7 +19,19 @@ export default function EosDiagnosticPage() {
             Fifteen questions. Five operating systems. One clear answer about where your business is silently leaking.
           </p>
           <p className="text-sm" style={{ color: "rgba(235,243,251,0.7)" }}>Free · No credit card · Result in your inbox immediately</p>
-          <p className="text-sm mt-4" style={{ color: "rgba(235,243,251,0.85)" }}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-7 text-left">
+            {[
+              { t: "Your weakest system", d: "Named, with what it is quietly costing your business." },
+              { t: "Your first move", d: "One practical step you can take this week to start fixing it." },
+              { t: "Five short emails", d: "One a day, one for each system, starting with your weakest." },
+            ].map((x) => (
+              <div key={x.t} className="rounded-lg p-4" style={{ background: "rgba(235,243,251,0.07)", border: "1px solid rgba(235,243,251,0.18)" }}>
+                <p className="text-sm font-bold mb-1" style={{ color: "#fff" }}>{x.t}</p>
+                <p className="text-xs leading-relaxed" style={{ color: "rgba(235,243,251,0.8)" }}>{x.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm mt-6" style={{ color: "rgba(235,243,251,0.85)" }}>
             Not launched yet?{" "}
             <Link href="/entrepreneur-os/ready" style={{ color: "#e89456" }}>
               Take the Launch Readiness Test instead →
