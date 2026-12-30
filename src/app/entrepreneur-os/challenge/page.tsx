@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import EosChallengeRegister from "@/components/eos/EosChallengeRegister";
+import ChallengeReminder from "@/components/eos/ChallengeReminder";
 
 export const metadata = buildMetadata({
   title: "14-Day Founder Systems Challenge",
@@ -73,7 +74,7 @@ const included = [
 const faqs = [
   {
     q: "Who is this for?",
-    a: "Founders who already have customers and a small team, but are still the person everything waits for. If you haven’t started your business yet, the free Founder Diagnostic is a better first step.",
+    a: "Founders who already have customers and a small team, but are still the person everything waits for. If you haven’t launched your business yet, the free Launch Readiness Test is a better first step.",
   },
   {
     q: "How much time does it take?",
@@ -138,7 +139,8 @@ export default function EosChallengePage() {
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-10">
               <JoinButton />
               <p className="text-sm" style={{ color: "var(--cream)" }}>
-                Full refund after Day 3 if it isn&rsquo;t useful.
+                Full refund after Day 3 if it isn&rsquo;t useful.{" "}
+                <a href="#remind" style={{ color: "#e89456" }}>Not ready? Get a reminder</a>
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4">
@@ -317,7 +319,7 @@ export default function EosChallengePage() {
           </div>
           <p className="text-sm mt-6" style={{ color: "var(--muted)" }}>
             Not running a business yet?{" "}
-            <Link href="/entrepreneur-os/diagnostic" style={{ color: "var(--teal)" }}>Start with the free Founder Diagnostic</Link>.
+            <Link href="/entrepreneur-os/ready" style={{ color: "var(--teal)" }}>Start with the free Launch Readiness Test</Link>.
           </p>
         </div>
       </section>
@@ -334,6 +336,9 @@ export default function EosChallengePage() {
             morning. Full refund after Day 3 if it isn&rsquo;t useful.
           </p>
           <EosChallengeRegister />
+          <div id="remind" className="mt-10">
+            <ChallengeReminder />
+          </div>
         </div>
       </section>
     </main>
