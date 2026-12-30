@@ -18,6 +18,22 @@ const parts = [
   { part: "Part Five: Momentum OS", name: "The Loop", desc: "A good business must be visible, trusted, chosen, and remembered. Sales, marketing, partnerships, customer experience, referrals, retention, and scalable growth." },
 ];
 
+const forYou = [
+  { see: "Your phone is the help desk. Staff wait for your yes on every decision.", start: "Part One: Founder OS" },
+  { see: "You have customers, but every month feels like starting from zero again.", start: "Part Two: Market OS" },
+  { see: "Money comes in, yet you are never quite sure where it goes.", start: "Part Three: Model OS" },
+  { see: "You have a team, but when you step away, things slow down or break.", start: "Part Four: Management OS" },
+  { see: "You set big goals in January and lose track of them by March.", start: "Part Five: Momentum OS" },
+];
+
+const teamPlan = [
+  { week: "Week 1", part: "Founder OS", ask: "Which decisions still wait for the founder, and which could the team make?" },
+  { week: "Week 2", part: "Market OS", ask: "Who exactly is our customer, and what problem are we really solving for them?" },
+  { week: "Week 3", part: "Model OS", ask: "Which product or service makes us the most money, and which costs us the most?" },
+  { week: "Week 4", part: "Management OS", ask: "What one process should we write down this month so it runs without the founder?" },
+  { week: "Week 5", part: "Momentum OS", ask: "What are our three priorities for the next 90 days, and who owns each one?" },
+];
+
 const chapters = [
   { part: "Part One: Founder OS", name: "The Builder", items: ["The Entrepreneurial Journey", "The Million-Dollar Entrepreneur Mindset", "Your Role As The CEO", "The Discipline Of Controlled Failure", "Your Vision, Values, And Personal Prize"] },
   { part: "Part Two: Market OS", name: "The Map", items: ["Why Businesses Exist To Solve Problems", "Validating Your Business Idea Before You Build", "Knowing Who You Truly Serve", "Understanding The Market Landscape", "Finding The Gap In The Market"] },
@@ -120,6 +136,31 @@ export default function EosBookPage() {
         </div>
       </section>
 
+      {/* Is this book for you */}
+      <section className="py-16 md:py-24" style={{ background: "var(--cream)" }}>
+        <div style={{ maxWidth: "860px" }} className="mx-auto px-5 md:px-8">
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3 text-center" style={{ color: "var(--teal)" }}>Is this book for you?</p>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-3 text-center" style={{ color: "var(--navy)" }}>
+            You will see yourself in at least one of these.
+          </h2>
+          <p className="text-sm md:text-base text-center mb-8" style={{ color: "var(--ink-soft)" }}>
+            The book is not only for big companies. It is for any founder with customers, a small team and a business that still leans on them. Find your line, and start with that part.
+          </p>
+          <ul className="space-y-3 list-none p-0">
+            {forYou.map((f) => (
+              <li key={f.start} className="rounded-lg p-4 md:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2" style={{ background: "#fff", border: "1px solid var(--line)", borderLeft: "4px solid var(--amber)" }}>
+                <span className="text-sm md:text-base" style={{ color: "var(--ink)" }}>{f.see}</span>
+                <span className="text-xs font-bold uppercase tracking-wide whitespace-nowrap" style={{ color: "var(--amber)" }}>Start with {f.start.split(": ")[1]}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-center mt-6" style={{ color: "var(--muted)" }}>
+            Not launched yet? The book starts at the very beginning, and the free{" "}
+            <Link href="/entrepreneur-os/ready" style={{ color: "var(--amber)" }}>Launch Readiness Test</Link> shows what to sort out first.
+          </p>
+        </div>
+      </section>
+
       {/* What's inside */}
       <section className="py-16 md:py-24" style={{ background: "#fff" }} id="inside">
         <div style={{ maxWidth: "1140px" }} className="mx-auto px-5 md:px-8">
@@ -133,13 +174,21 @@ export default function EosBookPage() {
                 <p className="text-[10px] tracking-widest uppercase font-bold mb-2" style={{ color: "var(--amber)" }}>{p.part}</p>
                 <h3 className="font-serif text-xl mb-3" style={{ color: "var(--navy)" }}>{p.name}</h3>
                 <p className="text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>{p.desc}</p>
+                {p.part.includes("Management OS") && (
+                  <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--line)" }}>
+                    <p className="text-xs mb-1" style={{ color: "var(--muted)" }}>Companion eBook for this part</p>
+                    <Link href="/entrepreneur-os/leadership-in-practice" className="text-sm font-semibold" style={{ color: "var(--amber)" }}>
+                      Leadership in Practice: 100 tools to delegate and lead your team →
+                    </Link>
+                  </div>
+                )}
               </div>
             ))}
             <div className="rounded-lg p-6" style={{ background: "var(--navy)" }}>
               <p className="text-[10px] tracking-widest uppercase font-bold mb-2" style={{ color: "rgba(235,243,251,0.6)" }}>Start here</p>
               <h3 className="font-serif text-xl mb-3" style={{ color: "#fff" }}>Which Part first?</h3>
               <p className="text-sm leading-relaxed mb-4" style={{ color: "rgba(235,243,251,0.85)" }}>
-                The 12-minute Founder Diagnostic shows which of the five systems is weakest in your business. Start the book there.
+                The free 12-minute Founder Diagnostic names your weakest system, explains what it is costing you, and gives you your first move. Start the book there.
               </p>
               <Link href="/entrepreneur-os/diagnostic" className="text-sm font-semibold" style={{ color: "var(--amber)" }}>
                 Take the diagnostic →
@@ -242,6 +291,37 @@ export default function EosBookPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Read it with your team */}
+      <section className="py-16 md:py-24" style={{ background: "var(--cream)" }} id="team">
+        <div style={{ maxWidth: "960px" }} className="mx-auto px-5 md:px-8">
+          <p className="text-[11px] tracking-widest uppercase font-bold mb-3 text-center" style={{ color: "var(--teal)" }}>For your team</p>
+          <h2 className="font-serif text-2xl sm:text-3xl mb-3 text-center" style={{ color: "var(--navy)" }}>
+            Read it with your managers, one part a week.
+          </h2>
+          <p className="text-sm md:text-base text-center mb-8 max-w-2xl mx-auto" style={{ color: "var(--ink-soft)" }}>
+            A business runs beyond you when your team sees it the way you do. Give each manager a copy, read one part a week, and spend 30 minutes on one question together.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {teamPlan.map((w) => (
+              <div key={w.week} className="rounded-lg p-5" style={{ background: "#fff", border: "1px solid var(--line)", borderTop: "4px solid var(--amber)" }}>
+                <p className="text-[10px] tracking-widest uppercase font-bold mb-1" style={{ color: "var(--amber)" }}>{w.week}</p>
+                <h3 className="font-serif text-lg mb-2" style={{ color: "var(--navy)" }}>{w.part}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--ink-soft)" }}>{w.ask}</p>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mt-8">
+            <a href="mailto:hello@shinasalako.com?subject=Team%20copies%20of%20The%20Entrepreneur%20Operating%20System" className="inline-block px-6 py-3 rounded-full text-sm font-semibold" style={{ background: "var(--navy)", color: "#fff" }}>
+              Order copies for your team
+            </a>
+            <Link href="/entrepreneur-os/workshop" className="text-sm font-semibold" style={{ color: "var(--amber)" }}>
+              Or have Shina run it with your team →
+            </Link>
+          </div>
+          <p className="text-xs text-center mt-3" style={{ color: "var(--muted)" }}>Team orders: email hello@shinasalako.com with how many copies you need.</p>
         </div>
       </section>
 
