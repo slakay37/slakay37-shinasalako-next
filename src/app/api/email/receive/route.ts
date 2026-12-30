@@ -33,23 +33,25 @@ export async function POST(req: Request) {
       return NextResponse.json({ received: true });
     }
 
-    // Fetch full email content from Resend API
-    let emailBody = "<p>No email body available.</p>";
-    try {
-      const emailRes = await fetch(
-        `https://api.resend.com/emails/${emailId}/content`,
-        {
-          headers: {
-            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-          },
+    // Fetch the full received email (the webhook carries metadata only).
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] as string));
+    let emailBody = "<p>No email body available. Open it in Resend: Emails, Receiving.</p>";
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const emailRes = await fetch(`https://api.resend.com/emails/receiving/${emailId}`, {
+          headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
+        });
+        if (emailRes.ok) {
+          const email = await emailRes.json();
+          if (email.html) emailBody = email.html;
+          else if (email.text) emailBody = `<pre style="white-space:pre-wrap;font-family:Arial,sans-serif;font-size:14px">${esc(email.text)}</pre>`;
+          break;
         }
-      );
-      if (emailRes.ok) {
-        const emailContent = await emailRes.json();
-        emailBody = emailContent.html || emailContent.text || emailBody;
+        console.error("Received email fetch failed:", emailRes.status, await emailRes.text());
+      } catch (err) {
+        console.error("Failed to fetch email content:", err);
       }
-    } catch (err) {
-      console.error("Failed to fetch email content:", err);
+      await new Promise((r) => setTimeout(r, 1500));
     }
 
     // Forward to Shina's Gmail
